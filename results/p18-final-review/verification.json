@@ -1,0 +1,15 @@
+{
+  "dataset_files": 4,
+  "full_ranking_checksums": 204,
+  "shared_noise_sets": 50,
+  "per_query_rows": 61200,
+  "report_links": 34,
+  "readme_links": 9,
+  "guide_links": 43,
+  "noise_table_cells_checked": 40,
+  "clean_baselines_checked": 4,
+  "regenerated_artifacts_sha256_matched": 12,
+  "demo_query": "536",
+  "demo_runs": 4,
+  "scratch": "D:/Code/CS419/retrieval/data/processed/p18-o2xarr64"
+}

@@ -1,0 +1,7 @@
+python -m pip check
+No broken requirements found.
+
+python -m pytest -q
+..............................                                     [100%]
+30 passed, 6 subtests passed in 4.30s
+

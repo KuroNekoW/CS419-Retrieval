@@ -16,13 +16,13 @@
 | Ngôn ngữ code | Python |
 | Đặc tả | [PROJECT_SPEC.md](PROJECT_SPEC.md) |
 | Kế hoạch | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) |
-| Cập nhật lần cuối | 2026-11-25 — hoàn thành README và hướng dẫn tái lập P17 |
+| Cập nhật lần cuối | 2026-11-30 — rà soát kỹ thuật và chuẩn bị bàn giao P18 |
 
 ## 2. Trạng thái hiện tại
 
 - Giai đoạn: đã tổng hợp thực nghiệm E0–E4 và viết bản báo cáo kỹ thuật tiếng Việt.
 - Môi trường Python 3.12.10 đã xác minh các dependency và chạy được bộ test bằng pytest.
-- Bước tiếp theo: P18 — review và nghiệm thu cuối.
+- Bước tiếp theo: nhóm xác nhận thông tin bìa, phân công và quy định nộp để chốt P18.
 
 ## 3. Checklist triển khai
 
@@ -48,7 +48,7 @@ Trạng thái: `TODO` chưa làm/chưa xác minh; `IN_PROGRESS` đang làm; `DON
 | P15 | Tổng hợp bảng, biểu đồ và phân tích | DONE | `src/results_analysis.py`, `src/case_analysis.py` và [kết quả P15](../results/p15-scifact-20261125/analysis.md). 44 nhóm tổng hợp, 5 hình và 6 ca. Tái chạy và xác nhận 12 artifact giống từng byte. |
 | P16 | Viết báo cáo | DONE | [report/report.md](../report/report.md) có tám chương, công thức, ba sơ đồ, năm hình và sáu ca. Đối chiếu các bảng với CSV nguồn. Mã môn học, thông tin và phân công nhóm chờ bổ sung trước khi nộp. |
 | P17 | README và hướng dẫn tái lập | DONE | [README.md](../README.md). Đã thử nhập ZIP mẫu, thống kê, hai index/truy vấn, nhiễu, lịch chạy, tune, 204 lượt test mẫu, chạy riêng E4 và phân tích từ mẫu/kết quả P14. |
-| P18 | Review và nghiệm thu cuối | TODO | Checklist đặc tả, test, kiểm tra số liệu và báo cáo, gói bàn giao |
+| P18 | Review và nghiệm thu cuối | IN_PROGRESS | Đã rà §16, kiểm tra lại 204 ranking, 61.200 dòng metric, báo cáo, demo và slide. Có gói `deliverables/retrieval-scifact-review-20261130.zip`. Chờ nhóm xác nhận thông tin và quy định nộp. [Bằng chứng](FINAL_REVIEW.md) |
 
 Mở rộng sửa lỗi theo từ điển: chưa triển khai; chỉ thực hiện nếu cần theo đặc tả hoặc được người dùng duyệt. Các ID trên là kế hoạch theo dõi, không thay đổi định nghĩa thí nghiệm E0–E4 trong đặc tả.
 
@@ -113,9 +113,15 @@ Mở rộng sửa lỗi theo từ điển: chưa triển khai; chỉ thực hi�
 
 ## 8. Bàn giao session
 
-- P18: rà soát checklist §16 của đặc tả, test và số liệu, sau đó chuẩn bị gói bàn giao. Bổ sung thông tin bìa và phân công thực tế vào [báo cáo](../report/report.md).
+- P18: bổ sung mã học phần, lớp, danh sách/MSSV, phân công và định dạng nộp. Phần kỹ thuật và demo đã đối chiếu trong [FINAL_REVIEW.md](FINAL_REVIEW.md).
 
 ## 9. Nhật ký gần nhất
+
+### 2026-11-30 — Rà soát P18
+
+- `pip check`, 30 test và 6 subtest đạt. Tính lại 204 checksum ranking và 50 checksum bộ nhiễu, đối chiếu 61.200 dòng metric, tái tạo 12 tệp P15 giống từng byte và kiểm tra báo cáo.
+- Chạy demo 536 trên BM25 word/char sạch và nhiễu. Xuất PDF 8 trang và kiểm tra mọi khối văn bản nằm trong trang. Đóng gói mã, báo cáo, slide và bằng chứng, giữ corpus và ranking lớn ở workspace.
+- Còn xác nhận thông tin nhóm, mã môn và quy định nộp. Runner chưa có chế độ bỏ qua từng run đã xong trong một đợt.
 
 ### 2026-11-25 — Nghiệm thu P17
 

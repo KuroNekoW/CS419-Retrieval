@@ -1,0 +1,182 @@
+[
+  {
+    "model": "M2",
+    "condition": "clean",
+    "query": "Hypocretin neurones induce panicprone state in rats.",
+    "relevant_ranks": {
+      "16056514": 1
+    },
+    "top5": [
+      {
+        "doc_id": "16056514",
+        "rank": 1,
+        "score": 15.58246930375062,
+        "title": "A KEY ROLE FOR OREXIN IN PANIC ANXIETY",
+        "snippet": "Panic disorder is a severe anxiety disorder with recurrent, debilitating panic attacks. In individuals with panic disorder there is evidence of decreased central gamma-aminobutyric acid (GABA) activity as well as marked increases in autonom"
+      },
+      {
+        "doc_id": "24186125",
+        "rank": 2,
+        "score": 15.171218410105254,
+        "title": "The changes of antioxidant defense system caused by quercetin administration do not lead to DNA damage and apoptosis in the spleen and bone marrow cells of rats.",
+        "snippet": "Quercetin may have the opposite effect, namely anti- as well as pro-oxidant. The aim of this study was to assess the results of quercetin anti- and/or pro-oxidant activity in the bone marrow and spleen cells of rats. The experimental rats w"
+      },
+      {
+        "doc_id": "12130690",
+        "rank": 3,
+        "score": 14.09031607900684,
+        "title": "Involvement of transient receptor potential vanilloid 1 receptors in protease-activated receptor-2-induced joint inflammation and nociception.",
+        "snippet": "Protease-activated receptor-2 (PAR-2) is a G-protein-coupled receptor activated through proteolytic cleavage. It is localized on epithelial, endothelial and inflammatory cells, as well as on transient receptor potential vanilloid 1 (TRPV1) "
+      },
+      {
+        "doc_id": "9288638",
+        "rank": 4,
+        "score": 13.359121271022069,
+        "title": "Vascular responsiveness in isolated perfused kidneys of diabetic hypertensive rats.",
+        "snippet": "OBJECTIVE The aim of this study was to investigate whether diabetes and hypertension cause additive effects in the responses to various vasoconstrictor and vasodilator agents, in isolated perfused kidneys obtained from streptozotocin (STZ)-"
+      },
+      {
+        "doc_id": "23746332",
+        "rank": 5,
+        "score": 12.38191104677831,
+        "title": "Fast calcium and voltage-sensitive dye imaging in enteric neurones reveal calcium peaks associated with single action potential discharge.",
+        "snippet": "Slow changes in [Ca(2+)](i) reflect increased neuronal activity. Our study demonstrates that single-trial fast [Ca(2+)](i) imaging (≥200 Hz sampling rate) revealed peaks each of which are associated with single spike discharge recorded by c"
+      }
+    ]
+  },
+  {
+    "model": "M2",
+    "condition": "noisy",
+    "query": "Hypccretin neurones induce panicprone state in rats.",
+    "relevant_ranks": {
+      "16056514": 31
+    },
+    "top5": [
+      {
+        "doc_id": "24186125",
+        "rank": 1,
+        "score": 15.171218410105254,
+        "title": "The changes of antioxidant defense system caused by quercetin administration do not lead to DNA damage and apoptosis in the spleen and bone marrow cells of rats.",
+        "snippet": "Quercetin may have the opposite effect, namely anti- as well as pro-oxidant. The aim of this study was to assess the results of quercetin anti- and/or pro-oxidant activity in the bone marrow and spleen cells of rats. The experimental rats w"
+      },
+      {
+        "doc_id": "12130690",
+        "rank": 2,
+        "score": 14.09031607900684,
+        "title": "Involvement of transient receptor potential vanilloid 1 receptors in protease-activated receptor-2-induced joint inflammation and nociception.",
+        "snippet": "Protease-activated receptor-2 (PAR-2) is a G-protein-coupled receptor activated through proteolytic cleavage. It is localized on epithelial, endothelial and inflammatory cells, as well as on transient receptor potential vanilloid 1 (TRPV1) "
+      },
+      {
+        "doc_id": "9288638",
+        "rank": 3,
+        "score": 13.359121271022069,
+        "title": "Vascular responsiveness in isolated perfused kidneys of diabetic hypertensive rats.",
+        "snippet": "OBJECTIVE The aim of this study was to investigate whether diabetes and hypertension cause additive effects in the responses to various vasoconstrictor and vasodilator agents, in isolated perfused kidneys obtained from streptozotocin (STZ)-"
+      },
+      {
+        "doc_id": "23746332",
+        "rank": 4,
+        "score": 12.38191104677831,
+        "title": "Fast calcium and voltage-sensitive dye imaging in enteric neurones reveal calcium peaks associated with single action potential discharge.",
+        "snippet": "Slow changes in [Ca(2+)](i) reflect increased neuronal activity. Our study demonstrates that single-trial fast [Ca(2+)](i) imaging (≥200 Hz sampling rate) revealed peaks each of which are associated with single spike discharge recorded by c"
+      },
+      {
+        "doc_id": "9194077",
+        "rank": 5,
+        "score": 11.914857083758362,
+        "title": "Effects of Hypoxia and Oxidative Stress on Expression of Neprilysin in Human Neuroblastoma Cells and Rat Cortical Neurones and Astrocytes",
+        "snippet": "Pathogenesis of Alzheimer’s disease (AD), which is characterised by accumulation of extracellular deposits of β-amyloid peptide (Aβ) in the brain, has recently been linked to vascular disorders such as ischemia and stroke. Aβ is constantly "
+      }
+    ]
+  },
+  {
+    "model": "M4",
+    "condition": "clean",
+    "query": "Hypocretin neurones induce panicprone state in rats.",
+    "relevant_ranks": {
+      "16056514": 1
+    },
+    "top5": [
+      {
+        "doc_id": "16056514",
+        "rank": 1,
+        "score": 193.8462767340239,
+        "title": "A KEY ROLE FOR OREXIN IN PANIC ANXIETY",
+        "snippet": "Panic disorder is a severe anxiety disorder with recurrent, debilitating panic attacks. In individuals with panic disorder there is evidence of decreased central gamma-aminobutyric acid (GABA) activity as well as marked increases in autonom"
+      },
+      {
+        "doc_id": "9194077",
+        "rank": 2,
+        "score": 91.74824602764814,
+        "title": "Effects of Hypoxia and Oxidative Stress on Expression of Neprilysin in Human Neuroblastoma Cells and Rat Cortical Neurones and Astrocytes",
+        "snippet": "Pathogenesis of Alzheimer’s disease (AD), which is characterised by accumulation of extracellular deposits of β-amyloid peptide (Aβ) in the brain, has recently been linked to vascular disorders such as ischemia and stroke. Aβ is constantly "
+      },
+      {
+        "doc_id": "14782049",
+        "rank": 3,
+        "score": 90.86284453349431,
+        "title": "In vivo effect of chronic hypoxia on the neurochemical profile of the developing rat hippocampus.",
+        "snippet": "The cognitive deficits observed in children with cyanotic congenital heart disease suggest involvement of the developing hippocampus. Chronic postnatal hypoxia present during infancy in these children may play a role in these impairments. T"
+      },
+      {
+        "doc_id": "23929297",
+        "rank": 4,
+        "score": 82.57850533261862,
+        "title": "Ghrelin secretion stimulated by {beta}1-adrenergic receptors in cultured ghrelinoma cells and in fasted mice.",
+        "snippet": "Ghrelin, an octanoylated peptide hormone produced in the stomach, rises dramatically in mouse plasma during chronic severe calorie deprivation, an event that is essential to maintain life. The mechanism for this increase is not understood. "
+      },
+      {
+        "doc_id": "7840442",
+        "rank": 5,
+        "score": 81.13347182872192,
+        "title": "Multisite optical recording of excitability in the enteric nervous system.",
+        "snippet": "A multisite optical recording technique consisting of an array of 464 photodiodes was used to measure dynamic changes in transmembrane potentials (Vm) of guinea-pig and mouse enteric neurones stained with the voltage-sensitive dye Di-8-ANEP"
+      }
+    ]
+  },
+  {
+    "model": "M4",
+    "condition": "noisy",
+    "query": "Hypccretin neurones induce panicprone state in rats.",
+    "relevant_ranks": {
+      "16056514": 1
+    },
+    "top5": [
+      {
+        "doc_id": "16056514",
+        "rank": 1,
+        "score": 126.33667453599367,
+        "title": "A KEY ROLE FOR OREXIN IN PANIC ANXIETY",
+        "snippet": "Panic disorder is a severe anxiety disorder with recurrent, debilitating panic attacks. In individuals with panic disorder there is evidence of decreased central gamma-aminobutyric acid (GABA) activity as well as marked increases in autonom"
+      },
+      {
+        "doc_id": "9194077",
+        "rank": 2,
+        "score": 83.09690907984589,
+        "title": "Effects of Hypoxia and Oxidative Stress on Expression of Neprilysin in Human Neuroblastoma Cells and Rat Cortical Neurones and Astrocytes",
+        "snippet": "Pathogenesis of Alzheimer’s disease (AD), which is characterised by accumulation of extracellular deposits of β-amyloid peptide (Aβ) in the brain, has recently been linked to vascular disorders such as ischemia and stroke. Aβ is constantly "
+      },
+      {
+        "doc_id": "23929297",
+        "rank": 3,
+        "score": 82.57850533261862,
+        "title": "Ghrelin secretion stimulated by {beta}1-adrenergic receptors in cultured ghrelinoma cells and in fasted mice.",
+        "snippet": "Ghrelin, an octanoylated peptide hormone produced in the stomach, rises dramatically in mouse plasma during chronic severe calorie deprivation, an event that is essential to maintain life. The mechanism for this increase is not understood. "
+      },
+      {
+        "doc_id": "7840442",
+        "rank": 4,
+        "score": 81.13347182872192,
+        "title": "Multisite optical recording of excitability in the enteric nervous system.",
+        "snippet": "A multisite optical recording technique consisting of an array of 464 photodiodes was used to measure dynamic changes in transmembrane potentials (Vm) of guinea-pig and mouse enteric neurones stained with the voltage-sensitive dye Di-8-ANEP"
+      },
+      {
+        "doc_id": "12130690",
+        "rank": 5,
+        "score": 76.45149787654309,
+        "title": "Involvement of transient receptor potential vanilloid 1 receptors in protease-activated receptor-2-induced joint inflammation and nociception.",
+        "snippet": "Protease-activated receptor-2 (PAR-2) is a G-protein-coupled receptor activated through proteolytic cleavage. It is localized on epithelial, endothelial and inflammatory cells, as well as on transient receptor potential vanilloid 1 (TRPV1) "
+      }
+    ]
+  }
+]
