@@ -2,16 +2,18 @@
 
 **Thời lượng dự kiến 15 phút**, gồm một đoạn demo hoặc ảnh chụp kết quả. Mỗi phần có gợi ý nội dung để tự thiết kế slide và lời thoại có thể tập đọc. Thay phần trong ngoặc vuông bằng thông tin nhóm. Các mốc tính từ lúc bắt đầu; có thể dành phần hỏi đáp sau phút 15.
 
+Theo rubric của giảng viên, dùng slide 1–2 cho **giới thiệu**, slide 3 cho **chọn term**, slide 4 cho **mô hình và công thức**, slide 5 cho **lập chỉ mục và xử lý truy vấn**, và slide 6–10 cho **đánh giá và diễn giải**. Phần đánh giá gồm SciFact và bảng Cranfield bắt buộc.
+
 | Slide | Nội dung | Mốc nói |
 |---|---|---|
 | 1 | Mở đầu bằng một lỗi gõ | 0:00–0:50 |
 | 2 | Câu hỏi nghiên cứu và dữ liệu | 0:50–2:05 |
-| 3 | Word, character n-gram và chỉ mục | 2:05–3:25 |
+| 3 | Word và character n-gram | 2:05–3:25 |
 | 4 | VSM, BM25 và chọn tham số | 3:25–5:15 |
-| 5 | Cách sinh lỗi và giữ so sánh công bằng | 5:15–6:40 |
+| 5 | Lập chỉ mục và xử lý truy vấn | 5:15–6:40 |
 | 6 | Giao thức E0–E4 và cách đọc MAP | 6:40–8:30 |
 | 7 | Kết quả chính theo mức nhiễu | 8:30–10:35 |
-| 8 | Kết quả theo loại và số lỗi | 10:35–12:05 |
+| 8 | Kết quả theo loại lỗi và đối chiếu Cranfield | 10:35–12:05 |
 | 9 | Demo một truy vấn thật | 12:05–13:50 |
 | 10 | Chi phí, giới hạn và kết luận | 13:50–15:00 |
 
@@ -37,41 +39,39 @@ Khi tìm kiếm, hệ thống nhận truy vấn và chỉ mục, rồi trả dan
 
 Nhóm dùng 809 truy vấn train để chọn tham số và 300 truy vấn test để đo kết quả cuối. Trên test, nhóm đo mức giảm chất lượng theo tỷ lệ và loại lỗi. Từ đó, nhóm xem character n-gram có giữ được chất lượng tốt hơn word unigram hay không.
 
-## Slide 3 · Word, character n-gram và chỉ mục
+## Slide 3 · Word và character n-gram
 
-**Trên slide.** Dùng hai cột `cancer` và `cancre`. Ở hàng word, mỗi cột có một term. Ở hàng char, đánh dấu các đoạn chung `can`, `anc`, `canc`. Thêm một ví dụ posting list nhỏ `cancer → {D1: 2, D7: 1}`.
+**Trên slide.** Dùng hai cột `Hypocretin` và `Hypccretin` từ SciFact 536. Ở hàng word, đánh dấu từ nhiễu là OOV. Ở hàng char, tô các term chung `hyp`, `cret`, `retin`.
 
 **Lời thoại**
 
-Trước khi tính điểm, nhóm chuyển tài liệu và truy vấn thành term. Cả hai dùng cùng bước chuẩn hóa Unicode, chuyển chữ thường và tách dãy chữ hoặc số. Với word unigram, mỗi từ được giữ nguyên thành một term. Vì vậy, *cancer* và *cancre* không còn khớp ở cấp từ.
+Trước khi tính điểm, nhóm chuyển tài liệu và truy vấn thành term. Cả hai dùng cùng bước chuẩn hóa Unicode, chuyển chữ thường và tách dãy chữ hoặc số. Với word unigram, mỗi token thành một term. Ở SciFact 536, phiên bản lỗi *hypccretin* nằm ngoài từ vựng. Word là đối chứng so khớp cả từ, phù hợp khi muốn giữ nguyên các thuật ngữ khoa học.
 
-Với character n-gram, nhóm lấy các đoạn 3, 4 và 5 ký tự liên tiếp bên trong mỗi token. Hai từ trong ví dụ vẫn chia sẻ *can*, *anc* và *canc*. Những đoạn này cho phép truy vấn gõ sai tiếp tục khớp một phần với tài liệu. Cách biểu diễn này cũng có thể tạo khớp giữa các từ khác nghĩa nếu chúng chia sẻ đoạn ký tự.
-
-Sau khi có term, nhóm xây chỉ mục đảo ngược. Chẳng hạn, posting của *cancer* cho biết tài liệu D1 chứa từ đó hai lần và D7 chứa một lần. Khi tìm kiếm, hệ thống đi từ term đến danh sách tài liệu ứng viên. Cùng một loại chỉ mục có thể dùng cho cả VSM và BM25.
+Với character n-gram, nhóm lấy các đoạn 3, 4 và 5 ký tự liên tiếp bên trong mỗi token. Hai phiên bản của thuật ngữ còn 10 term chung, ví dụ *hyp*, *cret* và *retin*. Nhóm dùng cách này để kiểm tra liệu so khớp một phần có giữ được chất lượng khi sai một ký tự. Các đoạn ngắn cũng có thể khớp giữa những từ khác nghĩa, và số posting tăng làm index lớn hơn.
 
 ## Slide 4 · Hai scorer và bước chọn tham số
 
-**Trên slide.** Vẽ ma trận hai hàng VSM/BM25 và hai cột word/char. Ghi M1–M4 vào từng ô. Bên dưới chỉ giữ ba nhãn `min_df`, `k1`, `b` và các giá trị đã chọn.
+**Trên slide.** Vẽ ma trận VSM/BM25 × word/char. Dùng ô chú thích công thức và số liệu thật của truy vấn 536, tài liệu 16056514. VSM sạch dùng `125,0635 / (75,1778 × 14,0884) ≈ 0,11808`. BM25 sạch có `8,2338` điểm từ `hypocretin` và `7,3487` từ ba term khác. Chi tiết phép tính ở [báo cáo](../report/report.md#ví-dụ-tính-điểm-trên-scifact).
 
 **Lời thoại**
 
 Bốn cấu hình đến từ hai lựa chọn riêng. Lựa chọn thứ nhất là biểu diễn word hay char. Lựa chọn thứ hai là cách tính điểm VSM hay BM25. Nhờ vậy, nhóm có thể giữ cùng một scorer rồi so hai biểu diễn, hoặc giữ cùng một biểu diễn rồi so hai scorer.
 
-VSM đưa truy vấn và tài liệu về vector TF-IDF. Từ hiếm có trọng số tương đối cao hơn, sau đó cosine đo mức độ giống nhau giữa hai vector. BM25 cũng dùng tần suất và độ hiếm của term, đồng thời có cơ chế bão hòa. Nếu một từ đã xuất hiện nhiều lần, lần xuất hiện tiếp theo đóng góp thêm ít điểm hơn. BM25 còn điều chỉnh điểm theo độ dài tài liệu.
+VSM đưa truy vấn và tài liệu về vector TF-IDF. Lấy tích vô hướng chia cho tích hai norm thì tài liệu 16056514 nhận cosine khoảng 0,11808 khi truy vấn sạch. BM25 tính từng term bằng độ hiếm, TF bão hòa và độ dài tài liệu. Với cùng truy vấn và tài liệu, *hypocretin* góp khoảng 8,2338 trong tổng 15,5825 điểm. Khi gõ sai, điểm VSM còn 0,05654, còn BM25 giữ 7,3487 từ ba term khác. Xét thứ hạng trên word, VSM đi từ hạng 4 xuống 50 và BM25 đi từ hạng 1 xuống 31.
 
 Ở E0, nhóm thử 20 cấu hình trên tập train sạch và chọn theo MAP. `min_df` là số tài liệu tối thiểu phải chứa term để giữ term trong index. Cả bốn cấu hình chọn `min_df=1`. Với BM25, `k1` điều chỉnh tác động của việc lặp term và `b` điều chỉnh chuẩn hóa độ dài. BM25 word chọn `k1=1,5` và `b=0,75`. BM25 char chọn `k1=1,2` và `b=0,5`. Hai bộ tham số BM25 được chọn riêng. Khi sang test, runner dùng các cấu hình đã khóa từ E0.
 
-## Slide 5 · Nhiễu được tạo thế nào?
+## Slide 5 · Lập chỉ mục và xử lý truy vấn
 
-**Trên slide.** Minh họa bốn phép sửa bằng từ ngắn. Dùng một ví dụ nhỏ về tỷ lệ mục tiêu và tỷ lệ thực tế, chẳng hạn `8 token × 20% → sửa 2 token`.
+**Trên slide.** Dùng hai luồng `corpus → đếm DF/CF → ghi posting` và `truy vấn → phân tích term → tra posting → tính điểm → xếp hạng`. Trích posting thật `hypocretin → {16056514: 1}` và ghi `hypccretin` vắng trong index word.
 
 **Lời thoại**
 
-Noise trong đồ án là lỗi gõ được tạo có kiểm soát. Bốn phép sửa gồm xóa, chèn, thay một ký tự và đổi chỗ hai ký tự kề nhau khác nhau. Ở chế độ mixed, chương trình chọn giữa những phép khả thi trên token đã chọn.
+Để xây index, nhóm quét corpus để đếm DF và CF, lọc vocabulary, rồi quét lại để lưu TF theo tài liệu. Posting thật của *hypocretin* có một mục là tài liệu 16056514 với TF bằng một. Index cũng lưu độ dài, IDF và norm cần cho hai scorer.
 
-Tỷ lệ lỗi tính trên số token đủ điều kiện. Ví dụ truy vấn có tám token như vậy, mục tiêu hai mươi phần trăm tương ứng một phẩy sáu token. Khi làm tròn, chương trình sửa hai token, nên tỷ lệ thực tế của truy vấn đó là hai mươi lăm phần trăm. Mỗi token được chọn tối đa một lần.
+Khi nhận truy vấn 536, hệ thống phân tích query bằng cùng analyzer, tra từng term trong index, lấy hợp các tài liệu ứng viên, cộng điểm và sắp thứ tự. Khi có lỗi, *hypccretin* vắng trong index word. Tài liệu 16056514 vẫn được xét nhờ các từ *state*, *in* và *rats*. Vì vậy lỗi làm tài liệu mất phần điểm của thuật ngữ chính và tụt hạng.
 
-Nhóm lặp các điều kiện nhiễu với năm seed từ 42 đến 46. Cùng seed, ID và điều kiện tạo lại cùng biến thể. Trong một lượt so sánh, cả bốn cấu hình gặp cùng lỗi gõ, trên cùng tập tài liệu và cùng qrels. Điều này giúp so sánh trực tiếp những ranking sinh ra từ cùng đầu vào.
+Giữa bản sạch và bản nhiễu, chỉ mục và qrels được dùng lại. Bốn cấu hình nhận cùng truy vấn biến thể trong một điều kiện để so sánh cách tính điểm và cách chọn term.
 
 ## Slide 6 · Ma trận thực nghiệm và MAP
 
@@ -80,6 +80,8 @@ Nhóm lặp các điều kiện nhiễu với năm seed từ 42 đến 46. Cùng
 **Lời thoại**
 
 E0 dùng để chọn tham số trên train. Sau đó, E1 đo bốn baseline sạch, mỗi cấu hình có một baseline riêng. E2 thử mixed ở bốn tỷ lệ mục tiêu là mười, hai mươi, ba mươi và năm mươi phần trăm. E3 tách riêng bốn loại lỗi ở mức hai mươi phần trăm. E4 sửa đúng một hoặc hai token và so hai mức trên cùng tập truy vấn đủ điều kiện. Với SciFact, cả 300 truy vấn test đều đủ điều kiện E4.
+
+Bốn phép sửa là xóa, chèn, thay và đảo hai ký tự kề nhau. Mixed chọn giữa các phép khả thi. Chương trình làm tròn số token cần sửa và chạy với seed 42–46. Cùng seed, truy vấn và điều kiện cho cùng biến thể.
 
 Độ đo chính là MAP. Trước hết, AP chấm từng truy vấn. Khi gặp một tài liệu có qrel dương, ta tính precision tới vị trí đó. Cộng các precision này rồi chia cho tổng số tài liệu qrel dương của truy vấn. Cách tính này thưởng cho tài liệu liên quan xuất hiện sớm và vẫn tính đến tài liệu liên quan bị bỏ sót. MAP là trung bình AP qua các truy vấn. Nhóm tính trên ranking đầy đủ của các hit có điểm dương. Báo cáo còn có P@5, P@10, Recall@10, nDCG@10 và tỷ lệ ranking rỗng.
 
@@ -99,15 +101,22 @@ VSM cũng cho thấy xu hướng tương tự khi so theo biểu diễn. Ở m�
 
 Một điểm cần đọc đúng là chất lượng tuyệt đối và mức suy giảm từ baseline trả lời hai câu hỏi khác nhau. Nếu truy vấn sạch, BM25 word cho MAP cao nhất trong bốn cấu hình. Nếu truy vấn có nhiễu mixed ở mức cao như trong thí nghiệm này, BM25 char giữ được MAP cao hơn. Hai quan sát này cùng có thể đúng vì điểm xuất phát và tốc độ giảm của chúng khác nhau.
 
-## Slide 8 · Loại lỗi và số token bị sửa
+## Slide 8 · Loại lỗi, số lỗi và đối chiếu Cranfield
 
-**Trên slide.** Dùng [biểu đồ theo loại lỗi](../results/p15-scifact-20261125/figures/error_type_drop.png) và [biểu đồ E4](../results/p15-scifact-20261125/figures/fixed_edits_drop.png). Nếu diện tích hẹp, ưu tiên biểu đồ E3 và ghi hai số BM25 của E4 bên cạnh.
+**Trên slide.** Ưu tiên bảng dưới đây. Dùng một chú thích ngắn cho E3/E4 hoặc để [biểu đồ theo loại lỗi](../results/p15-scifact-20261125/figures/error_type_drop.png) và [biểu đồ E4](../results/p15-scifact-20261125/figures/fixed_edits_drop.png) ở slide dự phòng.
+
+| Cranfield sạch | MAP | P | R | F1 |
+|---|---:|---:|---:|---:|
+| VSM word | **0,2816** | 0,0053 | 0,9956 | 0,0105 |
+| BM25 word | 0,2794 | 0,0053 | 0,9956 | 0,0105 |
+| VSM char | 0,2666 | 0,0051 | 0,9997 | 0,0102 |
+| BM25 char | 0,2542 | 0,0051 | 0,9997 | 0,0102 |
 
 **Lời thoại**
 
-Khi tách từng loại lỗi ở E3, thứ tự theo mức giảm trung bình thay đổi tùy cấu hình. Chẳng hạn substitution gây giảm nhiều nhất cho BM25 word, khoảng 4,30 điểm phần trăm. Với BM25 char, deletion có mức giảm lớn nhất, khoảng 1,62 điểm. Một số thanh độ lệch chuẩn chồng lấn, nên nhóm xem đây là thứ tự quan sát được qua năm seed.
+Trên SciFact, loại lỗi gây giảm nhiều nhất thay đổi theo cấu hình. Ở E4, khi chuyển từ sửa một token sang hai token, cả bốn cấu hình đều giảm MAP thêm.
 
-Ở E4, nhóm đổi từ tỷ lệ phần trăm sang số token cố định vì hai truy vấn có độ dài khác nhau có thể được sửa số từ khác nhau dù đặt cùng tỷ lệ. Khi chuyển từ sửa một token sang hai token, cả bốn cấu hình đều giảm MAP thêm. Với hai token lỗi, BM25 word giảm 5,97 điểm phần trăm, còn BM25 char giảm 1,18 điểm so với baseline của từng cấu hình trên cùng tập truy vấn. Kết quả đó bổ sung cho xu hướng đã thấy ở biểu đồ mixed.
+Theo yêu cầu của đồ án, nhóm đánh giá thêm 225 truy vấn sạch trên Cranfield với nguyên cấu hình đã chọn trên SciFact. VSM word đạt MAP cao nhất, khoảng 0,2816. P, R và F1 ở bảng này tính trên toàn bộ hit có điểm dương. Cách lấy này đạt recall gần một vì tìm thấy hầu hết tài liệu liên quan, đồng thời precision thấp vì trả về nhiều tài liệu khác. Khi nhìn top 10, BM25 word có F1@10 cao nhất, khoảng 0,2604. Kết quả Cranfield bổ sung một phép đối chiếu trên truy vấn sạch. Để thấy lỗi gõ thay đổi ranking cụ thể thế nào, em chuyển sang demo SciFact 536.
 
 ## Slide 9 · Demo truy vấn 536
 

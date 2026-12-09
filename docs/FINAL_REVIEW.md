@@ -42,3 +42,7 @@ foreach ($query in @($clean, $noisy)) {
 ## Phạm vi gói bàn giao
 
 Gói ZIP chứa mã nguồn, cấu hình, kiểm thử, tài liệu, báo cáo Markdown, slide PDF, bảng/hình, danh sách term E0, kết quả E0, metric từng lượt và từng truy vấn, các manifest, log và bằng chứng kiểm tra. Corpus gốc, venv, index JSON và khoảng 18,55 GB ranking đầy đủ vẫn nằm trong workspace cục bộ. Khi cần tái chạy ở máy khác, lấy SciFact và làm theo README. Có thể xác minh file ranking gốc bằng manifest P14 hoặc tái tạo sau khi tải dữ liệu.
+
+## Cập nhật theo rubric giảng viên
+
+Bản làm việc hiện tại bổ sung bảng Cranfield chạy trên 225 truy vấn, đồng thời dùng ví dụ SciFact 536 cho cả chọn term, tính điểm và lập chỉ mục. Dùng báo cáo, kịch bản và bộ slide theo rubric dưới đây. Gói ZIP ngày 30/11 là bản rà soát trước đợt cập nhật này. [Báo cáo](../report/report.md) · [Kịch bản](../slides/SPEAKER_SCRIPT.md) · [Slide theo rubric](../slides/presentation-rubric.pdf) · [Kết quả Cranfield](../results/cranfield/summary.csv)

@@ -61,7 +61,9 @@ def build(output: Path):
         tuple(case["models"][model][phase]["relevant_ranks"][relevant] for phase in ("clean", "noisy"))
         for model in ("M2", "M4")
     ]
-    total = 8
+    with (ROOT / "results/cranfield/summary.csv").open(encoding="utf-8", newline="") as stream:
+        cranfield = list(csv.DictReader(stream))
+    total = 10
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("xb") as stream, PdfPages(stream, metadata={
         "Title": "Ảnh hưởng của lỗi chính tả đến truy xuất tài liệu trên BEIR SciFact",
@@ -81,25 +83,34 @@ def build(output: Path):
                  color=MUTED, fontsize=13, linespacing=1.55)
         save(fig)
 
-        fig = page("Từ văn bản đến kết quả tìm kiếm", 2, total)
+        fig = page("Chọn term · word và character n-gram", 2, total)
         points(fig, (
-            ("1. Phân tích tài liệu và lập chỉ mục", "Ghép title với abstract. Index đảo ngược ánh xạ term đến tài liệu và TF."),
-            ("2. Phân tích truy vấn bằng cùng analyzer", "Word giữ token nguyên. Char lấy các đoạn 3–5 ký tự liên tiếp trong token."),
-            ("3. Tính điểm và xếp hạng", "VSM dùng cosine trên TF-IDF. BM25 dùng TF bão hòa, IDF và độ dài tài liệu."),
-            ("4. Đối chiếu qrels", "MAP tính trên toàn bộ hit có điểm dương hữu hạn. Báo thêm P@5, Recall@10 và nDCG@10."),
+            ("SciFact 536 · Hypocretin → Hypccretin", "Cùng truy vấn và tài liệu dùng một quy tắc chuẩn hóa. Chỉ thay cách biểu diễn."),
+            ("Word · giữ nguyên thuật ngữ", "Word unigram phân biệt các term hoàn chỉnh. Hypccretin nằm ngoài từ vựng."),
+            ("Char · giữ lại đoạn con khi có lỗi", "Hai token còn 10 n-gram chung, gồm hyp (3 ký tự), cret (4) và retin (5)."),
+            ("Điểm đánh đổi", "Char giữ khớp một phần. Các đoạn chung cũng có thể khớp từ khác nghĩa và làm index lớn hơn."),
         ), step=0.145)
         save(fig)
 
-        fig = page("Sinh lỗi và kiểm soát phép so sánh", 3, total)
+        fig = page("Hai công thức xếp hạng · SciFact 536", 3, total)
         points(fig, (
-            ("Bốn phép sửa", "Xóa, chèn, thay ký tự và đổi chỗ hai ký tự kề nhau. Mixed chọn giữa các phép khả thi."),
-            ("Một ví dụ", "Hypocretin → Hypccretin. Truy vấn nhiễu giữ ID và qrels của truy vấn gốc."),
-            ("Tái lập với seed 42–46", "Cùng seed, ID và điều kiện tạo cùng biến thể. Bốn cấu hình dùng chung biến thể."),
-            ("Làm tròn theo số token đủ điều kiện", "Ví dụ 8 token và mục tiêu 20% thì sửa 2 token, tương ứng 25% thực tế cho truy vấn đó."),
+            ("Tài liệu 16056514 · word index", "TF của hypocretin là 1, DF là 1. Tài liệu dài 220 token, so với trung bình 225,22."),
+            ("VSM · cosine trên TF-IDF", "Truy vấn sạch    125,0635 / (75,1778 × 14,0884) ≈ 0,11808."),
+            ("BM25 · tổng điểm của các term khớp", "Hypocretin góp 8,2338. State, in và rats góp 7,3487. Tổng sạch là 15,5825."),
+            ("Hạng tài liệu sau lỗi", "VSM word từ 4 xuống 50. BM25 word từ 1 xuống 31."),
         ), step=0.145)
         save(fig)
 
-        fig = page("E0 chọn tham số, E1–E4 đo trên test", 4, total)
+        fig = page("Lập chỉ mục và xử lý truy vấn", 4, total)
+        points(fig, (
+            ("Lượt 1 · phân tích corpus", "Tính TF, DF và CF, sau đó chọn vocabulary theo ngưỡng DF."),
+            ("Lượt 2 · tạo posting list", "Posting thực tế hypocretin → {16056514: 1}. Lưu thêm độ dài, norm và IDF."),
+            ("Truy vấn 536 · tra term và lấy ứng viên", "Hypccretin vắng trong word index. Tài liệu 16056514 vẫn khớp state, in và rats."),
+            ("Tính điểm và sắp hạng", "Cộng điểm bằng VSM hoặc BM25, rồi sắp giảm dần. Khi hòa, dùng doc ID tăng dần."),
+        ), step=0.145)
+        save(fig)
+
+        fig = page("E0 chọn tham số, E1–E4 đo trên test", 5, total)
         points(fig, (
             ("E0 · 20 ứng viên trên train sạch", "Chọn min_df=1 cho cả bốn. BM25 word chọn k1=1,5 và b=0,75. Char chọn 1,2 và 0,5."),
             ("E1 · 4 baseline sạch", "Mỗi cấu hình có baseline riêng để tính mức giảm tuyệt đối và tương đối."),
@@ -108,7 +119,7 @@ def build(output: Path):
         ), step=0.145)
         save(fig)
 
-        fig = page("Char giảm ít MAP hơn ở mức nhiễu cao", 5, total)
+        fig = page("Char giảm ít MAP hơn ở mức nhiễu cao", 6, total)
         picture(fig, "mixed_rate_map", [0.04, 0.15, 0.60, 0.63])
         fig.text(0.67, 0.72, "MAP sạch → mixed 50%", fontsize=17, weight="bold", color=TEAL)
         for i, name in enumerate(NAMES, 1):
@@ -119,14 +130,35 @@ def build(output: Path):
         fig.text(0.67, 0.20, "300 truy vấn test\nMỗi mức nhiễu dùng 5 seed", fontsize=12, color=MUTED)
         save(fig)
 
-        fig = page("Loại lỗi và số token bị sửa", 6, total)
+        fig = page("Loại lỗi và số token bị sửa", 7, total)
         picture(fig, "error_type_drop", [0.035, 0.24, 0.465, 0.53])
         picture(fig, "fixed_edits_drop", [0.51, 0.24, 0.465, 0.53])
         fig.text(0.06, 0.17, "E3 · Loại gây giảm mạnh nhất thay đổi theo cấu hình.", fontsize=13, color=INK)
         fig.text(0.53, 0.17, "E4 · Hai token lỗi làm MAP giảm hơn một token.", fontsize=13, color=INK)
         save(fig)
 
-        fig = page("Demo · truy vấn 536", 7, total)
+        fig = page("Đánh giá bắt buộc trên Cranfield", 8, total)
+        ax = fig.add_axes([0.065, 0.27, 0.87, 0.45])
+        ax.axis("off")
+        fields = ("MAP", "P", "R", "F1", "F1@10")
+        table = ax.table(
+            cellText=[[name, *(number(row[key]) for key in fields)]
+                      for name, row in zip(NAMES, cranfield, strict=True)],
+            colLabels=["Cấu hình", *fields], cellLoc="center", loc="center",
+        )
+        table.auto_set_font_size(False)
+        table.set_fontsize(14)
+        table.scale(1, 2.1)
+        for (row, _), cell in table.get_celld().items():
+            cell.set_edgecolor("#D4DFE7")
+            cell.set_facecolor(TEAL if row == 0 else "white" if row % 2 else BG)
+            cell.get_text().set_color("white" if row == 0 else INK)
+        fig.text(0.065, 0.75, "225 truy vấn sạch · cùng tham số đã chọn trên SciFact", color=MUTED, fontsize=15)
+        fig.text(0.065, 0.20, "MAP và P/R/F1 dùng toàn bộ hit có điểm dương. F1@10 dùng top 10.",
+                 color=INK, fontsize=13)
+        save(fig)
+
+        fig = page("Demo · truy vấn 536", 9, total)
         points(fig, (
             ("Truy vấn sạch", case["original"]),
             ("Truy vấn nhiễu", case["noisy"]),
@@ -136,7 +168,7 @@ def build(output: Path):
         ), step=0.145)
         save(fig)
 
-        fig = page("Đổi độ bền lấy chi phí chỉ mục", 8, total)
+        fig = page("Đổi độ bền lấy chi phí chỉ mục", 10, total)
         points(fig, (
             ("Chất lượng", "BM25 word dẫn đầu khi sạch. BM25 char đạt MAP cao nhất ở mixed 30% và 50%."),
             ("Chi phí", f'Index char {number(cost["char"]["size_MiB"], 2)} MiB, word '
@@ -149,5 +181,5 @@ def build(output: Path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "slides/presentation.pdf")
+    parser.add_argument("--output", type=Path, default=ROOT / "slides/presentation-rubric.pdf")
     build(parser.parse_args().output)

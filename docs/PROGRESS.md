@@ -117,6 +117,13 @@ Mở rộng sửa lỗi theo từ điển: chưa triển khai; chỉ thực hi�
 
 ## 9. Nhật ký gần nhất
 
+### Bổ sung theo rubric giảng viên
+
+- Thay ví dụ tự tạo ở các phần chọn term, công thức xếp hạng và lập chỉ mục trong báo cáo/kịch bản bằng truy vấn SciFact 536, tài liệu 16056514, posting và điểm thật. Kết quả E0–E4 trên SciFact vẫn là thực nghiệm chính về lỗi gõ.
+- Thêm `src.cranfield` để chạy cấu hình E0 đã chốt trên Cranfield sạch. Xuất MAP, P, R, F1 và các chỉ số ở top 10, cùng metric từng truy vấn và manifest. Xem [README](../README.md) để chạy.
+- Đã chạy Cranfield 1400 trên 225 truy vấn sạch với bốn cấu hình cố định từ E0. Giữ nguyên hai tài liệu rỗng của archive. Xuất 900 dòng theo query và bảng MAP/P/R/F1 trong [results/cranfield](../results/cranfield/summary.csv).
+- Đối chiếu 2.700 giá trị AP, P@10 và R@10 với `ir-measures`, đồng thời kiểm tra F1 và các trung bình độc lập. Cập nhật báo cáo, kịch bản và [slide theo rubric](../slides/presentation-rubric.pdf).
+
 ### 2026-11-30 — Rà soát P18
 
 - `pip check`, 30 test và 6 subtest đạt. Tính lại 204 checksum ranking và 50 checksum bộ nhiễu, đối chiếu 61.200 dòng metric, tái tạo 12 tệp P15 giống từng byte và kiểm tra báo cáo.

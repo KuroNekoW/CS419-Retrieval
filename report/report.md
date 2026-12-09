@@ -37,13 +37,15 @@ Năm câu hỏi nghiên cứu lần lượt xét tác động của lỗi lên c
 
 Truy xuất thông tin tìm và xếp hạng tài liệu theo nhu cầu biểu đạt trong truy vấn. Chỉ mục đảo ngược ánh xạ term sang danh sách tài liệu chứa term đó. VSM xem tài liệu và truy vấn như hai vector có trọng số, rồi tính cosine. BM25 điều chỉnh trọng số theo độ hiếm của term, giảm lợi ích cận biên khi TF tăng và chuẩn hóa theo độ dài tài liệu. [Manning và cộng sự, 2008](https://doi.org/10.1017/CBO9780511809071) · [Robertson và Zaragoza, 2009](https://doi.org/10.1561/1500000019)
 
-Nghiên cứu của Zhuang và Zuccon ghi nhận truy vấn có lỗi gõ làm giảm hiệu quả của mô hình truy xuất và xếp hạng dựa trên BERT trên MS MARCO. Kết quả đó đặt ra câu hỏi tương tự cho hai mô hình từ vựng trong đồ án. Biểu diễn n-gram ký tự có thể giữ những đoạn con quanh vị trí lỗi. Ví dụ `cancer` và `cancre` vẫn chia sẻ `can`, `anc` và `canc`, trong khi word unigram biểu diễn chúng bằng hai term khác nhau. [Zhuang và Zuccon, 2021](https://aclanthology.org/2021.emnlp-main.225/)
+Nghiên cứu của Zhuang và Zuccon ghi nhận truy vấn có lỗi gõ làm giảm hiệu quả của mô hình truy xuất và xếp hạng dựa trên BERT trên MS MARCO. Kết quả đó đặt ra câu hỏi tương tự cho hai mô hình từ vựng trong đồ án. Biểu diễn n-gram ký tự có thể giữ những đoạn con quanh vị trí lỗi, như ca truy vấn SciFact 536 ở phần chọn term. [Zhuang và Zuccon, 2021](https://aclanthology.org/2021.emnlp-main.225/)
 
 SciFact gốc hỗ trợ chọn evidence và xác minh nhận định khoa học. BEIR cung cấp biến thể dùng cho xếp hạng tài liệu theo qrels. Trong đồ án, một abstract có qrel dương được tính là liên quan bất kể nó ủng hộ hay bác bỏ nhận định. [Wadden và cộng sự, 2020](https://aclanthology.org/2020.emnlp-main.609/) · [Thakur và cộng sự, 2021](https://arxiv.org/abs/2104.08663)
 
 ## 3. Phân tích và chọn term
 
-Corpus là title ghép với text, ngăn bằng một khoảng trắng. Pipeline chuẩn hóa Unicode NFKC, chuyển chữ thường, rồi tách token theo các dãy `[a-z0-9]+`. Giữ chữ số và stopword. Word dùng các token này làm term. Char sinh tất cả cửa sổ ký tự 3, 4 và 5 bên trong từng token. Token ngắn hơn 3 ký tự mang tiền tố `short:` để giữ thông tin. Ví dụ `DNA` cho `dna`, còn `5` cho `short:5` ở cấu hình char. Tài liệu và truy vấn dùng cùng analyzer.
+Corpus là title ghép với text, ngăn bằng một khoảng trắng. Pipeline chuẩn hóa Unicode NFKC, chuyển chữ thường, rồi tách token theo các dãy `[a-z0-9]+`. Giữ chữ số và stopword. Word dùng các token này làm term. Char sinh tất cả cửa sổ ký tự 3, 4 và 5 bên trong từng token. Token ngắn hơn 3 ký tự mang tiền tố `short:` để giữ thông tin. Tài liệu và truy vấn dùng cùng analyzer.
+
+Ở truy vấn SciFact **536**, biến thể mixed 20%, seed 42 sửa `Hypocretin → Hypccretin`. Word giữ `hypocretin` trong truy vấn sạch, còn `hypccretin` là OOV. Char giữ được 10 term chung giữa hai token, gồm `hyp` (3 ký tự), `cret` (4) và `retin` (5). Nhóm dùng word làm đối chứng vì so khớp nguyên từ có thể phân biệt thuật ngữ chuyên ngành rõ hơn. Char kiểm tra giả thuyết rằng các đoạn con còn nguyên có thể bảo toàn khớp khi một ký tự đổi. Hai cách dùng cùng dữ liệu và analyzer chuẩn hóa để so sánh, cùng với chi phí index và latency ở Chương 7. [Ca truy vấn 536](../results/p15-scifact-20261125/cases.json)
 
 Lượt phân tích đầu đếm TF trong từng tài liệu, cộng vào CF của term và tăng DF một lần cho mỗi tài liệu chứa term. Giữ term nếu `DF ≥ min_df` và `DF / N ≤ max_df_ratio`. Analyzer mặc định dùng `max_df_ratio=1.0`; E0 so sánh `min_df=1` và `min_df=2`. Lượt kế tiếp cập nhật postings, độ dài tài liệu và norm bằng các term được giữ. DF, CF và vocabulary chỉ dựa trên corpus. [Mã tiền xử lý](../src/preprocessing.py) · [Mã chọn term](../src/term_selection.py)
 
@@ -78,7 +80,19 @@ $$
 
 $V$ là vocabulary của index. Phép tổng đi qua các term truy vấn phân biệt. $k_1$ điều khiển độ bão hòa của TF, còn $b$ điều khiển mức chuẩn hóa độ dài. Khi $\overline L=0$, ranking rỗng. [BM25 scorer](../src/bm25.py)
 
-Ví dụ tính tay với hai tài liệu `alpha alpha beta` và `alpha`, dùng truy vấn `alpha`. VSM cho tài liệu thứ hai cosine 1, còn tài liệu thứ nhất nhận $(1+\ln 2)/\sqrt{(1+\ln 2)^2+(1+\ln(3/2))^2}$ vì còn trọng số của `beta`. Với BM25 mặc định $k_1=1{,}2$ và $b=0{,}75$, độ dài trung bình là 2. Điểm lần lượt là $\ln(1{,}2)\times 4{,}4/3{,}65$ và $\ln(1{,}2)\times 2{,}2/1{,}75$, cho thấy chuẩn hóa độ dài có thể đưa tài liệu ngắn lên trên dù TF thấp hơn.
+### Ví dụ tính điểm trên SciFact
+
+Truy vấn **536** có qrel dương cho tài liệu **16056514**. Trên word index, $N=5183$, $df_{\mathrm{hypocretin}}=1$, và TF của `hypocretin` là 1 trong cả truy vấn và tài liệu. Tài liệu dài 220 token so với trung bình 225,2209. Các term khác khớp là `state`, `in` và `rats`.
+
+- **VSM.** Với truy vấn sạch, tích vô hướng là 125,0635. Norm tài liệu và truy vấn lần lượt là 75,1778 và 14,0884. Cosine xấp xỉ $125.0635/(75.1778\times14.0884)=0.11808$. Khi mất term `hypocretin`, cả tử số lẫn norm truy vấn đổi. Điểm giảm còn 0,05654.
+- **BM25.** Với $k_1=1.5$ và $b=0.75$, IDF của `hypocretin` xấp xỉ 8,1479. Term này đóng góp $8.1479\times 2.5/[1+1.5(0.25+0.75\times220/225.2209)]\approx 8.2338$. Ba term còn lại đóng góp tổng cộng 7,3487 và giữ nguyên khi sửa lỗi. Điểm sạch là 15,5825.
+
+| Scorer word | Điểm sạch → nhiễu | Hạng sạch → nhiễu |
+|---|---|---|
+| VSM | 0,11808 → 0,05654 | 4 → 50 |
+| BM25 | 15,58247 → 7,34871 | 1 → 31 |
+
+Thang điểm của mỗi scorer khác nhau. So sánh thứ hạng hoặc MAP để đánh giá chất lượng tương đối.
 
 ## 5. Thiết kế và hiện thực hệ thống
 
@@ -96,7 +110,9 @@ flowchart LR
 
 *Hình 1. Luồng dữ liệu và xử lý truy vấn.*
 
-Một posting list có dạng `term → {doc_id: tf}`. Ví dụ `alpha → {D1: 2, D2: 1}`. Index lưu DF, CF, độ dài và norm từng tài liệu, IDF của hai scorer, tiêu đề, snippet, cấu hình analyzer, schema và checksum corpus. Hai lượt xây dựng có chi phí xấp xỉ tuyến tính theo số occurrence term, chưa tính sắp xếp từ vựng và I/O. Truy xuất duyệt posting của các term khớp, cộng điểm, chuẩn hóa theo mô hình rồi sắp theo điểm giảm dần và doc ID dạng chuỗi tăng dần khi hòa điểm. Batch scorer dùng mảng NumPy cho posting thưa và bộ tích lũy theo tài liệu. [Mã index](../src/inverted_index.py) · [Batch scorer](../src/batch_scoring.py)
+Index lưu DF, CF, độ dài và norm từng tài liệu, IDF của hai scorer, tiêu đề, snippet, cấu hình analyzer, schema và checksum corpus. Thuật toán xây index có hai lượt. Lượt đầu phân tích từng tài liệu, đếm TF rồi cộng DF và CF để lọc term. Lượt sau đếm term đã giữ, ghi posting `term → {doc_id: tf}` và tính độ dài, norm tài liệu. Với corpus SciFact, posting word của `hypocretin` là **`{16056514: 1}`**. Hai lượt có chi phí xấp xỉ tuyến tính theo số occurrence term, chưa tính sắp xếp từ vựng và I/O.
+
+Khi xử lý truy vấn 536, hệ thống nạp word index, dùng cùng analyzer, bỏ OOV và lấy hợp ứng viên từ posting của các term khớp. `hypocretin` đưa tài liệu 16056514 vào tập ứng viên và góp điểm. Với biến thể `hypccretin`, lookup term này không trả posting, nhưng tài liệu vẫn là ứng viên nhờ `state`, `in` và `rats`. Sau đó scorer cộng điểm, chuẩn hóa và sắp theo điểm giảm dần rồi doc ID dạng chuỗi tăng dần khi hòa điểm. Batch scorer dùng mảng NumPy cho posting thưa và bộ tích lũy theo tài liệu. [Mã index](../src/inverted_index.py) · [Xử lý truy vấn](../src/retrieval.py) · [Batch scorer](../src/batch_scoring.py)
 
 ```mermaid
 flowchart TD
@@ -271,6 +287,23 @@ Trong ba ca 536, 237 và 692, BM25 char giữ tài liệu qrel dương ở hạn
 5. **RQ5.** Char giảm ít MAP hơn word trong tất cả các mức mixed, ở cả VSM và BM25. Lợi ích đi kèm với index lớn hơn và latency cao hơn.
 
 Cấu hình BM25 word và char có tham số tối ưu khác nhau. Kết quả BM25 vì vậy phản ánh hiệu năng của hai cấu hình được chọn trên train. Các độ lệch chuẩn mô tả độ biến thiên qua seed và chưa được dùng để kiểm định ý nghĩa thống kê. Qrels thưa, lĩnh vực khoa học chuyên biệt và phép sinh lỗi tổng hợp giới hạn khả năng khái quát sang tập tài liệu khác hoặc lỗi gõ tự nhiên. [Phân tích P15](../results/p15-scifact-20261125/analysis.md)
+
+### 7.5 Đánh giá bổ sung trên Cranfield
+
+Theo yêu cầu của giảng viên, dùng bộ Cranfield 1400 để đánh giá riêng bốn cấu hình M1–M4 trên truy vấn sạch. Giữ nguyên cấu hình đã chọn ở E0 trên SciFact, xây index từ corpus Cranfield và dùng qrels Cranfield để chấm điểm. Gộp các mức nhãn dương thành nhãn liên quan. [Nguồn bộ Cranfield](https://ir.dcs.gla.ac.uk/resources/test_collections/cran/) · [Quy ước nhãn](https://ir-datasets.com/cranfield.html)
+
+MAP dùng ranking đầy đủ của hit có điểm dương hữu hạn. P, R và F1 dùng toàn bộ tập hit này, đồng thời báo thêm P@10, R@10 và F1@10 để thấy chất lượng ở đầu ranking. Tính F1 trên từng truy vấn bằng $2PR/(P+R)$ và bằng 0 nếu cả hai bằng 0, rồi lấy trung bình qua các truy vấn được đánh giá. [Trình đánh giá Cranfield](../src/cranfield.py)
+
+Archive đã xác thực gồm **1.400 tài liệu, 225 truy vấn và 1.837 qrels**, trong đó 1.612 qrels có nhãn dương. Giữ hai tài liệu rỗng `471` và `995` theo ID gốc. Cả 225 truy vấn được dùng để tính trung bình ở mọi cấu hình.
+
+| Cấu hình | MAP | P | R | F1 | P@10 | R@10 | F1@10 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| M1 · VSM word | **0,2816** | 0,0053 | 0,9956 | 0,0105 | 0,2218 | 0,3703 | 0,2512 |
+| M2 · BM25 word | 0,2794 | 0,0053 | 0,9956 | 0,0105 | **0,2293** | **0,3863** | **0,2604** |
+| M3 · VSM char | 0,2666 | 0,0051 | 0,9997 | 0,0102 | 0,2107 | 0,3697 | 0,2418 |
+| M4 · BM25 char | 0,2542 | 0,0051 | 0,9997 | 0,0102 | 0,1942 | 0,3444 | 0,2239 |
+
+VSM word dẫn đầu MAP trên Cranfield sạch. BM25 word dẫn đầu P@10, R@10 và F1@10. Khi lấy toàn bộ hit, word và char đều đạt recall gần 1, nhưng precision khoảng 0,005 vì tập hit gồm nhiều tài liệu không có nhãn liên quan. Các chỉ số ở top 10 cho thấy rõ hơn chất lượng ở đầu ranking. Cranfield ở đây đo truy vấn sạch với cấu hình chọn trên SciFact. Kết luận về độ bền trước lỗi gõ dựa trên E1–E4 của SciFact. [Bảng kết quả](../results/cranfield/summary.csv) · [Metric từng truy vấn](../results/cranfield/per_query.csv) · [Manifest Cranfield](../results/cranfield/manifest.json)
 
 ## 8. Kết luận
 

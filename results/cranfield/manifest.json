@@ -1,0 +1,79 @@
+{
+  "dataset": "Cranfield 1400",
+  "source": "https://ir.dcs.gla.ac.uk/resources/test_collections/cran/",
+  "archive_sha256": "8a1b4594aab4f49cf9227af4c1262c4c52c6a8969d019211736fd9c03963dea9",
+  "documents_sha256": "b234544b6ceccd131520df4a3cb6d42aee6576eb577933d047e722bbfe7b0b09",
+  "member_sha256": {
+    "cran.all.1400": "b234544b6ceccd131520df4a3cb6d42aee6576eb577933d047e722bbfe7b0b09",
+    "cran.qry": "99578ceb88941ef89c14faf7c63c23776a376d8fba319b990f01d0c601d8b03f",
+    "cranqrel": "92e54b58dac0b980152178f350d892fae66c8a239b8a11715b835fb8d2f6bc0e"
+  },
+  "documents": 1400,
+  "queries": 225,
+  "qrel_counts_by_grade": {
+    "-1": 225,
+    "1": 128,
+    "2": 387,
+    "3": 734,
+    "4": 363
+  },
+  "empty_document_ids": [
+    "471",
+    "995"
+  ],
+  "selection_sha256": "8de92be21d4da558aa12b5184e5a7db217d3aad1b9b26e707ec1827b5997f545",
+  "models": {
+    "M1": {
+      "analyzer": {
+        "kind": "word",
+        "max_df_ratio": 1.0,
+        "min_df": 1
+      },
+      "b": null,
+      "candidate_id": "M1-df1",
+      "k1": null,
+      "model_id": "M1",
+      "scorer": "vsm"
+    },
+    "M2": {
+      "analyzer": {
+        "kind": "word",
+        "max_df_ratio": 1.0,
+        "min_df": 1
+      },
+      "b": 0.75,
+      "candidate_id": "M2-df1-k1-1.5-b-0.75",
+      "k1": 1.5,
+      "model_id": "M2",
+      "scorer": "bm25"
+    },
+    "M3": {
+      "analyzer": {
+        "kind": "char",
+        "max_df_ratio": 1.0,
+        "min_df": 1
+      },
+      "b": null,
+      "candidate_id": "M3-df1",
+      "k1": null,
+      "model_id": "M3",
+      "scorer": "vsm"
+    },
+    "M4": {
+      "analyzer": {
+        "kind": "char",
+        "max_df_ratio": 1.0,
+        "min_df": 1
+      },
+      "b": 0.5,
+      "candidate_id": "M4-df1-k1-1.2-b-0.5",
+      "k1": 1.2,
+      "model_id": "M4",
+      "scorer": "bm25"
+    }
+  },
+  "relevance": "grade > 0",
+  "aggregation": "macro over included queries",
+  "MAP_ranking": "all positive finite hits",
+  "P_R_F1_set": "all positive finite hits; P@10, R@10, F1@10 also reported"
+}

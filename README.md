@@ -105,4 +105,16 @@ Các CSV và PNG nhỏ của P15 được lưu trong [results/p15-scifact-202611
 | Script phân tích báo thiếu ranking hoặc seed | Dùng đường dẫn đến đợt có đủ E0 và E1–E4. Bảng phân tích trường hợp đọc ranking cùng variant của bốn lượt đã chọn. |
 | Chỉ thấy CSV, hình và báo cáo sau khi lấy mã nguồn | Các bản công bố nhỏ nằm dưới `results/`. Với dữ liệu và ranking đầy đủ, dùng artifact cục bộ của P14 hoặc chạy lại bước 2–5. |
 
+## 7. Đánh giá Cranfield theo rubric
+
+Đặt `cran.tar.gz` từ [bộ sưu tập Cranfield của Glasgow](https://ir.dcs.gla.ac.uk/resources/test_collections/cran/) tại `data/raw/cranfield/cran.tar.gz`, rồi chạy:
+
+```powershell
+& $py -m src.cranfield --output results/cranfield
+```
+
+Thêm `--download` nếu máy truy cập được máy chủ Glasgow. Dùng `--selection <selected_config.yaml>` nếu cấu hình E0 nằm ở thư mục khác. Kết quả gồm `summary.csv`, `per_query.csv` và `manifest.json`. MAP dùng ranking đầy đủ. P, R và F1 được báo trên toàn bộ hit có điểm dương cùng bộ chỉ số ở top 10. Giữ nguyên tham số đã chọn từ SciFact.
+
+Đợt chạy đã lưu tại [bảng Cranfield](results/cranfield/summary.csv) dùng đủ 225 truy vấn. [Slide theo rubric](slides/presentation-rubric.pdf) có bảng tổng hợp để trình bày.
+
 Tiến độ, bằng chứng kiểm thử và các quyết định thực nghiệm được ghi trong [docs/PROGRESS.md](docs/PROGRESS.md).
