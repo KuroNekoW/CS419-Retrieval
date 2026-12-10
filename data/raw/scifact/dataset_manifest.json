@@ -1,0 +1,31 @@
+{
+  "dataset": "BEIR SciFact",
+  "source_url": "https://huggingface.co/datasets/BeIR/scifact",
+  "qrels_source_url": "https://huggingface.co/datasets/BeIR/scifact-qrels",
+  "download_script": "download_scifact_hf.py",
+  "hub_cache_main_refs_at_validation": {
+    "BeIR/scifact": "b3b5335604bf5ee3c4447671af975ea25143d4f5",
+    "BeIR/scifact-qrels": "2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029"
+  },
+  "validated_at_utc": "2026-11-25T06:19:06.976523+00:00",
+  "splits": [
+    "train",
+    "test"
+  ],
+  "file_sha256": {
+    "corpus.jsonl": "a6a16c2909de54ccc66f2b8e2f69caaf03ab3f60bb185270c0897d227f5d6f19",
+    "queries.jsonl": "e4f4cd08e58832be477276591de6cb182a1fdce2178d84deb6a45dc9fc3ee599",
+    "qrels/train.tsv": "a53f2114831916c096b6c37d9e54da68cef4efdcdbd5ed46533601af972acf1d",
+    "qrels/test.tsv": "0864bb985e0ca2367ba217977e72004d549054b2b06666ed9d4825ac7c21284c"
+  },
+  "license_sources": {
+    "BEIR dataset card": {
+      "license": "CC-BY-SA-4.0",
+      "url": "https://huggingface.co/datasets/BeIR/scifact"
+    },
+    "Original SciFact": {
+      "license": "CC-BY-NC-2.0",
+      "url": "https://github.com/allenai/scifact/blob/master/LICENSE.md"
+    }
+  }
+}
