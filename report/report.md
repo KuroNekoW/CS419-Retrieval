@@ -1,9 +1,9 @@
 # Ảnh hưởng của lỗi chính tả đến truy xuất tài liệu trên BEIR SciFact
 
-**Đồ án 1 · Tìm kiếm tài liệu · Môn Truy xuất thông tin**  
-**Giảng viên:** TS. Nguyễn Trọng Chỉnh  
-**Mã học phần chính thức:** [điền sau khi xác nhận]  
-**Nhóm, lớp, họ tên và mã số sinh viên:** [nhóm bổ sung]  
+**Đồ án 1 · Tìm kiếm tài liệu · Môn Truy xuất thông tin**
+**Giảng viên:** TS. Nguyễn Trọng Chỉnh
+**Mã học phần chính thức:** [điền sau khi xác nhận]
+**Nhóm, lớp, họ tên và mã số sinh viên:** [nhóm bổ sung]
 **Ngày thực nghiệm:** 25/11/2026
 
 ## Tóm tắt
@@ -49,10 +49,10 @@ Corpus là title ghép với text, ngăn bằng một khoảng trắng. Pipeline
 
 Lượt phân tích đầu đếm TF trong từng tài liệu, cộng vào CF của term và tăng DF một lần cho mỗi tài liệu chứa term. Giữ term nếu `DF ≥ min_df` và `DF / N ≤ max_df_ratio`. Analyzer mặc định dùng `max_df_ratio=1.0`; E0 so sánh `min_df=1` và `min_df=2`. Lượt kế tiếp cập nhật postings, độ dài tài liệu và norm bằng các term được giữ. DF, CF và vocabulary chỉ dựa trên corpus. [Mã tiền xử lý](../src/preprocessing.py) · [Mã chọn term](../src/term_selection.py)
 
-| Biểu diễn | Ứng viên | Term giữ lại | Tỷ lệ giữ term và occurrence | Postings | Độ dài index TB |
-|---|---:|---:|---:|---:|---:|
-| Word | 35.731 | 35.731 | 100% | 633.511 | 225,22 |
-| Char 3–5 | 84.202 | 84.202 | 100% | 5.381.877 | 1.951,73 |
+| Biểu diễn | Ứng viên | Term giữ lại | Tỷ lệ giữ term và occurrence |  Postings | Độ dài index TB |
+| ----------- | ---------: | -------------: | -------------------------------: | --------: | -----------------: |
+| Word        |     35.731 |         35.731 |                             100% |   633.511 |             225,22 |
+| Char 3–5   |     84.202 |         84.202 |                             100% | 5.381.877 |           1.951,73 |
 
 Tỷ lệ term bằng số term phân biệt được giữ chia cho số term ứng viên phân biệt. Tỷ lệ occurrence dùng CF tương ứng. Cả hai tỷ lệ đạt 100% vì E0 chọn `min_df=1`. Số term xuất hiện là 1.167.320 cho word và 10.115.817 cho char. Danh sách term đầy đủ nằm trong TSV của từng index, gồm term, DF, CF và trạng thái lọc. [Bảng từ vựng và chi phí](../results/p15-scifact-20261125/index_cost.csv)
 
@@ -88,9 +88,9 @@ Truy vấn **536** có qrel dương cho tài liệu **16056514**. Trên word ind
 - **BM25.** Với $k_1=1.5$ và $b=0.75$, IDF của `hypocretin` xấp xỉ 8,1479. Term này đóng góp $8.1479\times 2.5/[1+1.5(0.25+0.75\times220/225.2209)]\approx 8.2338$. Ba term còn lại đóng góp tổng cộng 7,3487 và giữ nguyên khi sửa lỗi. Điểm sạch là 15,5825.
 
 | Scorer word | Điểm sạch → nhiễu | Hạng sạch → nhiễu |
-|---|---|---|
-| VSM | 0,11808 → 0,05654 | 4 → 50 |
-| BM25 | 15,58247 → 7,34871 | 1 → 31 |
+| ----------- | ---------------------- | --------------------- |
+| VSM         | 0,11808 → 0,05654     | 4 → 50               |
+| BM25        | 15,58247 → 7,34871    | 1 → 31               |
 
 Thang điểm của mỗi scorer khác nhau. So sánh thứ hạng hoặc MAP để đánh giá chất lượng tương đối.
 
@@ -128,12 +128,12 @@ flowchart TD
 
 Token đủ điều kiện gồm ít nhất ba chữ ASCII. Các token chứa số hoặc gạch dưới được giữ nguyên. Transposition yêu cầu cặp chữ kề nhau khác nhau sau lowercase. Mixed chọn đều giữa các phép khả thi trên token đã chọn. Với tỷ lệ $r$ và $m$ token đủ điều kiện, chọn $\lfloor rm+0.5\rfloor$ token. Chế độ cố định ghi trạng thái thiếu token nếu không đạt số yêu cầu. JSONL lưu văn bản gốc, văn bản nhiễu, phép sửa, vị trí token/ký tự, seed, tỷ lệ thực tế và cờ term sửa có trong corpus. [Mã sinh lỗi](../src/noise_generator.py)
 
-| Thành phần | Trách nhiệm kiểm chứng |
-|---|---|
-| `data_loader`, `dataset_stats` | Kiểm tra ID, qrels, split và thống kê dữ liệu |
-| `preprocessing`, `term_selection`, `inverted_index` | Chuẩn hóa, từ vựng, posting, norm và thống kê index |
-| `tfidf`, `bm25`, `batch_scoring` | Điểm ranking và đối chiếu hai backend |
-| `noise_generator`, `evaluation` | Lỗi tái lập, MAP đầy đủ và metric ở cutoff |
+| Thành phần                                                 | Trách nhiệm kiểm chứng                                        |
+| ------------------------------------------------------------ | ----------------------------------------------------------------- |
+| `data_loader`, `dataset_stats`                           | Kiểm tra ID, qrels, split và thống kê dữ liệu               |
+| `preprocessing`, `term_selection`, `inverted_index`    | Chuẩn hóa, từ vựng, posting, norm và thống kê index        |
+| `tfidf`, `bm25`, `batch_scoring`                       | Điểm ranking và đối chiếu hai backend                       |
+| `noise_generator`, `evaluation`                          | Lỗi tái lập, MAP đầy đủ và metric ở cutoff               |
 | `experiments`, `experiment_runner`, `results_analysis` | Lịch chạy, khóa cấu hình, manifest, kết quả và biểu đồ |
 
 Bộ kiểm thử kiểm tra công thức trên corpus nhỏ, lỗi tái lập, truy vấn OOV/rỗng, tie-break và việc khóa cấu hình E0 trước khi có qrels test. Đối chiếu với `ir-measures` 0.4.3 cho kết quả khớp 100 giá trị metric trên 20 ranking SciFact. Bộ test gần nhất có 30 test và 6 subtest đạt. [Nhật ký kiểm thử](../docs/PROGRESS.md) · [Kiểm thử tích hợp](../tests/test_integration.py)
@@ -142,22 +142,22 @@ Bộ kiểm thử kiểm tra công thức trên corpus nhỏ, lỗi tái lập, 
 
 Corpus và truy vấn lấy từ BeIR/scifact trên Hugging Face, qrels từ BeIR/scifact-qrels. Loader bảo toàn ID dạng chuỗi, kiểm tra dữ liệu rỗng, trùng ID, qrels tham chiếu hợp lệ và tách biệt ID train/test. Manifest ghi SHA-256 cho từng tệp. [Corpus và queries](https://huggingface.co/datasets/BeIR/scifact) · [Qrels](https://huggingface.co/datasets/BeIR/scifact-qrels) · [Manifest dữ liệu](../data/raw/scifact/dataset_manifest.json)
 
-| Tập | Số bản ghi | Qrel dương | Độ dài min / trung vị / TB / max |
-|---|---:|---:|---|
-| Tài liệu | 5.183 | — | 38 / 213 / 225,22 / 1.575 |
-| Truy vấn train | 809 | 919 | 3 / 12 / 12,83 / 41 |
-| Truy vấn test | 300 | 339 | 4 / 12 / 13,06 / 29 |
+| Tập            | Số bản ghi | Qrel dương | Độ dài min / trung vị / TB / max |
+| --------------- | -----------: | -----------: | ------------------------------------ |
+| Tài liệu      |        5.183 |           — | 38 / 213 / 225,22 / 1.575            |
+| Truy vấn train |          809 |          919 | 3 / 12 / 12,83 / 41                  |
+| Truy vấn test  |          300 |          339 | 4 / 12 / 13,06 / 29                  |
 
 Độ dài theo token ASCII sau NFKC và lowercase, trước chọn term. Tất cả qrels có nhãn 1. Test có trung bình 1,13 tài liệu qrel dương mỗi truy vấn. [Thống kê dữ liệu](../results/p15-scifact-20261125/dataset_stats.csv)
 
-| Nhóm | Dữ liệu và điều kiện | Số lượt |
-|---|---|---:|
-| E0 | Train sạch, chọn cấu hình theo MAP cho M1–M4 | 20 |
-| E1 | Test sạch | 4 |
-| E2 | Mixed 10%, 20%, 30%, 50%, seed 42–46 | 80 |
-| E3 | Deletion, insertion, substitution, transposition ở 20%, seed 42–46 | 80 |
-| E4 | Mixed cố định 1 hoặc 2 token, seed 42–46 | 40 |
-| E5 | Sửa chính tả, phần mở rộng | — |
+| Nhóm | Dữ liệu và điều kiện                                           | Số lượt |
+| ----- | -------------------------------------------------------------------- | ---------: |
+| E0    | Train sạch, chọn cấu hình theo MAP cho M1–M4                    |         20 |
+| E1    | Test sạch                                                           |          4 |
+| E2    | Mixed 10%, 20%, 30%, 50%, seed 42–46                                |         80 |
+| E3    | Deletion, insertion, substitution, transposition ở 20%, seed 42–46 |         80 |
+| E4    | Mixed cố định 1 hoặc 2 token, seed 42–46                        |         40 |
+| E5    | Sửa chính tả theo từ điển, phần mở rộng chưa thực hiện   |         — |
 
 ```mermaid
 flowchart LR
@@ -191,25 +191,25 @@ $$
 
 $IDCG@k$ đặt các tài liệu qrel dương lên đầu theo số lượng dương tối đa trong $k$ vị trí. Tài liệu chưa có qrel được tính là không liên quan khi chấm điểm. Truy vấn có qrel dương nhưng ranking rỗng nhận điểm 0. Truy vấn thiếu qrel dương được ghi nhận rồi loại khỏi các trung bình. Mức giảm tuyệt đối bằng MAP baseline sạch trừ MAP nhiễu. Mức giảm tương đối chia tiếp cho baseline sạch và nhân 100. Báo cáo độ lệch chuẩn mẫu qua 5 seed. [Bộ đánh giá](../src/evaluation.py)
 
-Môi trường chạy là Windows 11, Python 3.12.10 và NumPy 2.5.5 với một luồng theo manifest. Latency truy vấn đo trong bước scoring và xếp thứ tự, không gồm đọc index hoặc ghi ranking. P95 dùng hạng phân vị $\lceil 0.95n\rceil$. [Manifest một lượt E1](../data/processed/p14-scifact-20261125/E1-E4/manifests/E1-M1-clean.json)
+Manifest E1 ghi Windows 11, Python 3.12.10 và một luồng. Phiên bản NumPy dùng cho scorer batch là 2.5.5 theo `requirements.txt`. Latency truy vấn đo từ lúc phân tích truy vấn đến khi xếp hạng xong, không gồm đọc index hoặc ghi ranking. P95 dùng hạng phân vị $\lceil 0.95n\rceil$. Manifest mẫu nằm tại `data/processed/p14-scifact-20261125/E1-E4/manifests/E1-M1-clean.json` trong gói ZIP. [Gói bằng chứng SciFact](../deliverables/retrieval-scifact-review-20261130.zip) · [Phiên bản thư viện](../requirements.txt)
 
 ## 7. Kết quả và thảo luận
 
 ### 7.1 Chọn tham số và baseline sạch
 
-| Model | Scorer | Analyzer | min_df | k1 | b | MAP train |
-| --- | --- | --- | --- | --- | --- | --- |
-| M1 | VSM | word | 1 | ? | ? | 0,6065 |
-| M2 | BM25 | word | 1 | 1.5 | 0.75 | 0,6326 |
-| M3 | VSM | char | 1 | ? | ? | 0,5842 |
-| M4 | BM25 | char | 1 | 1.2 | 0.5 | 0,6044 |
+| Model | Scorer | Analyzer | min_df | k1  | b    | MAP train |
+| ----- | ------ | -------- | ------ | --- | ---- | --------- |
+| M1    | VSM    | word     | 1      | —  | —   | 0,6065    |
+| M2    | BM25   | word     | 1      | 1.5 | 0.75 | 0,6326    |
+| M3    | VSM    | char     | 1      | —  | —   | 0,5842    |
+| M4    | BM25   | char     | 1      | 1.2 | 0.5  | 0,6044    |
 
-| Model | MAP | P@5 | P@10 | Recall@10 | nDCG@10 | T? l? r?ng |
-| --- | --- | --- | --- | --- | --- | --- |
-| M1 | 0,5873 | 0,1627 | 0,0860 | 0,7785 | 0,6329 | 0,0000 |
-| M2 | 0,6262 | 0,1560 | 0,0870 | 0,7849 | 0,6645 | 0,0000 |
-| M3 | 0,5804 | 0,1587 | 0,0880 | 0,7860 | 0,6301 | 0,0000 |
-| M4 | 0,5975 | 0,1473 | 0,0827 | 0,7391 | 0,6297 | 0,0000 |
+| Model | MAP    | P@5    | P@10   | Recall@10 | nDCG@10 | Tỷ lệ rỗng |
+| ----- | ------ | ------ | ------ | --------- | ------- | ------------- |
+| M1    | 0,5873 | 0,1627 | 0,0860 | 0,7785    | 0,6329  | 0,0000        |
+| M2    | 0,6262 | 0,1560 | 0,0870 | 0,7849    | 0,6645  | 0,0000        |
+| M3    | 0,5804 | 0,1587 | 0,0880 | 0,7860    | 0,6301  | 0,0000        |
+| M4    | 0,5975 | 0,1473 | 0,0827 | 0,7391    | 0,6297  | 0,0000        |
 
 BM25 word có MAP và nDCG@10 cao nhất trên truy vấn sạch. VSM char có Recall@10 cao nhất. Đây là baseline để tính độ giảm cho từng cấu hình. [Kết quả E0](../results/p15-scifact-20261125/tuning.csv) · [Baseline E1](../results/p15-scifact-20261125/baseline.csv)
 
@@ -219,14 +219,14 @@ Trong các bảng dưới, mỗi ô ghi **MAP trung bình ± độ lệch chuẩ
 
 **E2**
 
-T? l? token th?c s?a trung b?nh qua 5 seed l? 11,02%, 19,73%, 30,39%, 52,44% theo th? t? b?n m?c m?c ti?u.
+Tỷ lệ token đủ điều kiện được sửa, trung bình qua 5 seed, lần lượt là 11,02%, 19,73%, 30,39% và 52,44% ở các mức mục tiêu 10%, 20%, 30% và 50%. Mỗi seed tính tỷ lệ bằng tổng số token đã sửa chia cho tổng số token đủ điều kiện trên 300 truy vấn.
 
-| T? l? m?c ti?u | M1 | M2 | M3 | M4 |
-| --- | --- | --- | --- | --- |
-| 10% | 0,5649 ? 0,0044 / 2,24 / 3,81 | 0,6031 ? 0,0098 / 2,31 / 3,69 | 0,5713 ? 0,0032 / 0,91 / 1,57 | 0,5883 ? 0,0038 / 0,92 / 1,54 |
-| 20% | 0,5506 ? 0,0104 / 3,66 / 6,24 | 0,5884 ? 0,0063 / 3,78 / 6,04 | 0,5665 ? 0,0032 / 1,40 / 2,41 | 0,5885 ? 0,0044 / 0,90 / 1,51 |
-| 30% | 0,5081 ? 0,0089 / 7,92 / 13,48 | 0,5460 ? 0,0138 / 8,02 / 12,80 | 0,5621 ? 0,0077 / 1,84 / 3,17 | 0,5764 ? 0,0041 / 2,11 / 3,53 |
-| 50% | 0,4458 ? 0,0041 / 14,14 / 24,09 | 0,4827 ? 0,0053 / 14,35 / 22,92 | 0,5445 ? 0,0153 / 3,59 / 6,19 | 0,5577 ? 0,0055 / 3,99 / 6,67 |
+| Tỷ lệ mục tiêu | M1                               | M2                               | M3                             | M4                             |
+| ------------------ | -------------------------------- | -------------------------------- | ------------------------------ | ------------------------------ |
+| 10%                | 0,5649 ± 0,0044 / 2,24 / 3,81   | 0,6031 ± 0,0098 / 2,31 / 3,69   | 0,5713 ± 0,0032 / 0,91 / 1,57 | 0,5883 ± 0,0038 / 0,92 / 1,54 |
+| 20%                | 0,5506 ± 0,0104 / 3,66 / 6,24   | 0,5884 ± 0,0063 / 3,78 / 6,04   | 0,5665 ± 0,0032 / 1,40 / 2,41 | 0,5885 ± 0,0044 / 0,90 / 1,51 |
+| 30%                | 0,5081 ± 0,0089 / 7,92 / 13,48  | 0,5460 ± 0,0138 / 8,02 / 12,80  | 0,5621 ± 0,0077 / 1,84 / 3,17 | 0,5764 ± 0,0041 / 2,11 / 3,53 |
+| 50%                | 0,4458 ± 0,0041 / 14,14 / 24,09 | 0,4827 ± 0,0053 / 14,35 / 22,92 | 0,5445 ± 0,0153 / 3,59 / 6,19 | 0,5577 ± 0,0055 / 3,99 / 6,67 |
 
 ![Hình 4. MAP theo tỷ lệ lỗi mixed](../results/p15-scifact-20261125/figures/mixed_rate_map.png)
 
@@ -234,12 +234,12 @@ T? l? token th?c s?a trung b?nh qua 5 seed l? 11,02%, 19,73%, 30,39%, 52,44% the
 
 **E3**
 
-| Lo?i l?i | M1 | M2 | M3 | M4 |
-| --- | --- | --- | --- | --- |
-| deletion | 0,5505 ? 0,0067 / 3,67 / 6,25 | 0,5844 ? 0,0125 / 4,18 / 6,67 | 0,5667 ? 0,0085 / 1,37 / 2,36 | 0,5813 ? 0,0048 / 1,62 / 2,72 |
-| insertion | 0,5463 ? 0,0077 / 4,10 / 6,98 | 0,5850 ? 0,0049 / 4,12 / 6,58 | 0,5703 ? 0,0039 / 1,01 / 1,75 | 0,5876 ? 0,0052 / 0,99 / 1,65 |
-| substitution | 0,5559 ? 0,0105 / 3,14 / 5,34 | 0,5832 ? 0,0077 / 4,30 / 6,87 | 0,5708 ? 0,0062 / 0,96 / 1,66 | 0,5850 ? 0,0061 / 1,25 / 2,10 |
-| transposition | 0,5524 ? 0,0069 / 3,49 / 5,93 | 0,5851 ? 0,0051 / 4,10 / 6,55 | 0,5655 ? 0,0073 / 1,49 / 2,57 | 0,5834 ? 0,0060 / 1,42 / 2,37 |
+| Loại lỗi    | M1                             | M2                             | M3                             | M4                             |
+| ------------- | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ |
+| deletion      | 0,5505 ± 0,0067 / 3,67 / 6,25 | 0,5844 ± 0,0125 / 4,18 / 6,67 | 0,5667 ± 0,0085 / 1,37 / 2,36 | 0,5813 ± 0,0048 / 1,62 / 2,72 |
+| insertion     | 0,5463 ± 0,0077 / 4,10 / 6,98 | 0,5850 ± 0,0049 / 4,12 / 6,58 | 0,5703 ± 0,0039 / 1,01 / 1,75 | 0,5876 ± 0,0052 / 0,99 / 1,65 |
+| substitution  | 0,5559 ± 0,0105 / 3,14 / 5,34 | 0,5832 ± 0,0077 / 4,30 / 6,87 | 0,5708 ± 0,0062 / 0,96 / 1,66 | 0,5850 ± 0,0061 / 1,25 / 2,10 |
+| transposition | 0,5524 ± 0,0069 / 3,49 / 5,93 | 0,5851 ± 0,0051 / 4,10 / 6,55 | 0,5655 ± 0,0073 / 1,49 / 2,57 | 0,5834 ± 0,0060 / 1,42 / 2,37 |
 
 ![Hình 5. Mức giảm MAP theo loại lỗi](../results/p15-scifact-20261125/figures/error_type_drop.png)
 
@@ -247,10 +247,10 @@ Loại lỗi có mức giảm trung bình lớn nhất ở E3 phụ thuộc cấ
 
 **E4**
 
-| S? token s?a | M1 | M2 | M3 | M4 |
-| --- | --- | --- | --- | --- |
-| 1 | 0,5681 ? 0,0076 / 1,92 / 3,27 | 0,6065 ? 0,0089 / 1,97 / 3,15 | 0,5705 ? 0,0067 / 1,00 / 1,72 | 0,5907 ? 0,0053 / 0,68 / 1,14 |
-| 2 | 0,5386 ? 0,0116 / 4,86 / 8,28 | 0,5665 ? 0,0120 / 5,97 / 9,54 | 0,5652 ? 0,0045 / 1,53 / 2,63 | 0,5858 ? 0,0056 / 1,18 / 1,97 |
+| Số token sửa | M1                             | M2                             | M3                             | M4                             |
+| -------------- | ------------------------------ | ------------------------------ | ------------------------------ | ------------------------------ |
+| 1              | 0,5681 ± 0,0076 / 1,92 / 3,27 | 0,6065 ± 0,0089 / 1,97 / 3,15 | 0,5705 ± 0,0067 / 1,00 / 1,72 | 0,5907 ± 0,0053 / 0,68 / 1,14 |
+| 2              | 0,5386 ± 0,0116 / 4,86 / 8,28 | 0,5665 ± 0,0120 / 5,97 / 9,54 | 0,5652 ± 0,0045 / 1,53 / 2,63 | 0,5858 ± 0,0056 / 1,18 / 1,97 |
 
 ![Hình 6. Mức giảm MAP theo số token bị sửa](../results/p15-scifact-20261125/figures/fixed_edits_drop.png)
 
@@ -258,23 +258,23 @@ Loại lỗi có mức giảm trung bình lớn nhất ở E3 phụ thuộc cấ
 
 Giữ cố định điều kiện mixed 20%, seed 42. Xếp các truy vấn theo chênh AP nhiễu trừ AP sạch của BM25 word. Chọn ba truy vấn giảm mạnh nhất và ba truy vấn có mức tăng lớn nhất trong nhóm ổn định hoặc cải thiện. ID truy vấn xử lý hòa. Với mỗi truy vấn, kèm vị trí lỗi, danh sách term mất/giữ, OOV, top 5 và hạng tài liệu qrel dương. [Bảng ca phân tích](../results/p15-scifact-20261125/cases.csv) · [Chi tiết ca phân tích](../results/p15-scifact-20261125/cases.json)
 
-| QID | Ph?p s?a | Qrel d??ng | AP BM25 word | AP BM25 char |
-| --- | --- | --- | --- | --- |
-| 536 | Hypocretin ? Hypccretin | 16056514 | 1,0000 ? 0,0323 | 1,0000 ? 1,0000 |
-| 237 | defect ? dafect, sporulation ? sporulatmion | 4942718 | 1,0000 ? 0,0909 | 1,0000 ? 1,0000 |
-| 692 | increased ? inceased, red ? led | 24088502 | 1,0000 ? 0,1667 | 1,0000 ? 1,0000 |
-| 54 | activated ? cativated, kinase ? kiqase | 49556906 | 0,1111 ? 1,0000 | 0,0769 ? 0,1111 |
-| 1266 | The ? Hte, association ? acssociation, strongest ? srongest, for ? fmr | 37480103 | 0,3333 ? 1,0000 | 0,3333 ? 0,5000 |
-| 127 | interaction ? intraction | 21598000 | 0,5000 ? 1,0000 | 0,0435 ? 0,0333 |
+| QID  | Phép sửa                                                                 | Qrel dương | AP BM25 word     | AP BM25 char     |
+| ---- | -------------------------------------------------------------------------- | ------------ | ---------------- | ---------------- |
+| 536  | Hypocretin → Hypccretin                                                   | 16056514     | 1,0000 → 0,0323 | 1,0000 → 1,0000 |
+| 237  | defect → dafect, sporulation → sporulatmion                              | 4942718      | 1,0000 → 0,0909 | 1,0000 → 1,0000 |
+| 692  | increased → inceased, red → led                                          | 24088502     | 1,0000 → 0,1667 | 1,0000 → 1,0000 |
+| 54   | activated → cativated, kinase → kiqase                                   | 49556906     | 0,1111 → 1,0000 | 0,0769 → 0,1111 |
+| 1266 | The → Hte, association → acssociation, strongest → srongest, for → fmr | 37480103     | 0,3333 → 1,0000 | 0,3333 → 0,5000 |
+| 127  | interaction → intraction                                                  | 21598000     | 0,5000 → 1,0000 | 0,0435 → 0,0333 |
 
 Trong ba ca 536, 237 và 692, BM25 char giữ tài liệu qrel dương ở hạng 1. Ở 692, phép sửa `red → led` tạo một từ có trong corpus, vì vậy phép sửa có thể thêm khớp với tài liệu qua term mới. Ở 54, mất `activated` và `kinase` đi kèm với việc tài liệu qrel lên hạng 1 với BM25 word. Đây có thể là hệ quả của thay đổi tương quan điểm với các tài liệu cạnh tranh. Ở 127, BM25 char tụt từ hạng 23 xuống 30 cho tài liệu qrel, dù BM25 word cải thiện từ 2 lên 1. Tài liệu 293661 ở hạng 1 của BM25 char nhiễu chia sẻ các n-gram như `arg`, `argi`, `argin` nhưng thiếu qrel dương. Khớp cục bộ có thể góp phần đẩy tài liệu đó lên cao. [Chi tiết ca phân tích](../results/p15-scifact-20261125/cases.json)
 
 ### 7.4 Chi phí và trả lời câu hỏi nghiên cứu
 
-| Biểu diễn | Dung lượng index | Thời gian xây index | P50/P95 VSM | P50/P95 BM25 |
-|---|---:|---:|---:|---:|
-| Word | 12,93 MiB | 0,98 giây | 0,52 / 0,73 ms | 0,84 / 2,07 ms |
-| Char | 73,35 MiB | 24,57 giây | 2,98 / 8,58 ms | 2,53 / 6,87 ms |
+| Biểu diễn | Dung lượng index | Thời gian xây index |    P50/P95 VSM |   P50/P95 BM25 |
+| ----------- | -----------------: | --------------------: | -------------: | -------------: |
+| Word        |          12,93 MiB |            0,98 giây | 0,52 / 0,73 ms | 0,84 / 2,07 ms |
+| Char        |          73,35 MiB |           24,57 giây | 2,98 / 8,58 ms | 2,53 / 6,87 ms |
 
 ![Hình 7. Chi phí xây và lưu index](../results/p15-scifact-20261125/figures/index_cost.png)
 
@@ -296,12 +296,12 @@ MAP dùng ranking đầy đủ của hit có điểm dương hữu hạn. P, R v
 
 Archive đã xác thực gồm **1.400 tài liệu, 225 truy vấn và 1.837 qrels**, trong đó 1.612 qrels có nhãn dương. Giữ hai tài liệu rỗng `471` và `995` theo ID gốc. Cả 225 truy vấn được dùng để tính trung bình ở mọi cấu hình.
 
-| Cấu hình | MAP | P | R | F1 | P@10 | R@10 | F1@10 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| M1 · VSM word | **0,2816** | 0,0053 | 0,9956 | 0,0105 | 0,2218 | 0,3703 | 0,2512 |
-| M2 · BM25 word | 0,2794 | 0,0053 | 0,9956 | 0,0105 | **0,2293** | **0,3863** | **0,2604** |
-| M3 · VSM char | 0,2666 | 0,0051 | 0,9997 | 0,0102 | 0,2107 | 0,3697 | 0,2418 |
-| M4 · BM25 char | 0,2542 | 0,0051 | 0,9997 | 0,0102 | 0,1942 | 0,3444 | 0,2239 |
+| Cấu hình      |              MAP |      P |      R |     F1 |             P@10 |             R@10 |            F1@10 |
+| --------------- | ---------------: | -----: | -----: | -----: | ---------------: | ---------------: | ---------------: |
+| M1 · VSM word  | **0,2816** | 0,0053 | 0,9956 | 0,0105 |           0,2218 |           0,3703 |           0,2512 |
+| M2 · BM25 word |           0,2794 | 0,0053 | 0,9956 | 0,0105 | **0,2293** | **0,3863** | **0,2604** |
+| M3 · VSM char  |           0,2666 | 0,0051 | 0,9997 | 0,0102 |           0,2107 |           0,3697 |           0,2418 |
+| M4 · BM25 char |           0,2542 | 0,0051 | 0,9997 | 0,0102 |           0,1942 |           0,3444 |           0,2239 |
 
 VSM word dẫn đầu MAP trên Cranfield sạch. BM25 word dẫn đầu P@10, R@10 và F1@10. Khi lấy toàn bộ hit, word và char đều đạt recall gần 1, nhưng precision khoảng 0,005 vì tập hit gồm nhiều tài liệu không có nhãn liên quan. Các chỉ số ở top 10 cho thấy rõ hơn chất lượng ở đầu ranking. Cranfield ở đây đo truy vấn sạch với cấu hình chọn trên SciFact. Kết luận về độ bền trước lỗi gõ dựa trên E1–E4 của SciFact. [Bảng kết quả](../results/cranfield/summary.csv) · [Metric từng truy vấn](../results/cranfield/per_query.csv) · [Manifest Cranfield](../results/cranfield/manifest.json)
 
@@ -331,6 +331,12 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m src.results_analysis --run data/processed/reproduction --output results/p15-reproduction
 ```
 
-Thư mục `data/processed/p14-scifact-20261125/E0/indexes/` chứa TSV ứng viên và term giữ lại, stats và index cho từng analyzer/ngưỡng DF. Thư mục `E1-E4/` cùng cấp chứa ranking, noise JSONL, per-query CSV và manifest. Lần chạy đã lưu khoảng 18,55 GB ranking. Dùng các CSV công bố để đọc kết quả tổng hợp. [Kết quả từng lượt](../results/p14-scifact-20261125/summary.csv) · [Bằng chứng xác minh](../data/processed/p14-scifact-20261125/verification.json)
+Tái lập bảng Cranfield bằng cấu hình E0 vừa tạo và archive sẵn ở `data/raw/cranfield/cran.tar.gz`.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.cranfield --selection data/processed/reproduction/E0/selected_config.yaml --output results/cranfield-reproduction
+```
+
+Thư mục `data/processed/p14-scifact-20261125/E0/indexes/` của lần chạy gốc chứa TSV ứng viên và term giữ lại, stats và index cho từng analyzer/ngưỡng DF. Thư mục `E1-E4/` cùng cấp chứa ranking, noise JSONL, per-query CSV và manifest. Lần chạy đã lưu khoảng 18,55 GB ranking. Gói bằng chứng SciFact có các TSV từ vựng, cấu hình E0 đã chốt và manifest từng lượt. [Kết quả từng lượt](../results/p14-scifact-20261125/summary.csv) · [Bằng chứng xác minh](../results/p18-final-review/verification.json) · [Gói bằng chứng SciFact](../deliverables/retrieval-scifact-review-20261130.zip)
 
 **Phân công nhóm:** [điền tên, phần đảm nhiệm và đóng góp thực tế của từng thành viên]. Các nhóm công việc gồm dữ liệu và lập chỉ mục, truy xuất và sinh lỗi, thực nghiệm và phân tích, biên tập báo cáo.
