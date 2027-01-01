@@ -1,4 +1,4 @@
-"""Download and validate the BEIR distribution of SciFact."""
+"""Download SciFact or validate a local BEIR-style dataset."""
 
 import argparse
 import csv
@@ -15,6 +15,8 @@ from zipfile import BadZipFile, ZipFile
 SCIFACT_URL = "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip"
 BEIR_ARCHIVE_MD5 = "5f7d1de60b170fc8027bb7898e2efca1"
 DEFAULT_PATH = Path("data/raw/scifact")
+NGULIEU_PATH = Path("data/raw/ngulieu")
+DATASET_PATHS = {"scifact": DEFAULT_PATH, "ngulieu": NGULIEU_PATH}
 SPLITS = ("train", "test")
 FILES = ("corpus.jsonl", "queries.jsonl", "qrels/train.tsv", "qrels/test.tsv")
 
@@ -38,7 +40,7 @@ class Dataset:
 
 def _read_jsonl(path: Path, *, corpus: bool) -> dict:
     records = {}
-    with path.open(encoding="utf-8") as stream:
+    with path.open(encoding="utf-8-sig") as stream:
         for line_no, line in enumerate(stream, 1):
             location = f"{path}:{line_no}"
             try:
@@ -69,7 +71,7 @@ def _read_jsonl(path: Path, *, corpus: bool) -> dict:
 
 def _read_qrels(path: Path, queries: dict, corpus: dict) -> dict[str, dict[str, int]]:
     qrels: dict[str, dict[str, int]] = {}
-    with path.open(encoding="utf-8", newline="") as stream:
+    with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.reader(stream, delimiter="\t")
         header = next(reader, [])
         fields = ("query-id", "corpus-id", "score")
@@ -94,8 +96,9 @@ def _read_qrels(path: Path, queries: dict, corpus: dict) -> dict[str, dict[str, 
     return qrels
 
 
-def load_splits(path: Path) -> dict[str, Dataset]:
-    """Validate both splits and retain the original string IDs."""
+def load_splits(path: Path, *, strict: bool = False) -> dict[str, Dataset]:
+    """Validate both splits. Strict mode also checks label coverage."""
+    path = Path(path)
     corpus = _read_jsonl(path / "corpus.jsonl", corpus=True)
     queries = _read_jsonl(path / "queries.jsonl", corpus=False)
     qrels = {
@@ -105,6 +108,14 @@ def load_splits(path: Path) -> dict[str, Dataset]:
     overlap = qrels["train"].keys() & qrels["test"].keys()
     if overlap:
         raise ValueError(f"train/test overlap: {len(overlap)} IDs, first {min(overlap)!r}")
+    if strict:
+        unused = queries.keys() - qrels["train"].keys() - qrels["test"].keys()
+        if unused:
+            raise ValueError(f"{len(unused)} queries without qrels, first {min(unused)!r}")
+        for split, rows in qrels.items():
+            for qid, judgments in rows.items():
+                if not any(judgments.values()):
+                    raise ValueError(f"{split}: query {qid!r} has no positive qrel")
     return {
         split: Dataset(corpus, {qid: queries[qid] for qid in judgments}, judgments)
         for split, judgments in qrels.items()
@@ -190,15 +201,52 @@ def download_scifact(path: Path = DEFAULT_PATH, *, archive: Path | None = None) 
     return path
 
 
+def resolve_dataset(dataset: str | None, path: Path | None) -> tuple[str, Path]:
+    """Preserve the SciFact default and recognize a local ngulieu directory."""
+    if path is None:
+        name = dataset or "scifact"
+        return name, DATASET_PATHS[name]
+    path = Path(path)
+    folder = path.resolve().name.lower()
+    if folder in DATASET_PATHS and dataset and folder != dataset:
+        raise ValueError(f"--dataset {dataset} conflicts with directory {path}")
+    return dataset or folder, path
+
+
+def validate_dataset(path: Path, *, strict: bool = False) -> dict[str, int]:
+    """Check the four local files without downloading or modifying anything."""
+    path = Path(path)
+    missing = [name for name in FILES if not (path / name).is_file()]
+    if missing:
+        raise ValueError(f"{path}: missing files: {', '.join(missing)}")
+    splits = load_splits(path, strict=strict)
+    return {
+        "documents": len(splits["train"].corpus),
+        **{f"{name}_queries": len(data.queries) for name, data in splits.items()},
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--path", type=Path, default=DEFAULT_PATH)
-    parser.add_argument("--archive", type=Path, help="Use a local copy of the official ZIP")
+    parser.add_argument("--dataset", choices=DATASET_PATHS, help="Default: scifact")
+    parser.add_argument("--path", type=Path, help="Override the dataset directory")
+    parser.add_argument("--archive", type=Path, help="Use a local copy of the official SciFact ZIP")
+    parser.add_argument("--validate", action="store_true", help="Only check local files")
+    parser.add_argument("--strict", action="store_true",
+                        help="Validate locally and require a positive judgment for every query")
     args = parser.parse_args()
     try:
-        print(download_scifact(args.path, archive=args.archive))
-    except (OSError, ValueError, KeyError, BadZipFile) as error:
-        parser.exit(1, f"SciFact: {error}\n")
+        name, path = resolve_dataset(args.dataset, args.path)
+        if args.validate or args.strict or name == "ngulieu":
+            if args.archive is not None:
+                parser.error("--archive is only for importing SciFact, not local validation")
+            counts = validate_dataset(path, strict=args.strict)
+            print(json.dumps({"path": str(path), **counts}, ensure_ascii=False, indent=2))
+        else:
+            # Legacy --path may designate an arbitrary SciFact download destination.
+            print(download_scifact(path, archive=args.archive))
+    except (OSError, ValueError, KeyError, BadZipFile, csv.Error) as error:
+        parser.exit(1, f"{error}\n")
 
 
 if __name__ == "__main__":
