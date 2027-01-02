@@ -1,0 +1,31 @@
+# BEGIN CS419 MANAGED ATTRIBUTES
+
+# Source code and documentation
+*.py text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+
+# Repository configuration
+.gitignore text eol=lf
+.gitattributes text eol=lf
+requirements.txt text eol=lf
+
+# Preserve original dataset bytes for SHA-256 verification
+data/raw/**/*.jsonl -text
+data/raw/**/*.tsv -text
+data/raw/**/*.json -text
+
+# Binary artifacts
+*.zip binary
+*.gz binary
+*.tar binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+
+# END CS419 MANAGED ATTRIBUTES

@@ -1,5 +1,9 @@
 {
-  "selection": "M2, mixed 20%, seed 42. Up to three most negative and three largest nonnegative AP changes; qid breaks ties.",
+  "selection": "M2, mixed 20.00%, seed 42. Up to 3 largest decreases and 3 largest nonnegative AP changes; qid breaks ties.",
+  "seed": 42,
+  "rate": 0.2,
+  "selection_model": "M2",
+  "eligible_queries": 300,
   "cases": [
     {
       "qid": "536",

@@ -1,19 +1,23 @@
-"""Extract paired query examples from archived rankings."""
-
 import csv
 import json
 from pathlib import Path
 
 from .data_loader import load_dataset
 from .preprocessing import AnalyzerConfig, analyze
+from .experiments import TestRun
+from .noise_generator import NoiseCondition
 
-CASE_RUNS = {
-    (model, condition): (
-        f"E1-{model}-clean" if condition == "clean" else f"E2-{model}-mixed-rate0.2-seed42"
-    )
-    for model in ("M2", "M4")
-    for condition in ("clean", "noisy")
-}
+
+def _case_runs(rate: float, seed: int) -> dict:
+    noise = NoiseCondition("mixed", seed, target_rate=rate)
+    return {
+        (model, condition): run.run_id
+        for model in ("M2", "M4")
+        for condition, run in (("clean", TestRun("E1", model)), ("noisy", TestRun("E2", model, noise)))
+    }
+
+
+CASE_RUNS = _case_runs(0.2, 42)
 
 
 def _read_selected(path: Path, qids: set[str]) -> dict[str, dict]:
@@ -50,6 +54,8 @@ def _write_case_table(output: Path, cases: list[dict]) -> None:
                 "edits": json.dumps(case["edits"], ensure_ascii=False),
                 "relevant_doc_ids": " ".join(case["relevant_doc_ids"]),
                 "AP_clean": clean["AP"], "AP_noisy": noisy["AP"],
+                "AP_change": noisy["AP"] - clean["AP"],
+                "variant_id": case["variant_id"],
                 "OOV_clean": len(clean["OOV"]), "OOV_noisy": len(noisy["OOV"]),
                 "lost_terms": " ".join(detail["lost_terms"]),
                 "retained_terms": " ".join(detail["retained_terms"]),
@@ -64,25 +70,47 @@ def _write_case_table(output: Path, cases: list[dict]) -> None:
         writer.writerows(rows)
 
 
-def write_cases(evaluation: Path, data: Path, tune_dir: Path, selected: dict, output: Path) -> None:
+def write_cases(
+    evaluation: Path, data: Path, tune_dir: Path, selected: dict, output: Path,
+    *, rate: float = 0.2, seed: int = 42, case_count: int = 3,
+) -> None:
+    """Select on BM25 word AP change, then compare both BM25 representations."""
+    if case_count < 1:
+        raise ValueError("case_count must be positive")
+    runs = _case_runs(rate, seed)
+    metrics = {}
     with (evaluation / "metrics" / "per_query.csv").open(encoding="utf-8", newline="") as stream:
-        metrics = {(row["run_id"], row["qid"]): row for row in csv.DictReader(stream)
-                   if row["run_id"] in CASE_RUNS.values()}
-
-    def delta(qid: str) -> float:
-        return float(metrics[CASE_RUNS["M2", "noisy"], qid]["AP"]) - float(metrics[CASE_RUNS["M2", "clean"], qid]["AP"])
+        for row in csv.DictReader(stream):
+            if row["run_id"] not in runs.values():
+                continue
+            key = row["run_id"], row["qid"]
+            if key in metrics or not 0 <= float(row["AP"]) <= 1:
+                raise ValueError(f"Duplicate or invalid AP for {key}")
+            metrics[key] = row
 
     dataset = load_dataset(data, "test")
-    decreases = sorted((qid for qid in dataset.queries if delta(qid) < 0), key=lambda qid: (delta(qid), qid))[:3]
-    stable_or_improved = sorted(
-        (qid for qid in dataset.queries if delta(qid) >= 0), key=lambda qid: (-delta(qid), qid)
-    )[:3]
+    eligible = {qid for qid, labels in dataset.qrels.items() if any(labels.values())}
+    if not eligible:
+        raise ValueError("No test queries with positive relevance judgments")
+    for run_id in runs.values():
+        observed = {qid for run, qid in metrics if run == run_id}
+        if observed != eligible:
+            raise ValueError(f"{run_id}: missing run or inconsistent test query IDs")
+
+    def delta(qid: str) -> float:
+        noisy = metrics[runs["M2", "noisy"], qid]
+        clean = metrics[runs["M2", "clean"], qid]
+        return float(noisy["AP"]) - float(clean["AP"])
+
+    decreases = sorted((q for q in eligible if delta(q) < 0),
+                       key=lambda q: (delta(q), q))[:case_count]
+    stable_or_improved = sorted((q for q in eligible if delta(q) >= 0),
+                                key=lambda q: (-delta(q), q))[:case_count]
     qids = set(decreases + stable_or_improved)
-    if not qids:
-        raise ValueError("no query cases available")
     rankings = {label: _read_selected(evaluation / "runs" / f"{run_id}.jsonl", qids)
-                for label, run_id in CASE_RUNS.items()}
-    noise_path = evaluation / "noise/test/test/mixed-rate0.2-seed42/noisy_queries.jsonl"
+                for label, run_id in runs.items()}
+    condition = NoiseCondition("mixed", seed, target_rate=rate)
+    noise_path = evaluation / "noise" / "test" / "test" / condition.label / "noisy_queries.jsonl"
     variants = _read_selected(noise_path, qids)
     configs = {model: AnalyzerConfig(**selected[model]["analyzer"]) for model in ("M2", "M4")}
     vocabularies = {model: _vocabulary(tune_dir, config) for model, config in configs.items()}
@@ -111,7 +139,12 @@ def write_cases(evaluation: Path, data: Path, tune_dir: Path, selected: dict, ou
                 positions = {hit["doc_id"]: hit["rank"] for hit in hits}
                 top5 = [{**hit, "title": dataset.corpus[hit["doc_id"]].title,
                          "positive_qrel": hit["doc_id"] in relevant} for hit in hits[:5]]
-                metric = metrics[CASE_RUNS[model, condition], qid]
+                metric = metrics[runs[model, condition], qid]
+                ap = sum(i / rank for i, rank in enumerate(
+                    sorted(positions[d] for d in relevant if d in positions), 1
+                )) / len(relevant)
+                if abs(ap - float(metric["AP"])) > 1e-10:
+                    raise ValueError(f"{qid}: ranking and AP disagree for {model}/{condition}")
                 oov = [term for term in terms if term not in vocab]
                 if len(oov) != int(metric["oov_count"]):
                     raise ValueError(f"{qid}: OOV mismatch for {model}/{condition}")
@@ -138,7 +171,10 @@ def write_cases(evaluation: Path, data: Path, tune_dir: Path, selected: dict, ou
             "word_AP_change": delta(qid), "models": details, "char_nonpositive_hit_overlap": overlap_example,
         })
     (output / "cases.json").write_text(json.dumps({
-        "selection": "M2, mixed 20%, seed 42. Up to three most negative and three largest nonnegative AP changes; qid breaks ties.",
+        "selection": (f"M2, mixed {rate:.2%}, seed {seed}. Up to {case_count} largest decreases "
+                      f"and {case_count} largest nonnegative AP changes; qid breaks ties."),
+        "seed": seed, "rate": rate, "selection_model": "M2",
+        "eligible_queries": len(eligible),
         "cases": cases,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     _write_case_table(output, cases)

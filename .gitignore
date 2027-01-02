@@ -1,7 +1,101 @@
+# ============================================================
+# Python virtual environments
+# ============================================================
+
 /.venv/
+/venv/
+/env/
+
+# ============================================================
+# Python bytecode and cache
+# ============================================================
+
 __pycache__/
-/.pytest_cache/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+
+# ============================================================
+# Testing and coverage
+# ============================================================
+
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# ============================================================
+# Jupyter Notebook
+# ============================================================
+
+.ipynb_checkpoints/
+/notebooks/cs419_*/
+/cs419_*/
+
+# ============================================================
+# Local configuration and credentials
+# ============================================================
+
+.env
+.env.*
+!.env.example
+
+# ============================================================
+# Operating system and editor files
+# ============================================================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# ============================================================
+# Local development tools
+# ============================================================
+
+/.github/modernize/.runtime/
+
+# ============================================================
+# Rebuildable retrieval artifacts
+# ============================================================
 
 /data/processed/
-/results/vocabularies/
 /indexes/
+
+# ============================================================
+# Temporary experiment outputs
+# ============================================================
+
+/results/vocabularies/
+/results/cranfield-*/
+/results/**/runs/*.jsonl
+/results/**/noise/
+
+# ============================================================
+# Local backups
+# ============================================================
+
+/backups/
+/CS419_Backups/
+
+# ============================================================
+# Distribution and build artifacts
+# ============================================================
+
+/build/
+/dist/
+*.egg-info/
+
+# ============================================================
+# Repository policy
+# ============================================================
+
+# Keep all raw datasets available.
+# Keep notebooks and the custom dataset ZIP.
+# Keep source code, tests, configurations and documentation.
+# Keep final result tables, figures and experiment manifests.

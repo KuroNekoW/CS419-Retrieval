@@ -1,0 +1,27 @@
+{
+  "dataset": "ngulieu",
+  "language": "en",
+  "domain": "Computer Science",
+  "version": "1.1",
+  "source_url": null,
+  "provenance": "AI-authored CS419 dataset. Six disputed pairs adjudicated by AI for version 1.1. No independent human validation. Positive-only qrels.",
+  "documents": 500,
+  "train_queries": 100,
+  "test_queries": 50,
+  "file_sha256": {
+    "corpus.jsonl": "4e9886bab1a084a2c80158abef5527d20a30d29655dafe30bc6a533126987bac",
+    "queries.jsonl": "1dd28ce26d50d094691482d99dd283e6761769bf553e932546ec5c522793dbfe",
+    "qrels/train.tsv": "1dab0bf10e6b76bf428c40fa1c42a7092db83f42d14e83bcaac34586a0f49525",
+    "qrels/test.tsv": "fc1eb80920d8ad44a02014f626c86ec3df6cfbbbfa9b01a20ae547eae812a803"
+  },
+  "parent_sha256": {
+    "corpus.jsonl": "93b9c6b660b57cc2810311767ac8eb9756db5e3927a09546fb6b4d0fde3eb6d8",
+    "queries.jsonl": "3608904d329e0bfeb73bbf03ec16509dbcec20277414c0310731fc4ed1842eba",
+    "qrels/train.tsv": "caa5d620acfc534caa1ecdfe5b6b263192cdef83ae9192d9f8efb976241e4a36",
+    "qrels/test.tsv": "b93def1ec46daa23c488de8901ded45c8cdeed662c271590fa32f9741ab97c0c"
+  },
+  "positive_pairs": {
+    "train": 203,
+    "test": 97
+  }
+}

@@ -1,0 +1,2289 @@
+{
+  "selection": "M2, mixed 20.00%, seed 42. Up to 3 largest decreases and 3 largest nonnegative AP changes; qid breaks ties.",
+  "seed": 42,
+  "rate": 0.2,
+  "selection_model": "M2",
+  "eligible_queries": 50,
+  "cases": [
+    {
+      "qid": "Q049",
+      "group": "decrease",
+      "variant_id": "test/mixed-rate0.2-seed42/Q049",
+      "original": "Finding the revision responsible for a change in behavior",
+      "noisy": "Finding the rpevision responsible for a change in behavior",
+      "edits": [
+        {
+          "token_index": 2,
+          "original_token": "revision",
+          "modified_token": "rpevision",
+          "operation": "insertion",
+          "character_position": 1,
+          "matches_corpus_word": false
+        }
+      ],
+      "relevant_doc_ids": [
+        "D0225",
+        "D0242",
+        "D0438"
+      ],
+      "word_AP_change": -0.5981019276232042,
+      "models": {
+        "M2": {
+          "lost_terms": [
+            "revision"
+          ],
+          "retained_terms": [
+            "a",
+            "behavior",
+            "change",
+            "for",
+            "in",
+            "responsible",
+            "the"
+          ],
+          "added_terms": [],
+          "clean": {
+            "AP": 0.6875,
+            "OOV": [
+              "finding"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0225",
+                "rank": 1,
+                "score": 11.778637855401092,
+                "title": "Line attribution",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0438",
+                "rank": 2,
+                "score": 10.300847039317523,
+                "title": "History bisection",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0357",
+                "rank": 3,
+                "score": 9.890199035574145,
+                "title": "Annotated release tags",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0262",
+                "rank": 4,
+                "score": 7.749697831935126,
+                "title": "Distributed tracing",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0249",
+                "rank": 5,
+                "score": 6.119307607802004,
+                "title": "Speaker attribution",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0225": 1,
+              "D0242": 48,
+              "D0438": 2
+            }
+          },
+          "noisy": {
+            "AP": 0.0893980723767958,
+            "OOV": [
+              "finding",
+              "rpevision"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0262",
+                "rank": 1,
+                "score": 7.749697831935126,
+                "title": "Distributed tracing",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0249",
+                "rank": 2,
+                "score": 6.119307607802004,
+                "title": "Speaker attribution",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0214",
+                "rank": 3,
+                "score": 5.385051455909591,
+                "title": "Characterization tests",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0125",
+                "rank": 4,
+                "score": 4.996744005517713,
+                "title": "Box regression",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0225",
+                "rank": 5,
+                "score": 4.70371772499877,
+                "title": "Line attribution",
+                "positive_qrel": true
+              }
+            ],
+            "relevant_ranks": {
+              "D0225": 5,
+              "D0242": 47,
+              "D0438": 117
+            }
+          }
+        },
+        "M4": {
+          "lost_terms": [
+            "rev",
+            "revi",
+            "revis"
+          ],
+          "retained_terms": [
+            "ang",
+            "ange",
+            "avi",
+            "avio",
+            "avior",
+            "beh",
+            "beha",
+            "behav",
+            "ble",
+            "cha",
+            "chan",
+            "chang",
+            "din",
+            "ding",
+            "eha",
+            "ehav",
+            "ehavi",
+            "esp",
+            "espo",
+            "espon",
+            "evi",
+            "evis",
+            "evisi",
+            "fin",
+            "find",
+            "for",
+            "han",
+            "hang",
+            "hange",
+            "hav",
+            "havi",
+            "havio",
+            "ibl",
+            "ible",
+            "ind",
+            "indi",
+            "ing",
+            "ion",
+            "ior",
+            "isi",
+            "isio",
+            "ision",
+            "ndi",
+            "ndin",
+            "nding",
+            "nge",
+            "nsi",
+            "nsib",
+            "nsibl",
+            "ons",
+            "onsi",
+            "onsib",
+            "pon",
+            "pons",
+            "ponsi",
+            "res",
+            "resp",
+            "respo",
+            "short:a",
+            "short:in",
+            "sib",
+            "sibl",
+            "sible",
+            "sio",
+            "sion",
+            "spo",
+            "spon",
+            "spons",
+            "the",
+            "vio",
+            "vior",
+            "vis",
+            "visi",
+            "visio"
+          ],
+          "added_terms": [],
+          "clean": {
+            "AP": 0.09990173225467341,
+            "OOV": [
+              "findi",
+              "indin"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0262",
+                "rank": 1,
+                "score": 100.25758002264244,
+                "title": "Distributed tracing",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0203",
+                "rank": 2,
+                "score": 78.64622739319815,
+                "title": "Exposure compensation",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0249",
+                "rank": 3,
+                "score": 77.30952143543554,
+                "title": "Speaker attribution",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0225",
+                "rank": 4,
+                "score": 71.5361507546088,
+                "title": "Line attribution",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0056",
+                "rank": 5,
+                "score": 70.52995718613528,
+                "title": "Adaptive playout delay",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0225": 4,
+              "D0242": 286,
+              "D0438": 51
+            }
+          },
+          "noisy": {
+            "AP": 0.060618827283799054,
+            "OOV": [
+              "findi",
+              "indin",
+              "rpe",
+              "pev",
+              "rpev",
+              "pevi",
+              "rpevi",
+              "pevis"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0262",
+                "rank": 1,
+                "score": 100.25758002264244,
+                "title": "Distributed tracing",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0203",
+                "rank": 2,
+                "score": 78.64622739319815,
+                "title": "Exposure compensation",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0249",
+                "rank": 3,
+                "score": 75.51252719720473,
+                "title": "Speaker attribution",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0056",
+                "rank": 4,
+                "score": 70.52995718613528,
+                "title": "Adaptive playout delay",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0126",
+                "rank": 5,
+                "score": 66.91913991028346,
+                "title": "Feature scaling",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0225": 7,
+              "D0242": 277,
+              "D0438": 71
+            }
+          }
+        }
+      },
+      "char_nonpositive_hit_overlap": {
+        "doc_id": "D0262",
+        "rank": 1,
+        "shared_char_terms": [
+          "avi",
+          "avio",
+          "avior",
+          "beh",
+          "beha",
+          "behav",
+          "ble",
+          "eha",
+          "ehav",
+          "ehavi",
+          "esp",
+          "espo",
+          "espon",
+          "fin",
+          "for",
+          "han",
+          "hav",
+          "havi",
+          "havio",
+          "ibl",
+          "ible",
+          "ind",
+          "indi",
+          "ing",
+          "ion",
+          "ior",
+          "isi",
+          "ndi",
+          "nsi",
+          "nsib",
+          "nsibl",
+          "ons",
+          "onsi",
+          "onsib",
+          "pon",
+          "pons",
+          "ponsi",
+          "res",
+          "resp",
+          "respo",
+          "short:a",
+          "sib",
+          "sibl",
+          "sible",
+          "sio",
+          "sion",
+          "spo",
+          "spon",
+          "spons",
+          "the",
+          "vio",
+          "vior",
+          "vis",
+          "visi"
+        ]
+      }
+    },
+    {
+      "qid": "Q082",
+      "group": "decrease",
+      "variant_id": "test/mixed-rate0.2-seed42/Q082",
+      "original": "Matching equality keys through hash tables during joins",
+      "noisy": "Matching equalizy keys through hatsh tables during joins",
+      "edits": [
+        {
+          "token_index": 1,
+          "original_token": "equality",
+          "modified_token": "equalizy",
+          "operation": "substitution",
+          "character_position": 6,
+          "matches_corpus_word": false
+        },
+        {
+          "token_index": 4,
+          "original_token": "hash",
+          "modified_token": "hatsh",
+          "operation": "insertion",
+          "character_position": 2,
+          "matches_corpus_word": false
+        }
+      ],
+      "relevant_doc_ids": [
+        "D0199",
+        "D0290",
+        "D0436"
+      ],
+      "word_AP_change": -0.5666666666666667,
+      "models": {
+        "M2": {
+          "lost_terms": [
+            "equality",
+            "hash"
+          ],
+          "retained_terms": [
+            "during",
+            "joins",
+            "keys",
+            "matching",
+            "tables",
+            "through"
+          ],
+          "added_terms": [],
+          "clean": {
+            "AP": 0.9166666666666666,
+            "OOV": [],
+            "top5": [
+              {
+                "doc_id": "D0290",
+                "rank": 1,
+                "score": 21.861428191812493,
+                "title": "In memory hash join",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0436",
+                "rank": 2,
+                "score": 14.429355918813808,
+                "title": "Hybrid hash join",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0059",
+                "rank": 3,
+                "score": 12.639573645847822,
+                "title": "Hash lookup",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0199",
+                "rank": 4,
+                "score": 10.380193505393196,
+                "title": "Partitioned hash join",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0230",
+                "rank": 5,
+                "score": 9.29721965264353,
+                "title": "Semijoin reduction",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0199": 4,
+              "D0290": 1,
+              "D0436": 2
+            }
+          },
+          "noisy": {
+            "AP": 0.35000000000000003,
+            "OOV": [
+              "equalizy",
+              "hatsh"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0230",
+                "rank": 1,
+                "score": 9.29721965264353,
+                "title": "Semijoin reduction",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0436",
+                "rank": 2,
+                "score": 7.7614747438185585,
+                "title": "Hybrid hash join",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0280",
+                "rank": 3,
+                "score": 7.683549724930167,
+                "title": "Tuple nested loops",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0290",
+                "rank": 4,
+                "score": 7.636101906623928,
+                "title": "In memory hash join",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0437",
+                "rank": 5,
+                "score": 7.619416373891994,
+                "title": "Merge join",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0199": 60,
+              "D0290": 4,
+              "D0436": 2
+            }
+          }
+        },
+        "M4": {
+          "lost_terms": [
+            "alit",
+            "ality",
+            "ash",
+            "has",
+            "hash",
+            "ity",
+            "lit",
+            "lity",
+            "ualit"
+          ],
+          "retained_terms": [
+            "abl",
+            "able",
+            "ables",
+            "ali",
+            "atc",
+            "atch",
+            "atchi",
+            "ble",
+            "bles",
+            "chi",
+            "chin",
+            "ching",
+            "dur",
+            "duri",
+            "durin",
+            "equ",
+            "equa",
+            "equal",
+            "eys",
+            "hin",
+            "hing",
+            "hro",
+            "hrou",
+            "hroug",
+            "ing",
+            "ins",
+            "joi",
+            "join",
+            "joins",
+            "key",
+            "keys",
+            "les",
+            "mat",
+            "matc",
+            "match",
+            "oin",
+            "oins",
+            "oug",
+            "ough",
+            "qua",
+            "qual",
+            "quali",
+            "rin",
+            "ring",
+            "rou",
+            "roug",
+            "rough",
+            "tab",
+            "tabl",
+            "table",
+            "tch",
+            "tchi",
+            "tchin",
+            "thr",
+            "thro",
+            "throu",
+            "ual",
+            "uali",
+            "ugh",
+            "uri",
+            "urin",
+            "uring"
+          ],
+          "added_terms": [
+            "aliz",
+            "ats",
+            "hat",
+            "liz",
+            "ualiz"
+          ],
+          "clean": {
+            "AP": 0.6984126984126983,
+            "OOV": [],
+            "top5": [
+              {
+                "doc_id": "D0290",
+                "rank": 1,
+                "score": 127.27987539979262,
+                "title": "In memory hash join",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0336",
+                "rank": 2,
+                "score": 95.46799442859212,
+                "title": "Segment throughput",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0436",
+                "rank": 3,
+                "score": 83.06647328922513,
+                "title": "Hybrid hash join",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0437",
+                "rank": 4,
+                "score": 82.76945074756071,
+                "title": "Merge join",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0372",
+                "rank": 5,
+                "score": 75.58265129998263,
+                "title": "Equal cost distribution",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0199": 7,
+              "D0290": 1,
+              "D0436": 3
+            }
+          },
+          "noisy": {
+            "AP": 0.5333333333333333,
+            "OOV": [
+              "izy",
+              "lizy",
+              "alizy",
+              "tsh",
+              "hats",
+              "atsh",
+              "hatsh"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0290",
+                "rank": 1,
+                "score": 91.08528408115065,
+                "title": "In memory hash join",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0437",
+                "rank": 2,
+                "score": 83.48452766061679,
+                "title": "Merge join",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0027",
+                "rank": 3,
+                "score": 80.61734331406768,
+                "title": "Histogram equalization",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0336",
+                "rank": 4,
+                "score": 77.45267005184155,
+                "title": "Segment throughput",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0436",
+                "rank": 5,
+                "score": 68.81296606883426,
+                "title": "Hybrid hash join",
+                "positive_qrel": true
+              }
+            ],
+            "relevant_ranks": {
+              "D0199": 15,
+              "D0290": 1,
+              "D0436": 5
+            }
+          }
+        }
+      },
+      "char_nonpositive_hit_overlap": {
+        "doc_id": "D0437",
+        "rank": 2,
+        "shared_char_terms": [
+          "atc",
+          "atch",
+          "atchi",
+          "chi",
+          "chin",
+          "ching",
+          "equ",
+          "equa",
+          "equal",
+          "eys",
+          "hat",
+          "hin",
+          "hing",
+          "ing",
+          "ins",
+          "joi",
+          "join",
+          "key",
+          "keys",
+          "mat",
+          "matc",
+          "match",
+          "oin",
+          "qua",
+          "qual",
+          "rou",
+          "tab",
+          "tch",
+          "tchi",
+          "tchin",
+          "ual"
+        ]
+      }
+    },
+    {
+      "qid": "Q048",
+      "group": "decrease",
+      "variant_id": "test/mixed-rate0.2-seed42/Q048",
+      "original": "Which reasoning strategy starts with the requested diagnosis?",
+      "noisy": "Which reasoning srategy starts with the reqtuested diagnosis?",
+      "edits": [
+        {
+          "token_index": 2,
+          "original_token": "strategy",
+          "modified_token": "srategy",
+          "operation": "deletion",
+          "character_position": 1,
+          "matches_corpus_word": false
+        },
+        {
+          "token_index": 6,
+          "original_token": "requested",
+          "modified_token": "reqtuested",
+          "operation": "insertion",
+          "character_position": 3,
+          "matches_corpus_word": false
+        }
+      ],
+      "relevant_doc_ids": [
+        "D0164"
+      ],
+      "word_AP_change": -0.5,
+      "models": {
+        "M2": {
+          "lost_terms": [
+            "requested"
+          ],
+          "retained_terms": [
+            "diagnosis",
+            "reasoning",
+            "starts",
+            "the",
+            "which",
+            "with"
+          ],
+          "added_terms": [],
+          "clean": {
+            "AP": 1.0,
+            "OOV": [
+              "strategy"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0164",
+                "rank": 1,
+                "score": 11.05563535252149,
+                "title": "Backward chaining",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0408",
+                "rank": 2,
+                "score": 9.997199837449338,
+                "title": "Closed world reasoning",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0055",
+                "rank": 3,
+                "score": 8.322692250998864,
+                "title": "Data locality",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0392",
+                "rank": 4,
+                "score": 7.781616275347311,
+                "title": "Default reasoning",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0317",
+                "rank": 5,
+                "score": 7.140817188607531,
+                "title": "Phase barrier",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0164": 1
+            }
+          },
+          "noisy": {
+            "AP": 0.5,
+            "OOV": [
+              "srategy",
+              "reqtuested"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0408",
+                "rank": 1,
+                "score": 9.997199837449338,
+                "title": "Closed world reasoning",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0164",
+                "rank": 2,
+                "score": 8.74584237524646,
+                "title": "Backward chaining",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0392",
+                "rank": 3,
+                "score": 7.781616275347311,
+                "title": "Default reasoning",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0317",
+                "rank": 4,
+                "score": 7.140817188607531,
+                "title": "Phase barrier",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0321",
+                "rank": 5,
+                "score": 6.300364530405693,
+                "title": "Agenda scheduling",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0164": 2
+            }
+          }
+        },
+        "M4": {
+          "lost_terms": [
+            "equ",
+            "eque",
+            "eques",
+            "que",
+            "ques",
+            "quest",
+            "requ",
+            "reque",
+            "str",
+            "stra",
+            "strat",
+            "tra",
+            "trat",
+            "trate"
+          ],
+          "retained_terms": [
+            "agn",
+            "agno",
+            "agnos",
+            "art",
+            "arts",
+            "aso",
+            "ason",
+            "asoni",
+            "ate",
+            "ateg",
+            "dia",
+            "diag",
+            "diagn",
+            "eas",
+            "easo",
+            "eason",
+            "est",
+            "este",
+            "ested",
+            "gno",
+            "gnos",
+            "gnosi",
+            "hic",
+            "hich",
+            "iag",
+            "iagn",
+            "iagno",
+            "ich",
+            "ing",
+            "ith",
+            "nin",
+            "ning",
+            "nos",
+            "nosi",
+            "nosis",
+            "oni",
+            "onin",
+            "oning",
+            "osi",
+            "osis",
+            "rat",
+            "rate",
+            "rea",
+            "reas",
+            "reaso",
+            "req",
+            "rts",
+            "sis",
+            "son",
+            "soni",
+            "sonin",
+            "sta",
+            "star",
+            "start",
+            "ste",
+            "sted",
+            "tar",
+            "tart",
+            "tarts",
+            "ted",
+            "teg",
+            "the",
+            "ues",
+            "uest",
+            "ueste",
+            "whi",
+            "whic",
+            "which",
+            "wit",
+            "with"
+          ],
+          "added_terms": [],
+          "clean": {
+            "AP": 0.5,
+            "OOV": [
+              "egy",
+              "tegy",
+              "rateg",
+              "ategy"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0392",
+                "rank": 1,
+                "score": 102.67091843016892,
+                "title": "Default reasoning",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0164",
+                "rank": 2,
+                "score": 101.91556107446151,
+                "title": "Backward chaining",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0321",
+                "rank": 3,
+                "score": 97.68362023642057,
+                "title": "Agenda scheduling",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0408",
+                "rank": 4,
+                "score": 84.84600098514234,
+                "title": "Closed world reasoning",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0055",
+                "rank": 5,
+                "score": 75.87917724454218,
+                "title": "Data locality",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0164": 2
+            }
+          },
+          "noisy": {
+            "AP": 0.5,
+            "OOV": [
+              "sra",
+              "egy",
+              "srat",
+              "tegy",
+              "srate",
+              "rateg",
+              "ategy",
+              "eqt",
+              "qtu",
+              "tue",
+              "reqt",
+              "eqtu",
+              "qtue",
+              "tues",
+              "reqtu",
+              "eqtue",
+              "qtues",
+              "tuest"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0392",
+                "rank": 1,
+                "score": 93.193817867257,
+                "title": "Default reasoning",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0164",
+                "rank": 2,
+                "score": 92.30840440214457,
+                "title": "Backward chaining",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0321",
+                "rank": 3,
+                "score": 88.67391503731066,
+                "title": "Agenda scheduling",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0408",
+                "rank": 4,
+                "score": 80.19571821348745,
+                "title": "Closed world reasoning",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0055",
+                "rank": 5,
+                "score": 66.08594707762244,
+                "title": "Data locality",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0164": 2
+            }
+          }
+        }
+      },
+      "char_nonpositive_hit_overlap": {
+        "doc_id": "D0392",
+        "rank": 1,
+        "shared_char_terms": [
+          "agn",
+          "agno",
+          "agnos",
+          "aso",
+          "ason",
+          "asoni",
+          "ate",
+          "dia",
+          "diag",
+          "diagn",
+          "eas",
+          "easo",
+          "eason",
+          "est",
+          "gno",
+          "gnos",
+          "hic",
+          "hich",
+          "iag",
+          "iagn",
+          "iagno",
+          "ich",
+          "ing",
+          "ith",
+          "nin",
+          "ning",
+          "nos",
+          "oni",
+          "onin",
+          "oning",
+          "rat",
+          "rea",
+          "reas",
+          "reaso",
+          "req",
+          "son",
+          "soni",
+          "sonin",
+          "ted",
+          "the",
+          "ues",
+          "uest",
+          "whi",
+          "whic",
+          "which",
+          "wit",
+          "with"
+        ]
+      }
+    },
+    {
+      "qid": "Q066",
+      "group": "stable_or_improved",
+      "variant_id": "test/mixed-rate0.2-seed42/Q066",
+      "original": "Selecting room values that preserve options for neighboring classes",
+      "noisy": "Selecting room values that preserve optios for neighboring clsases",
+      "edits": [
+        {
+          "token_index": 5,
+          "original_token": "options",
+          "modified_token": "optios",
+          "operation": "deletion",
+          "character_position": 5,
+          "matches_corpus_word": false
+        },
+        {
+          "token_index": 8,
+          "original_token": "classes",
+          "modified_token": "clsases",
+          "operation": "transposition",
+          "character_position": 2,
+          "matches_corpus_word": false
+        }
+      ],
+      "relevant_doc_ids": [
+        "D0226"
+      ],
+      "word_AP_change": 0.6666666666666667,
+      "models": {
+        "M2": {
+          "lost_terms": [
+            "classes",
+            "options"
+          ],
+          "retained_terms": [
+            "for",
+            "neighboring",
+            "preserve",
+            "room",
+            "selecting",
+            "that",
+            "values"
+          ],
+          "added_terms": [],
+          "clean": {
+            "AP": 0.3333333333333333,
+            "OOV": [],
+            "top5": [
+              {
+                "doc_id": "D0113",
+                "rank": 1,
+                "score": 17.916095424090873,
+                "title": "Global room constraints",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0268",
+                "rank": 2,
+                "score": 16.407013226145374,
+                "title": "Forward checking",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0226",
+                "rank": 3,
+                "score": 14.020973800421146,
+                "title": "Value ordering",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0235",
+                "rank": 4,
+                "score": 12.902018652147238,
+                "title": "Degree heuristic",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0211",
+                "rank": 5,
+                "score": 10.250272006203842,
+                "title": "Smallest domain first",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0226": 3
+            }
+          },
+          "noisy": {
+            "AP": 1.0,
+            "OOV": [
+              "optios",
+              "clsases"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0226",
+                "rank": 1,
+                "score": 10.039121629412595,
+                "title": "Value ordering",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0064",
+                "rank": 2,
+                "score": 8.808275564787289,
+                "title": "Arc consistency",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0005",
+                "rank": 3,
+                "score": 8.494286616724972,
+                "title": "Chance nodes",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0220",
+                "rank": 4,
+                "score": 8.063401290804098,
+                "title": "Extract method",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0457",
+                "rank": 5,
+                "score": 7.557631672616777,
+                "title": "Default values",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0226": 1
+            }
+          }
+        },
+        "M4": {
+          "lost_terms": [
+            "ass",
+            "asse",
+            "asses",
+            "cla",
+            "clas",
+            "class",
+            "ion",
+            "ions",
+            "las",
+            "lass",
+            "lasse",
+            "ons",
+            "ption",
+            "sse",
+            "sses",
+            "tion",
+            "tions"
+          ],
+          "retained_terms": [
+            "alu",
+            "alue",
+            "alues",
+            "bor",
+            "bori",
+            "borin",
+            "cti",
+            "ctin",
+            "cting",
+            "ect",
+            "ecti",
+            "ectin",
+            "eig",
+            "eigh",
+            "eighb",
+            "ele",
+            "elec",
+            "elect",
+            "erv",
+            "erve",
+            "ese",
+            "eser",
+            "eserv",
+            "for",
+            "ghb",
+            "ghbo",
+            "ghbor",
+            "hat",
+            "hbo",
+            "hbor",
+            "hbori",
+            "igh",
+            "ighb",
+            "ighbo",
+            "ing",
+            "lec",
+            "lect",
+            "lecti",
+            "lue",
+            "lues",
+            "nei",
+            "neig",
+            "neigh",
+            "oom",
+            "opt",
+            "opti",
+            "optio",
+            "ori",
+            "orin",
+            "oring",
+            "pre",
+            "pres",
+            "prese",
+            "pti",
+            "ptio",
+            "res",
+            "rese",
+            "reser",
+            "rin",
+            "ring",
+            "roo",
+            "room",
+            "rve",
+            "sel",
+            "sele",
+            "selec",
+            "ser",
+            "serv",
+            "serve",
+            "ses",
+            "tha",
+            "that",
+            "tin",
+            "ting",
+            "tio",
+            "ues",
+            "val",
+            "valu",
+            "value"
+          ],
+          "added_terms": [
+            "ase",
+            "ases",
+            "ios"
+          ],
+          "clean": {
+            "AP": 1.0,
+            "OOV": [],
+            "top5": [
+              {
+                "doc_id": "D0226",
+                "rank": 1,
+                "score": 118.84539404447408,
+                "title": "Value ordering",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0235",
+                "rank": 2,
+                "score": 101.95914489903514,
+                "title": "Degree heuristic",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0064",
+                "rank": 3,
+                "score": 101.27243478304166,
+                "title": "Arc consistency",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0281",
+                "rank": 4,
+                "score": 97.85951623796907,
+                "title": "Poison reverse",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0473",
+                "rank": 5,
+                "score": 94.23091861466445,
+                "title": "Deletion noise",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0226": 1
+            }
+          },
+          "noisy": {
+            "AP": 0.3333333333333333,
+            "OOV": [
+              "tios",
+              "ptios",
+              "cls",
+              "lsa",
+              "sas",
+              "clsa",
+              "lsas",
+              "sase",
+              "clsas",
+              "lsase",
+              "sases"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0281",
+                "rank": 1,
+                "score": 95.28609262183296,
+                "title": "Poison reverse",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0473",
+                "rank": 2,
+                "score": 91.83979720715698,
+                "title": "Deletion noise",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0226",
+                "rank": 3,
+                "score": 89.3332802788742,
+                "title": "Value ordering",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0078",
+                "rank": 4,
+                "score": 89.14659838310857,
+                "title": "Density neighborhoods",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0338",
+                "rank": 5,
+                "score": 87.43387990048541,
+                "title": "Local thresholding",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0226": 3
+            }
+          }
+        }
+      },
+      "char_nonpositive_hit_overlap": {
+        "doc_id": "D0281",
+        "rank": 1,
+        "shared_char_terms": [
+          "ase",
+          "bor",
+          "cti",
+          "ctin",
+          "cting",
+          "ect",
+          "ecti",
+          "ectin",
+          "eig",
+          "eigh",
+          "eighb",
+          "ele",
+          "elec",
+          "elect",
+          "for",
+          "ghb",
+          "ghbo",
+          "ghbor",
+          "hat",
+          "hbo",
+          "hbor",
+          "igh",
+          "ighb",
+          "ighbo",
+          "ing",
+          "lec",
+          "lect",
+          "lecti",
+          "nei",
+          "neig",
+          "neigh",
+          "pre",
+          "pti",
+          "ptio",
+          "sel",
+          "sele",
+          "selec",
+          "tha",
+          "that",
+          "tin",
+          "ting",
+          "tio"
+        ]
+      }
+    },
+    {
+      "qid": "Q009",
+      "group": "stable_or_improved",
+      "variant_id": "test/mixed-rate0.2-seed42/Q009",
+      "original": "Correcting the preference for short translation output",
+      "noisy": "Correcting the preference for short transyation output",
+      "edits": [
+        {
+          "token_index": 5,
+          "original_token": "translation",
+          "modified_token": "transyation",
+          "operation": "substitution",
+          "character_position": 5,
+          "matches_corpus_word": false
+        }
+      ],
+      "relevant_doc_ids": [
+        "D0261"
+      ],
+      "word_AP_change": 0.16666666666666669,
+      "models": {
+        "M2": {
+          "lost_terms": [
+            "translation"
+          ],
+          "retained_terms": [
+            "for",
+            "output",
+            "preference",
+            "short",
+            "the"
+          ],
+          "added_terms": [],
+          "clean": {
+            "AP": 0.3333333333333333,
+            "OOV": [
+              "correcting"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0150",
+                "rank": 1,
+                "score": 10.240505348006902,
+                "title": "Administrative preference",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0053",
+                "rank": 2,
+                "score": 9.746639133230286,
+                "title": "Beam translation",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0261",
+                "rank": 3,
+                "score": 9.31544313611881,
+                "title": "Length penalty",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0217",
+                "rank": 4,
+                "score": 8.444873992351921,
+                "title": "Coverage tracking",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0002",
+                "rank": 5,
+                "score": 8.25309224369409,
+                "title": "Back translation",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0261": 3
+            }
+          },
+          "noisy": {
+            "AP": 0.5,
+            "OOV": [
+              "correcting",
+              "transyation"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0150",
+                "rank": 1,
+                "score": 10.240505348006902,
+                "title": "Administrative preference",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0261",
+                "rank": 2,
+                "score": 9.31544313611881,
+                "title": "Length penalty",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0388",
+                "rank": 3,
+                "score": 5.144906626034249,
+                "title": "Deadline ordering",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0293",
+                "rank": 4,
+                "score": 5.123184647926728,
+                "title": "Soft preferences",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0274",
+                "rank": 5,
+                "score": 4.665543566227304,
+                "title": "Direct block pointers",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0261": 2
+            }
+          }
+        },
+        "M4": {
+          "lost_terms": [
+            "ansl",
+            "ansla",
+            "lat",
+            "lati",
+            "latio",
+            "nsl",
+            "nsla",
+            "nslat",
+            "ransl",
+            "sla",
+            "slat",
+            "slati"
+          ],
+          "retained_terms": [
+            "ans",
+            "ati",
+            "atio",
+            "ation",
+            "cor",
+            "corr",
+            "corre",
+            "cti",
+            "ctin",
+            "cting",
+            "ect",
+            "ecti",
+            "ectin",
+            "efe",
+            "efer",
+            "efere",
+            "enc",
+            "ence",
+            "ere",
+            "eren",
+            "erenc",
+            "fer",
+            "fere",
+            "feren",
+            "for",
+            "hor",
+            "hort",
+            "ing",
+            "ion",
+            "nce",
+            "orr",
+            "orre",
+            "orrec",
+            "ort",
+            "out",
+            "outp",
+            "outpu",
+            "pre",
+            "pref",
+            "prefe",
+            "put",
+            "ran",
+            "rans",
+            "rec",
+            "rect",
+            "recti",
+            "ref",
+            "refe",
+            "refer",
+            "ren",
+            "renc",
+            "rence",
+            "rre",
+            "rrec",
+            "rrect",
+            "sho",
+            "shor",
+            "short",
+            "the",
+            "tin",
+            "ting",
+            "tio",
+            "tion",
+            "tpu",
+            "tput",
+            "tra",
+            "tran",
+            "trans",
+            "utp",
+            "utpu",
+            "utput"
+          ],
+          "added_terms": [],
+          "clean": {
+            "AP": 1.0,
+            "OOV": [],
+            "top5": [
+              {
+                "doc_id": "D0261",
+                "rank": 1,
+                "score": 144.83646017623218,
+                "title": "Length penalty",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0053",
+                "rank": 2,
+                "score": 125.88256532695465,
+                "title": "Beam translation",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0467",
+                "rank": 3,
+                "score": 122.27712276553444,
+                "title": "Greedy translation",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0232",
+                "rank": 4,
+                "score": 117.58546760943688,
+                "title": "Reference variation",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0096",
+                "rank": 5,
+                "score": 115.58408792475265,
+                "title": "Parallel alignment",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0261": 1
+            }
+          },
+          "noisy": {
+            "AP": 1.0,
+            "OOV": [
+              "nsy",
+              "sya",
+              "yat",
+              "ansy",
+              "nsya",
+              "syat",
+              "yati",
+              "ransy",
+              "ansya",
+              "nsyat",
+              "syati",
+              "yatio"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0261",
+                "rank": 1,
+                "score": 85.40787826291381,
+                "title": "Length penalty",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0150",
+                "rank": 2,
+                "score": 76.84181140735183,
+                "title": "Administrative preference",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0049",
+                "rank": 3,
+                "score": 74.39062781028288,
+                "title": "Boundary distance",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0287",
+                "rank": 4,
+                "score": 68.01368366656503,
+                "title": "Transitive dependency removal",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0353",
+                "rank": 5,
+                "score": 66.67923906162778,
+                "title": "Prefix enumeration",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0261": 1
+            }
+          }
+        }
+      },
+      "char_nonpositive_hit_overlap": {
+        "doc_id": "D0150",
+        "rank": 2,
+        "shared_char_terms": [
+          "ati",
+          "atio",
+          "ation",
+          "cor",
+          "corr",
+          "corre",
+          "cti",
+          "ect",
+          "ecti",
+          "efe",
+          "efer",
+          "efere",
+          "enc",
+          "ence",
+          "ere",
+          "eren",
+          "erenc",
+          "fer",
+          "fere",
+          "feren",
+          "for",
+          "ing",
+          "ion",
+          "nce",
+          "orr",
+          "orre",
+          "orrec",
+          "out",
+          "outp",
+          "outpu",
+          "pre",
+          "pref",
+          "prefe",
+          "put",
+          "rec",
+          "rect",
+          "ref",
+          "refe",
+          "refer",
+          "ren",
+          "renc",
+          "rence",
+          "rre",
+          "rrec",
+          "rrect",
+          "the",
+          "tin",
+          "ting",
+          "tio",
+          "tion",
+          "tpu",
+          "tput",
+          "tra",
+          "utp",
+          "utpu",
+          "utput"
+        ]
+      }
+    },
+    {
+      "qid": "Q026",
+      "group": "stable_or_improved",
+      "variant_id": "test/mixed-rate0.2-seed42/Q026",
+      "original": "Cleaning small defects in a binary segmentation mask",
+      "noisy": "Cleaning small defects in a bnary segmentation mask",
+      "edits": [
+        {
+          "token_index": 5,
+          "original_token": "binary",
+          "modified_token": "bnary",
+          "operation": "deletion",
+          "character_position": 1,
+          "matches_corpus_word": false
+        }
+      ],
+      "relevant_doc_ids": [
+        "D0231",
+        "D0385",
+        "D0496"
+      ],
+      "word_AP_change": 0.11113644039175952,
+      "models": {
+        "M2": {
+          "lost_terms": [
+            "binary"
+          ],
+          "retained_terms": [
+            "a",
+            "in",
+            "mask",
+            "segmentation",
+            "small"
+          ],
+          "added_terms": [],
+          "clean": {
+            "AP": 0.5591016548463357,
+            "OOV": [
+              "cleaning",
+              "defects"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0231",
+                "rank": 1,
+                "score": 11.877944971348336,
+                "title": "Connected area filtering",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0361",
+                "rank": 2,
+                "score": 7.5083792335844555,
+                "title": "Binary weighting",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0496",
+                "rank": 3,
+                "score": 7.457224344570523,
+                "title": "Morphological closing",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0394",
+                "rank": 4,
+                "score": 7.168951629578068,
+                "title": "Gamma codes",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0177",
+                "rank": 5,
+                "score": 6.003403993002566,
+                "title": "Topic segmentation",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0231": 1,
+              "D0385": 282,
+              "D0496": 3
+            }
+          },
+          "noisy": {
+            "AP": 0.6702380952380952,
+            "OOV": [
+              "cleaning",
+              "defects",
+              "bnary"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0231",
+                "rank": 1,
+                "score": 11.877944971348336,
+                "title": "Connected area filtering",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0496",
+                "rank": 2,
+                "score": 7.457224344570523,
+                "title": "Morphological closing",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0177",
+                "rank": 3,
+                "score": 6.003403993002566,
+                "title": "Topic segmentation",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0319",
+                "rank": 4,
+                "score": 5.954024453129511,
+                "title": "Watershed markers",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0156",
+                "rank": 5,
+                "score": 5.001044058439236,
+                "title": "Dice overlap",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0231": 1,
+              "D0385": 280,
+              "D0496": 2
+            }
+          }
+        },
+        "M4": {
+          "lost_terms": [
+            "bin",
+            "bina",
+            "binar",
+            "ina",
+            "inar",
+            "inary"
+          ],
+          "retained_terms": [
+            "all",
+            "ani",
+            "anin",
+            "aning",
+            "ary",
+            "ask",
+            "ati",
+            "atio",
+            "ation",
+            "cle",
+            "clea",
+            "clean",
+            "cts",
+            "def",
+            "ean",
+            "eani",
+            "eanin",
+            "ect",
+            "ects",
+            "efe",
+            "egm",
+            "egme",
+            "egmen",
+            "ent",
+            "enta",
+            "entat",
+            "fec",
+            "fect",
+            "fects",
+            "gme",
+            "gmen",
+            "gment",
+            "ing",
+            "ion",
+            "lea",
+            "lean",
+            "mal",
+            "mall",
+            "mas",
+            "mask",
+            "men",
+            "ment",
+            "menta",
+            "nar",
+            "nary",
+            "nin",
+            "ning",
+            "nta",
+            "ntat",
+            "ntati",
+            "seg",
+            "segm",
+            "segme",
+            "short:a",
+            "short:in",
+            "sma",
+            "smal",
+            "small",
+            "tat",
+            "tati",
+            "tatio",
+            "tio",
+            "tion"
+          ],
+          "added_terms": [],
+          "clean": {
+            "AP": 0.13178780284043443,
+            "OOV": [
+              "leani",
+              "defe",
+              "efec",
+              "defec",
+              "efect"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0319",
+                "rank": 1,
+                "score": 74.19782670874625,
+                "title": "Watershed markers",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0177",
+                "rank": 2,
+                "score": 64.8276805507936,
+                "title": "Topic segmentation",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0231",
+                "rank": 3,
+                "score": 64.61599288277533,
+                "title": "Connected area filtering",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0096",
+                "rank": 4,
+                "score": 63.683070467979285,
+                "title": "Parallel alignment",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0180",
+                "rank": 5,
+                "score": 56.43823804087645,
+                "title": "Data augmentation",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0231": 3,
+              "D0385": 84,
+              "D0496": 76
+            }
+          },
+          "noisy": {
+            "AP": 0.1909722222222222,
+            "OOV": [
+              "leani",
+              "defe",
+              "efec",
+              "defec",
+              "efect",
+              "bna",
+              "bnar",
+              "bnary"
+            ],
+            "top5": [
+              {
+                "doc_id": "D0319",
+                "rank": 1,
+                "score": 74.19782670874625,
+                "title": "Watershed markers",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0231",
+                "rank": 2,
+                "score": 64.61599288277533,
+                "title": "Connected area filtering",
+                "positive_qrel": true
+              },
+              {
+                "doc_id": "D0177",
+                "rank": 3,
+                "score": 64.08898926926601,
+                "title": "Topic segmentation",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0096",
+                "rank": 4,
+                "score": 62.95247234699483,
+                "title": "Parallel alignment",
+                "positive_qrel": false
+              },
+              {
+                "doc_id": "D0180",
+                "rank": 5,
+                "score": 55.1167866125302,
+                "title": "Data augmentation",
+                "positive_qrel": false
+              }
+            ],
+            "relevant_ranks": {
+              "D0231": 2,
+              "D0385": 72,
+              "D0496": 64
+            }
+          }
+        }
+      },
+      "char_nonpositive_hit_overlap": {
+        "doc_id": "D0319",
+        "rank": 1,
+        "shared_char_terms": [
+          "ati",
+          "atio",
+          "ation",
+          "cle",
+          "clea",
+          "ean",
+          "ect",
+          "efe",
+          "egm",
+          "egme",
+          "egmen",
+          "ent",
+          "enta",
+          "entat",
+          "gme",
+          "gmen",
+          "gment",
+          "ing",
+          "ion",
+          "lea",
+          "men",
+          "ment",
+          "menta",
+          "nar",
+          "nta",
+          "ntat",
+          "ntati",
+          "seg",
+          "segm",
+          "segme",
+          "short:a",
+          "tat",
+          "tati",
+          "tatio",
+          "tio",
+          "tion"
+        ]
+      }
+    }
+  ]
+}

@@ -1,5 +1,3 @@
-"""Build indexes, run interactive queries and export rankings."""
-
 import argparse
 import csv
 import hashlib
@@ -9,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
-from .data_loader import DEFAULT_PATH, SPLITS, load_dataset
+from .data_loader import DATASET_PATHS, SPLITS, load_dataset, resolve_dataset, validate_dataset
 from .experiment_runner import run_experiments, tune
 from .experiments import DEFAULT_CONFIG, experiment_counts, load_protocol, write_experiment_plan
 from .inverted_index import build_index, load_index, save_index
@@ -17,6 +15,32 @@ from .noise_generator import NOISE_TYPES, NoiseCondition, write_noise_run
 from .preprocessing import AnalyzerConfig, tokenize
 from .retrieval import search
 from .term_selection import write_vocabulary
+
+
+def _resolve_paths(args: argparse.Namespace) -> None:
+    """Use separate defaults for ngulieu while preserving legacy SciFact paths."""
+    if args.command == "plan-experiments":
+        return
+    explicit = args.dataset is not None or args.data is not None
+    name, args.data = resolve_dataset(args.dataset, args.data)
+    if args.command in ("build-index", "search") and args.indexes is None:
+        args.indexes = Path("indexes/ngulieu") if name == "ngulieu" else Path("indexes")
+    if args.command == "search":
+        # Old searches can run from the index alone.
+        args.verify_corpus = explicit
+    if args.command == "generate-noise":
+        args.noise_root = (Path("data/processed/ngulieu/noise") if name == "ngulieu"
+                           else Path("data/processed/noise"))
+
+
+def _validate(args: argparse.Namespace) -> None:
+    counts = validate_dataset(args.data, strict=args.strict)
+    print(json.dumps({"path": str(args.data), **counts}, indent=2))
+
+
+def _corpus_hash(path: Path) -> str:
+    with (path / "corpus.jsonl").open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def _index_directory(args: argparse.Namespace) -> Path:
@@ -28,8 +52,7 @@ def _build(args: argparse.Namespace) -> None:
     if directory.exists():
         raise FileExistsError(f"{directory} already exists; choose a new --indexes directory")
     corpus = load_dataset(args.data, "train").corpus
-    with (args.data / "corpus.jsonl").open("rb") as stream:
-        checksum = hashlib.file_digest(stream, "sha256").hexdigest()
+    checksum = _corpus_hash(args.data)
     config = AnalyzerConfig(args.analyzer, args.min_df, args.max_df_ratio)
     start = perf_counter()
     index, vocabulary = build_index(corpus, config, corpus_sha256=checksum)
@@ -53,6 +76,8 @@ def _build(args: argparse.Namespace) -> None:
 
 def _search(args: argparse.Namespace) -> None:
     index = load_index(_index_directory(args) / "index.json")
+    if args.verify_corpus and _corpus_hash(args.data) != index.corpus_sha256:
+        raise ValueError("Index does not match corpus.jsonl. Check --indexes or rebuild the index.")
     hits = search(args.query, args.model, index, args.top_k, k1=args.k1, b=args.b)
     ranking = [asdict(hit) for hit in hits]
     if args.output:
@@ -78,7 +103,7 @@ def _search(args: argparse.Namespace) -> None:
 def _generate_noise(args: argparse.Namespace) -> None:
     condition = NoiseCondition(args.noise_type, args.seed, args.rate, args.fixed_k)
     dataset = load_dataset(args.data, args.split)
-    output = args.output or Path("data/processed/noise") / args.split / condition.label
+    output = args.output or args.noise_root / args.split / condition.label
     vocabulary: set[str] = set()
     for doc in dataset.corpus.values():
         vocabulary.update(tokenize(doc.content))
@@ -114,10 +139,15 @@ def main() -> None:
     plan = commands.add_parser("plan-experiments")
     tuning = commands.add_parser("tune")
     experiment = commands.add_parser("experiment")
+    check = commands.add_parser("validate-data", help="Check local data without downloading it")
+    check.add_argument("--strict", action="store_true", help="Require positive qrels for every query")
+    check.set_defaults(handler=_validate)
+    for command in (check, build, query, noise, tuning, experiment):
+        command.add_argument("--dataset", choices=DATASET_PATHS, help="Dataset name (default: scifact)")
+        command.add_argument("--data", type=Path, help="Override the raw dataset directory")
     for command in (build, query):
-        command.add_argument("--indexes", type=Path, default=Path("indexes"))
+        command.add_argument("--indexes", type=Path, help="Override the index root for this dataset")
         command.add_argument("--analyzer", choices=("word", "char"), default="word")
-    build.add_argument("--data", type=Path, default=DEFAULT_PATH)
     build.add_argument("--min-df", type=int, default=1)
     build.add_argument("--max-df-ratio", type=float, default=1.0)
     build.set_defaults(handler=_build)
@@ -128,7 +158,6 @@ def main() -> None:
     query.add_argument("--b", type=float, default=0.75)
     query.add_argument("--output", type=Path)
     query.set_defaults(handler=_search)
-    noise.add_argument("--data", type=Path, default=DEFAULT_PATH)
     noise.add_argument("--split", choices=SPLITS, required=True)
     noise.add_argument("--noise-type", choices=NOISE_TYPES, default="mixed")
     noise.add_argument("--seed", type=int, default=42)
@@ -142,7 +171,6 @@ def main() -> None:
     plan.set_defaults(handler=_plan_experiments)
     for command in (tuning, experiment):
         command.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
-        command.add_argument("--data", type=Path, default=DEFAULT_PATH)
         command.add_argument("--output", type=Path, required=True)
     tuning.add_argument("--split", choices=("train",), default="train")
     tuning.set_defaults(handler=_tune)
@@ -154,8 +182,9 @@ def main() -> None:
     experiment.set_defaults(handler=_experiment)
     args = parser.parse_args()
     try:
+        _resolve_paths(args)
         args.handler(args)
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, csv.Error) as error:
         parser.exit(1, f"{error}\n")
 
 

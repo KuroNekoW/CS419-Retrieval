@@ -1,0 +1,151 @@
+﻿split,qid,query,topic,tokens,eligible_tokens,e4_eligible,positive_qrels,judgments,oov_count,oov_rate,oov_words
+train,Q003,Transferring a single selected fix to another branch,Software Engineering,8,6,False,1,1,1,0.125,transferring
+train,Q004,Using jersey appearance to recover a player identity,Computer Vision,8,6,False,3,3,0,0.0,
+train,Q005,Detecting fruit at different object scales in conveyor images,Computer Vision,9,7,False,3,3,1,0.1111111111111111,images
+train,Q007,Balancing common and rare support categories during training,Natural Language Processing,8,8,False,3,3,1,0.125,balancing
+train,Q008,Enforcing unique identifiers for course records,Database Systems,6,6,False,2,2,1,0.16666666666666666,enforcing
+train,Q010,How can clients limit the impact of slow or failing downstream calls?,Cloud Computing,12,10,False,5,5,0,0.0,
+train,Q011,Predicting player position from motion during missing observations,Computer Vision,8,8,False,2,2,0,0.0,
+train,Q013,Overlapping letter windows for partial matching of misspelled names,Information Retrieval,9,8,False,2,2,1,0.1111111111111111,misspelled
+train,Q014,Locating data blocks through direct and indirect inode entries,Operating Systems,9,9,False,3,3,1,0.1111111111111111,locating
+train,Q015,Averaging trees trained on bootstrap samples,Machine Learning,6,5,False,2,2,1,0.16666666666666666,trained
+train,Q016,Which search expands paths using only the cost already paid?,Artificial Intelligence,10,10,False,1,1,0,0.0,
+train,Q017,Using an inner index for each outer order,Database Systems,8,7,False,1,1,0,0.0,
+train,Q018,Checkpoint strategies that reduce recovery work at restart,Database Systems,8,7,False,3,3,1,0.125,strategies
+train,Q019,Replacing a long list of related arguments with one object,Software Engineering,10,8,False,1,1,1,0.1,arguments
+train,Q022,Limiting neural network overfitting during training without changing the input data,Machine Learning,11,11,False,3,3,1,0.09090909090909091,overfitting
+train,Q027,Discovering unwritten lending rules from staff at work,Software Engineering,8,7,False,2,2,1,0.125,discovering
+train,Q029,Which penalties can produce exactly zero coefficients?,Machine Learning,7,7,False,2,2,0,0.0,
+train,Q031,How can lower bounds on remaining distance guide route planning?,Artificial Intelligence,10,9,False,3,3,0,0.0,
+train,Q032,Measuring which parts of validation code a test suite executes,Software Engineering,10,8,False,3,3,2,0.2,executes measuring
+train,Q033,Avoiding repeated reversals of scaling decisions during load fluctuations,Cloud Computing,9,8,False,3,3,2,0.2222222222222222,avoiding reversals
+train,Q034,Measuring the distribution of slow request durations across servers,Cloud Computing,9,8,False,2,2,1,0.1111111111111111,measuring
+train,Q035,How can I validate forecasts for stores missing from the training set?,Machine Learning,12,11,False,1,1,1,0.08333333333333333,i
+train,Q036,Reducing video demand by changing quality when capacity falls,Computer Networks,9,8,False,3,3,0,0.0,
+train,Q038,Processing consequences when new facts activate rules,Artificial Intelligence,7,7,False,2,2,1,0.14285714285714285,activate
+train,Q039,Waiting for a predicate while releasing a mutex,Operating Systems,8,6,False,1,1,0,0.0,
+train,Q041,Selecting the most specific matching destination prefix,Computer Networks,7,7,False,1,1,0,0.0,
+train,Q042,Spacing retry attempts after a dependency failure,Cloud Computing,7,6,False,2,2,1,0.14285714285714285,spacing
+train,Q044,Rejecting ambiguous descriptors using the two closest neighbor distances,Computer Vision,9,9,False,1,1,0,0.0,
+train,Q045,Which planning methods update state values to improve future decisions?,Artificial Intelligence,10,9,False,3,3,1,0.1,methods
+train,Q046,Combining divergent branch histories by merging or replaying local changes,Software Engineering,10,8,False,2,2,0,0.0,
+train,Q047,How can an organizer assess a proposed number of clusters?,Machine Learning,10,7,False,3,3,1,0.1,assess
+train,Q050,Testing logical entailment by contradiction or by checking possible interpretations,Artificial Intelligence,10,7,False,3,3,2,0.2,interpretations logical
+train,Q051,Exclusive locking using a mutex or busy waiting,Operating Systems,8,6,False,2,2,0,0.0,
+train,Q052,Rotating ready jobs after a fixed time slice,Operating Systems,8,7,False,1,1,0,0.0,
+train,Q053,How can a solver choose the next unassigned class?,Artificial Intelligence,9,8,False,2,2,0,0.0,
+train,Q055,Checking that a referenced instructor actually exists,Database Systems,7,6,False,1,1,0,0.0,
+train,Q056,Storing redundant data as complete copies or parity fragments,Cloud Computing,9,7,False,2,2,0,0.0,
+train,Q057,How should an agent combine scores after a random dice roll?,Artificial Intelligence,11,9,False,1,1,1,0.09090909090909091,roll
+train,Q058,Keeping cached address records current as entries expire,Computer Networks,8,7,False,3,3,0,0.0,
+train,Q061,Consistent reads from earlier visible row versions,Database Systems,7,7,False,1,1,0,0.0,
+train,Q062,Repeated full scans of the inner relation for outer tuples or blocks,Database Systems,12,10,False,2,2,1,0.08333333333333333,tuples
+train,Q063,Why should rare collection terms receive higher weight?,Information Retrieval,8,8,False,1,1,1,0.125,higher
+train,Q067,How does constraint propagation remove invalid options before a schedule is complete?,Artificial Intelligence,12,10,False,3,3,1,0.08333333333333333,schedule
+train,Q068,Learning a vocabulary of subword pieces from text,Natural Language Processing,8,6,False,2,2,0,0.0,
+train,Q069,Preparing capacity before a known daily demand peak,Cloud Computing,8,7,False,1,1,1,0.125,preparing
+train,Q070,Using a playback buffer to absorb arrival delays,Computer Networks,8,6,False,2,2,0,0.0,
+train,Q073,Suppressing duplicate detection boxes using overlap and confidence,Computer Vision,8,8,False,2,2,0,0.0,
+train,Q076,What happens when token boundaries depend only on spaces?,Natural Language Processing,9,8,False,1,1,0,0.0,
+train,Q077,Recognizing named mentions with external lists of names,Natural Language Processing,8,7,False,3,3,0,0.0,
+train,Q078,Controlling excessive paging by managing available frames across processes,Operating Systems,9,8,False,3,3,2,0.2222222222222222,controlling managing
+train,Q079,Return products matching any one of several alternatives,Information Retrieval,8,7,False,1,1,0,0.0,
+train,Q080,Scheduling jobs according to predicted processing time,Operating Systems,7,6,False,2,2,0,0.0,
+train,Q081,Discarding arrivals only when a packet buffer is full,Computer Networks,9,7,False,1,1,0,0.0,
+train,Q083,Remembering a domain that does not exist,Computer Networks,7,6,False,1,1,0,0.0,
+train,Q085,Choosing which traffic class receives service next,Computer Networks,7,7,False,2,2,0,0.0,
+train,Q087,How are moves evaluated in a deterministic two player zero sum game?,Artificial Intelligence,12,10,False,2,2,1,0.08333333333333333,deterministic
+train,Q088,What fraction of flagged messages are correct alerts or false alarms?,Machine Learning,11,9,False,2,2,0,0.0,
+train,Q089,Recovering missing data using timers or acknowledgment information,Computer Networks,8,7,False,3,3,2,0.25,recovering timers
+train,Q090,Skipping candidates using score bounds during top result retrieval,Information Retrieval,9,9,False,3,3,1,0.1111111111111111,skipping
+train,Q092,Serving projected fields from an index without reading base rows,Database Systems,10,9,False,3,3,0,0.0,
+train,Q095,How many blocks may travel before an acknowledgment arrives?,Computer Networks,9,8,False,2,2,0,0.0,
+train,Q096,Reducing stale or circular routes in distance vector updates,Computer Networks,9,7,False,3,3,0,0.0,
+train,Q098,Building an inverted index in memory blocks before a final merge,Information Retrieval,11,8,False,2,2,1,0.09090909090909091,inverted
+train,Q099,Calculating cosine scores with normalized document vectors,Information Retrieval,7,7,False,2,2,1,0.14285714285714285,calculating
+train,Q101,Tracing a policy change through specifications and affected tests,Software Engineering,9,8,False,3,3,0,0.0,
+train,Q102,Moving one tested package from staging into production,Software Engineering,8,8,False,1,1,0,0.0,
+train,Q103,Why does exact word lookup miss an unseen spelling?,Information Retrieval,9,8,False,1,1,0,0.0,
+train,Q104,Avoiding zero likelihood for words unseen in a class,Natural Language Processing,9,7,False,1,1,1,0.1111111111111111,avoiding
+train,Q106,Reading a price interval through ordered data,Database Systems,7,6,False,2,2,0,0.0,
+train,Q107,Finding the best legal tag sequence with transition scores,Natural Language Processing,9,9,False,1,1,1,0.1111111111111111,finding
+train,Q110,Choosing age test values by input groups and boundaries,Software Engineering,9,8,False,2,2,0,0.0,
+train,Q111,Ranking metrics that combine graded relevance with position,Information Retrieval,8,8,False,3,3,1,0.125,metrics
+train,Q114,What fraction of all urgent messages does the classifier detect?,Machine Learning,10,9,False,1,1,0,0.0,
+train,Q115,Separating crop pixels from ground using intensity cutoffs,Computer Vision,8,8,False,2,2,1,0.125,cutoffs
+train,Q116,How can seeds separate touching parcels in a watershed?,Computer Vision,9,7,False,1,1,0,0.0,
+train,Q117,Following one save request through multiple service calls,Cloud Computing,8,8,False,2,2,0,0.0,
+train,Q118,Which measures only need the first relevant paper or its absence?,Information Retrieval,11,10,False,2,2,0,0.0,
+train,Q120,How can device buffers handle differences between sampling and processing rates?,Operating Systems,11,11,False,3,3,1,0.09090909090909091,handle
+train,Q122,Comparing risky choices by weighting each outcome utility by its probability,Artificial Intelligence,11,9,False,1,1,0,0.0,
+train,Q123,Extracting representative sentences from a meeting transcript,Natural Language Processing,7,6,False,2,2,1,0.14285714285714285,extracting
+train,Q124,How can smoothing preserve strong image edges?,Computer Vision,7,7,False,3,3,0,0.0,
+train,Q126,Replaying missing updates while avoiding repeated redo work,Database Systems,8,8,False,2,2,1,0.125,avoiding
+train,Q127,Robust geometric fitting in the presence of incorrect matches,Computer Vision,9,7,False,3,3,0,0.0,
+train,Q128,Moving samples to memory without processor copies,Operating Systems,7,6,False,1,1,0,0.0,
+train,Q129,Fixing build inputs to keep library and compiler versions consistent,Software Engineering,10,9,False,2,2,1,0.1,fixing
+train,Q131,Describing files as runs of consecutive storage blocks,Operating Systems,8,6,False,2,2,0,0.0,
+train,Q132,Keeping validation data out of training feature transformations,Machine Learning,8,7,False,3,3,1,0.125,transformations
+train,Q133,Packing workloads onto busy nodes to leave machines idle,Cloud Computing,9,8,False,1,1,1,0.1111111111111111,onto
+train,Q134,Preventing or detecting deadlock between waiting transactions,Database Systems,7,6,False,3,3,1,0.14285714285714285,preventing
+train,Q135,Spatial smoothing with Gaussian weights independent of intensity,Computer Vision,8,7,False,1,1,0,0.0,
+train,Q136,How can trees evaluate a parcel left out of their training sample?,Machine Learning,12,10,False,1,1,0,0.0,
+train,Q137,Bringing stale storage replicas up to date after missed updates,Cloud Computing,10,8,False,3,3,2,0.2,bringing replicas
+train,Q139,Which offline policy replaces the page needed farthest in the future?,Operating Systems,11,10,False,1,1,0,0.0,
+train,Q141,Discovering dense groups while leaving isolated albums unassigned,Machine Learning,8,8,False,1,1,2,0.25,discovering leaving
+train,Q143,Choosing between competing translation prefixes during decoding,Natural Language Processing,7,7,False,2,2,0,0.0,
+train,Q144,"Preserving required terms, names and booking codes during translation",Natural Language Processing,9,9,False,3,3,0,0.0,
+train,Q147,Compact storage of small document gaps in sorted lists,Information Retrieval,9,7,False,3,3,0,0.0,
+train,Q148,How can related replicas be placed on separate hosts or zones?,Cloud Computing,11,8,False,2,2,2,0.18181818181818182,placed replicas
+train,Q149,Reducing client dependence on specific service implementations,Software Engineering,7,6,False,3,3,1,0.14285714285714285,implementations
+train,Q150,How can sentence selection avoid repeated information?,Natural Language Processing,7,7,False,1,1,0,0.0,
+test,Q001,How is the overlap of two boxes measured using their union area?,Computer Vision,12,10,True,1,1,0,0.0,
+test,Q002,Which postings retain word offsets for phrase verification?,Information Retrieval,8,8,True,1,1,1,0.125,verification
+test,Q006,How does a router compute paths using information from other routers?,Computer Networks,11,10,True,2,2,1,0.09090909090909091,routers
+test,Q009,Correcting the preference for short translation output,Natural Language Processing,7,7,True,1,1,1,0.14285714285714285,correcting
+test,Q012,Early congestion signals before a queue becomes completely full,Computer Networks,9,8,True,3,3,0,0.0,
+test,Q020,Finding products that match all required terms through posting lists,Information Retrieval,10,10,True,2,2,1,0.1,finding
+test,Q021,Filtering eligible nodes by required capacity and hardware,Cloud Computing,8,7,True,2,2,0,0.0,
+test,Q023,Choosing a classification cutoff for deployment under practical constraints,Machine Learning,9,8,True,3,3,0,0.0,
+test,Q024,Median based removal of isolated impulse noise,Computer Vision,7,6,True,2,2,0,0.0,
+test,Q025,How do successive learners correct errors in earlier predictions?,Machine Learning,9,7,True,3,3,0,0.0,
+test,Q026,Cleaning small defects in a binary segmentation mask,Computer Vision,8,6,True,3,3,2,0.25,cleaning defects
+test,Q028,Following name server referrals to obtain a domain answer,Computer Networks,9,7,True,2,2,1,0.1111111111111111,obtain
+test,Q030,Preventing duplicate orders when a client repeats a submission,Cloud Computing,9,7,True,1,1,2,0.2222222222222222,preventing repeats
+test,Q037,"Defining an acceptance test with a starting state, action and expected result",Software Engineering,12,10,True,1,1,1,0.08333333333333333,defining
+test,Q040,Which squared penalty shrinks coefficients without forcing them to zero?,Machine Learning,10,9,True,1,1,0,0.0,
+test,Q043,Exact key retrieval using a bucket function,Database Systems,7,6,True,1,1,0,0.0,
+test,Q048,Which reasoning strategy starts with the requested diagnosis?,Artificial Intelligence,8,8,True,1,1,1,0.125,strategy
+test,Q049,Finding the revision responsible for a change in behavior,Software Engineering,9,7,True,3,3,1,0.1111111111111111,finding
+test,Q054,Bayesian message classification using word counts or presence,Natural Language Processing,8,7,True,2,2,0,0.0,
+test,Q059,Splitting relations to remove redundancy caused by dependencies,Database Systems,8,6,True,3,3,0,0.0,
+test,Q060,How does the processor learn that device data is ready?,Operating Systems,10,9,True,2,2,1,0.1,learn
+test,Q064,How can forecasts be validated without using future observations?,Machine Learning,9,8,True,2,2,1,0.1111111111111111,validated
+test,Q065,"Avoiding false sentence breaks after abbreviations, initials or decimal points",Natural Language Processing,10,9,True,3,3,2,0.2,abbreviations avoiding
+test,Q066,Selecting room values that preserve options for neighboring classes,Artificial Intelligence,9,9,True,1,1,0,0.0,
+test,Q071,How do search bounds reduce the branches examined when choosing a move?,Artificial Intelligence,12,10,True,3,3,0,0.0,
+test,Q072,Preventing starvation of tasks waiting for processor service,Operating Systems,8,7,True,3,3,1,0.125,preventing
+test,Q074,Placing copies across racks to survive a rack outage,Cloud Computing,9,7,True,1,1,1,0.1111111111111111,racks
+test,Q075,How can a release be limited to a subset of users?,Software Engineering,11,6,True,2,2,0,0.0,
+test,Q082,Matching equality keys through hash tables during joins,Database Systems,8,8,True,3,3,0,0.0,
+test,Q084,Simplifying long routines with nested control flow,Software Engineering,7,7,True,2,2,1,0.14285714285714285,simplifying
+test,Q086,Tracking failures against an allowed service reliability target,Cloud Computing,8,7,True,3,3,0,0.0,
+test,Q091,Matching player detections to tracks with one assignment per detection,Computer Vision,10,9,True,1,1,0,0.0,
+test,Q093,Token label schemes for marking entity boundaries,Natural Language Processing,7,7,True,2,2,1,0.14285714285714285,schemes
+test,Q094,Which clustering methods update mean centers after assigning vectors?,Machine Learning,9,9,True,2,2,1,0.1111111111111111,methods
+test,Q097,"Generating typing errors by removing, adding or swapping letters",Information Retrieval,9,7,True,3,3,2,0.2222222222222222,swapping typing
+test,Q100,Adding workers in response to current utilization or pending jobs,Cloud Computing,10,7,True,2,2,0,0.0,
+test,Q105,Deriving registration tests from combinations of business rules,Software Engineering,8,7,True,1,1,0,0.0,
+test,Q108,Page replacement based on recent reference history,Operating Systems,7,6,True,2,2,0,0.0,
+test,Q109,Checking digest facts against the original meeting discussion,Natural Language Processing,8,8,True,3,3,0,0.0,
+test,Q112,Locating corner candidates for matching photographs,Computer Vision,6,6,True,2,2,1,0.16666666666666666,locating
+test,Q113,Reducing the scoring benefit of repeated keyword occurrences,Information Retrieval,8,7,True,3,3,0,0.0,
+test,Q119,Which searches find a shortest route by depth when each move costs the same?,Artificial Intelligence,14,12,True,2,2,1,0.07142857142857142,find
+test,Q121,Limiting transmission according to receiver buffer space,Computer Networks,7,6,True,1,1,0,0.0,
+test,Q125,Averaging precision at each relevant rank while accounting for missing papers,Information Retrieval,11,10,True,1,1,0,0.0,
+test,Q130,Following a pointer from each data block to the next,Operating Systems,10,8,True,1,1,0,0.0,
+test,Q138,How do observations update beliefs about hidden road conditions?,Artificial Intelligence,9,8,True,2,2,1,0.1111111111111111,beliefs
+test,Q140,Reversing changes of unfinished transactions after a crash,Database Systems,8,6,True,1,1,0,0.0,
+test,Q142,How do shared and exclusive row locks control concurrent access?,Database Systems,10,9,True,2,2,0,0.0,
+test,Q145,Estimating delivery rate from segment transfer duration,Computer Networks,7,7,True,1,1,0,0.0,
+test,Q146,Limiting simultaneous image operations with a fixed pool of workers or permits,Operating Systems,12,9,True,2,2,0,0.0,

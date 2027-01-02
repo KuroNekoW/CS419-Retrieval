@@ -1,0 +1,20 @@
+{
+  "dataset": "ngulieu",
+  "documents": 500,
+  "test_queries": 50,
+  "experiment_runs": 204,
+  "aggregate_groups": 44,
+  "per_query_rows": 10200,
+  "data_sha256": {
+    "corpus.jsonl": "4e9886bab1a084a2c80158abef5527d20a30d29655dafe30bc6a533126987bac",
+    "queries.jsonl": "1dd28ce26d50d094691482d99dd283e6761769bf553e932546ec5c522793dbfe",
+    "qrels/train.tsv": "1dab0bf10e6b76bf428c40fa1c42a7092db83f42d14e83bcaac34586a0f49525",
+    "qrels/test.tsv": "fc1eb80920d8ad44a02014f626c86ec3df6cfbbbfa9b01a20ae547eae812a803"
+  },
+  "full_ranking": true,
+  "metric_cutoff": 10,
+  "averaging": "macro-average over queries",
+  "f1_definition": "Mean of per-query F1 scores",
+  "ranking_source": "data\\processed\\ngulieu\\check_20270102_121825_425\\E1-E4\\runs",
+  "existing_metrics_verified": true
+}

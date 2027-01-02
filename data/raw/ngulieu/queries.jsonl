@@ -1,0 +1,150 @@
+{"_id": "Q001", "text": "How is the overlap of two boxes measured using their union area?", "metadata": {"topic": "Computer Vision", "subtopic": "Object detection"}}
+{"_id": "Q002", "text": "Which postings retain word offsets for phrase verification?", "metadata": {"topic": "Information Retrieval", "subtopic": "Index construction"}}
+{"_id": "Q003", "text": "Transferring a single selected fix to another branch", "metadata": {"topic": "Software Engineering", "subtopic": "Version history"}}
+{"_id": "Q004", "text": "Using jersey appearance to recover a player identity", "metadata": {"topic": "Computer Vision", "subtopic": "Video tracking"}}
+{"_id": "Q005", "text": "Detecting fruit at different object scales in conveyor images", "metadata": {"topic": "Computer Vision", "subtopic": "Object detection"}}
+{"_id": "Q006", "text": "How does a router compute paths using information from other routers?", "metadata": {"topic": "Computer Networks", "subtopic": "Network routing"}}
+{"_id": "Q007", "text": "Balancing common and rare support categories during training", "metadata": {"topic": "Natural Language Processing", "subtopic": "Text classification"}}
+{"_id": "Q008", "text": "Enforcing unique identifiers for course records", "metadata": {"topic": "Database Systems", "subtopic": "Schema design"}}
+{"_id": "Q009", "text": "Correcting the preference for short translation output", "metadata": {"topic": "Natural Language Processing", "subtopic": "Translation decoding"}}
+{"_id": "Q010", "text": "How can clients limit the impact of slow or failing downstream calls?", "metadata": {"topic": "Cloud Computing", "subtopic": "Service resilience"}}
+{"_id": "Q011", "text": "Predicting player position from motion during missing observations", "metadata": {"topic": "Computer Vision", "subtopic": "Video tracking"}}
+{"_id": "Q012", "text": "Early congestion signals before a queue becomes completely full", "metadata": {"topic": "Computer Networks", "subtopic": "Traffic queues"}}
+{"_id": "Q013", "text": "Overlapping letter windows for partial matching of misspelled names", "metadata": {"topic": "Information Retrieval", "subtopic": "Spelling variation"}}
+{"_id": "Q014", "text": "Locating data blocks through direct and indirect inode entries", "metadata": {"topic": "Operating Systems", "subtopic": "File allocation"}}
+{"_id": "Q015", "text": "Averaging trees trained on bootstrap samples", "metadata": {"topic": "Machine Learning", "subtopic": "Ensemble prediction"}}
+{"_id": "Q016", "text": "Which search expands paths using only the cost already paid?", "metadata": {"topic": "Artificial Intelligence", "subtopic": "Route planning"}}
+{"_id": "Q017", "text": "Using an inner index for each outer order", "metadata": {"topic": "Database Systems", "subtopic": "Join algorithms"}}
+{"_id": "Q018", "text": "Checkpoint strategies that reduce recovery work at restart", "metadata": {"topic": "Database Systems", "subtopic": "Crash recovery"}}
+{"_id": "Q019", "text": "Replacing a long list of related arguments with one object", "metadata": {"topic": "Software Engineering", "subtopic": "Code maintenance"}}
+{"_id": "Q020", "text": "Finding products that match all required terms through posting lists", "metadata": {"topic": "Information Retrieval", "subtopic": "Query execution"}}
+{"_id": "Q021", "text": "Filtering eligible nodes by required capacity and hardware", "metadata": {"topic": "Cloud Computing", "subtopic": "Workload placement"}}
+{"_id": "Q022", "text": "Limiting neural network overfitting during training without changing the input data", "metadata": {"topic": "Machine Learning", "subtopic": "Regularization"}}
+{"_id": "Q023", "text": "Choosing a classification cutoff for deployment under practical constraints", "metadata": {"topic": "Machine Learning", "subtopic": "Classification thresholds"}}
+{"_id": "Q024", "text": "Median based removal of isolated impulse noise", "metadata": {"topic": "Computer Vision", "subtopic": "Image restoration"}}
+{"_id": "Q025", "text": "How do successive learners correct errors in earlier predictions?", "metadata": {"topic": "Machine Learning", "subtopic": "Ensemble prediction"}}
+{"_id": "Q026", "text": "Cleaning small defects in a binary segmentation mask", "metadata": {"topic": "Computer Vision", "subtopic": "Pixel segmentation"}}
+{"_id": "Q027", "text": "Discovering unwritten lending rules from staff at work", "metadata": {"topic": "Software Engineering", "subtopic": "Requirements analysis"}}
+{"_id": "Q028", "text": "Following name server referrals to obtain a domain answer", "metadata": {"topic": "Computer Networks", "subtopic": "Name resolution"}}
+{"_id": "Q029", "text": "Which penalties can produce exactly zero coefficients?", "metadata": {"topic": "Machine Learning", "subtopic": "Regularization"}}
+{"_id": "Q030", "text": "Preventing duplicate orders when a client repeats a submission", "metadata": {"topic": "Cloud Computing", "subtopic": "Service resilience"}}
+{"_id": "Q031", "text": "How can lower bounds on remaining distance guide route planning?", "metadata": {"topic": "Artificial Intelligence", "subtopic": "Route planning"}}
+{"_id": "Q032", "text": "Measuring which parts of validation code a test suite executes", "metadata": {"topic": "Software Engineering", "subtopic": "Test design"}}
+{"_id": "Q033", "text": "Avoiding repeated reversals of scaling decisions during load fluctuations", "metadata": {"topic": "Cloud Computing", "subtopic": "Elastic capacity"}}
+{"_id": "Q034", "text": "Measuring the distribution of slow request durations across servers", "metadata": {"topic": "Cloud Computing", "subtopic": "Service monitoring"}}
+{"_id": "Q035", "text": "How can I validate forecasts for stores missing from the training set?", "metadata": {"topic": "Machine Learning", "subtopic": "Model validation"}}
+{"_id": "Q036", "text": "Reducing video demand by changing quality when capacity falls", "metadata": {"topic": "Computer Networks", "subtopic": "Media delivery"}}
+{"_id": "Q037", "text": "Defining an acceptance test with a starting state, action and expected result", "metadata": {"topic": "Software Engineering", "subtopic": "Requirements analysis"}}
+{"_id": "Q038", "text": "Processing consequences when new facts activate rules", "metadata": {"topic": "Artificial Intelligence", "subtopic": "Automated reasoning"}}
+{"_id": "Q039", "text": "Waiting for a predicate while releasing a mutex", "metadata": {"topic": "Operating Systems", "subtopic": "Thread coordination"}}
+{"_id": "Q040", "text": "Which squared penalty shrinks coefficients without forcing them to zero?", "metadata": {"topic": "Machine Learning", "subtopic": "Regularization"}}
+{"_id": "Q041", "text": "Selecting the most specific matching destination prefix", "metadata": {"topic": "Computer Networks", "subtopic": "Network routing"}}
+{"_id": "Q042", "text": "Spacing retry attempts after a dependency failure", "metadata": {"topic": "Cloud Computing", "subtopic": "Service resilience"}}
+{"_id": "Q043", "text": "Exact key retrieval using a bucket function", "metadata": {"topic": "Database Systems", "subtopic": "Access paths"}}
+{"_id": "Q044", "text": "Rejecting ambiguous descriptors using the two closest neighbor distances", "metadata": {"topic": "Computer Vision", "subtopic": "Image correspondence"}}
+{"_id": "Q045", "text": "Which planning methods update state values to improve future decisions?", "metadata": {"topic": "Artificial Intelligence", "subtopic": "Decision making under uncertainty"}}
+{"_id": "Q046", "text": "Combining divergent branch histories by merging or replaying local changes", "metadata": {"topic": "Software Engineering", "subtopic": "Version history"}}
+{"_id": "Q047", "text": "How can an organizer assess a proposed number of clusters?", "metadata": {"topic": "Machine Learning", "subtopic": "Unsupervised grouping"}}
+{"_id": "Q048", "text": "Which reasoning strategy starts with the requested diagnosis?", "metadata": {"topic": "Artificial Intelligence", "subtopic": "Automated reasoning"}}
+{"_id": "Q049", "text": "Finding the revision responsible for a change in behavior", "metadata": {"topic": "Software Engineering", "subtopic": "Version history"}}
+{"_id": "Q050", "text": "Testing logical entailment by contradiction or by checking possible interpretations", "metadata": {"topic": "Artificial Intelligence", "subtopic": "Automated reasoning"}}
+{"_id": "Q051", "text": "Exclusive locking using a mutex or busy waiting", "metadata": {"topic": "Operating Systems", "subtopic": "Thread coordination"}}
+{"_id": "Q052", "text": "Rotating ready jobs after a fixed time slice", "metadata": {"topic": "Operating Systems", "subtopic": "Processor scheduling"}}
+{"_id": "Q053", "text": "How can a solver choose the next unassigned class?", "metadata": {"topic": "Artificial Intelligence", "subtopic": "Constraint satisfaction"}}
+{"_id": "Q054", "text": "Bayesian message classification using word counts or presence", "metadata": {"topic": "Natural Language Processing", "subtopic": "Text classification"}}
+{"_id": "Q055", "text": "Checking that a referenced instructor actually exists", "metadata": {"topic": "Database Systems", "subtopic": "Schema design"}}
+{"_id": "Q056", "text": "Storing redundant data as complete copies or parity fragments", "metadata": {"topic": "Cloud Computing", "subtopic": "Distributed storage"}}
+{"_id": "Q057", "text": "How should an agent combine scores after a random dice roll?", "metadata": {"topic": "Artificial Intelligence", "subtopic": "Game search"}}
+{"_id": "Q058", "text": "Keeping cached address records current as entries expire", "metadata": {"topic": "Computer Networks", "subtopic": "Name resolution"}}
+{"_id": "Q059", "text": "Splitting relations to remove redundancy caused by dependencies", "metadata": {"topic": "Database Systems", "subtopic": "Schema design"}}
+{"_id": "Q060", "text": "How does the processor learn that device data is ready?", "metadata": {"topic": "Operating Systems", "subtopic": "Device input and output"}}
+{"_id": "Q061", "text": "Consistent reads from earlier visible row versions", "metadata": {"topic": "Database Systems", "subtopic": "Transaction isolation"}}
+{"_id": "Q062", "text": "Repeated full scans of the inner relation for outer tuples or blocks", "metadata": {"topic": "Database Systems", "subtopic": "Join algorithms"}}
+{"_id": "Q063", "text": "Why should rare collection terms receive higher weight?", "metadata": {"topic": "Information Retrieval", "subtopic": "Lexical ranking"}}
+{"_id": "Q064", "text": "How can forecasts be validated without using future observations?", "metadata": {"topic": "Machine Learning", "subtopic": "Model validation"}}
+{"_id": "Q065", "text": "Avoiding false sentence breaks after abbreviations, initials or decimal points", "metadata": {"topic": "Natural Language Processing", "subtopic": "Text segmentation"}}
+{"_id": "Q066", "text": "Selecting room values that preserve options for neighboring classes", "metadata": {"topic": "Artificial Intelligence", "subtopic": "Constraint satisfaction"}}
+{"_id": "Q067", "text": "How does constraint propagation remove invalid options before a schedule is complete?", "metadata": {"topic": "Artificial Intelligence", "subtopic": "Constraint satisfaction"}}
+{"_id": "Q068", "text": "Learning a vocabulary of subword pieces from text", "metadata": {"topic": "Natural Language Processing", "subtopic": "Text segmentation"}}
+{"_id": "Q069", "text": "Preparing capacity before a known daily demand peak", "metadata": {"topic": "Cloud Computing", "subtopic": "Elastic capacity"}}
+{"_id": "Q070", "text": "Using a playback buffer to absorb arrival delays", "metadata": {"topic": "Computer Networks", "subtopic": "Media delivery"}}
+{"_id": "Q071", "text": "How do search bounds reduce the branches examined when choosing a move?", "metadata": {"topic": "Artificial Intelligence", "subtopic": "Game search"}}
+{"_id": "Q072", "text": "Preventing starvation of tasks waiting for processor service", "metadata": {"topic": "Operating Systems", "subtopic": "Processor scheduling"}}
+{"_id": "Q073", "text": "Suppressing duplicate detection boxes using overlap and confidence", "metadata": {"topic": "Computer Vision", "subtopic": "Object detection"}}
+{"_id": "Q074", "text": "Placing copies across racks to survive a rack outage", "metadata": {"topic": "Cloud Computing", "subtopic": "Distributed storage"}}
+{"_id": "Q075", "text": "How can a release be limited to a subset of users?", "metadata": {"topic": "Software Engineering", "subtopic": "Release engineering"}}
+{"_id": "Q076", "text": "What happens when token boundaries depend only on spaces?", "metadata": {"topic": "Natural Language Processing", "subtopic": "Text segmentation"}}
+{"_id": "Q077", "text": "Recognizing named mentions with external lists of names", "metadata": {"topic": "Natural Language Processing", "subtopic": "Entity recognition"}}
+{"_id": "Q078", "text": "Controlling excessive paging by managing available frames across processes", "metadata": {"topic": "Operating Systems", "subtopic": "Virtual memory"}}
+{"_id": "Q079", "text": "Return products matching any one of several alternatives", "metadata": {"topic": "Information Retrieval", "subtopic": "Query execution"}}
+{"_id": "Q080", "text": "Scheduling jobs according to predicted processing time", "metadata": {"topic": "Operating Systems", "subtopic": "Processor scheduling"}}
+{"_id": "Q081", "text": "Discarding arrivals only when a packet buffer is full", "metadata": {"topic": "Computer Networks", "subtopic": "Traffic queues"}}
+{"_id": "Q082", "text": "Matching equality keys through hash tables during joins", "metadata": {"topic": "Database Systems", "subtopic": "Join algorithms"}}
+{"_id": "Q083", "text": "Remembering a domain that does not exist", "metadata": {"topic": "Computer Networks", "subtopic": "Name resolution"}}
+{"_id": "Q084", "text": "Simplifying long routines with nested control flow", "metadata": {"topic": "Software Engineering", "subtopic": "Code maintenance"}}
+{"_id": "Q085", "text": "Choosing which traffic class receives service next", "metadata": {"topic": "Computer Networks", "subtopic": "Traffic queues"}}
+{"_id": "Q086", "text": "Tracking failures against an allowed service reliability target", "metadata": {"topic": "Cloud Computing", "subtopic": "Service monitoring"}}
+{"_id": "Q087", "text": "How are moves evaluated in a deterministic two player zero sum game?", "metadata": {"topic": "Artificial Intelligence", "subtopic": "Game search"}}
+{"_id": "Q088", "text": "What fraction of flagged messages are correct alerts or false alarms?", "metadata": {"topic": "Machine Learning", "subtopic": "Classification thresholds"}}
+{"_id": "Q089", "text": "Recovering missing data using timers or acknowledgment information", "metadata": {"topic": "Computer Networks", "subtopic": "Reliable transport"}}
+{"_id": "Q090", "text": "Skipping candidates using score bounds during top result retrieval", "metadata": {"topic": "Information Retrieval", "subtopic": "Query execution"}}
+{"_id": "Q091", "text": "Matching player detections to tracks with one assignment per detection", "metadata": {"topic": "Computer Vision", "subtopic": "Video tracking"}}
+{"_id": "Q092", "text": "Serving projected fields from an index without reading base rows", "metadata": {"topic": "Database Systems", "subtopic": "Access paths"}}
+{"_id": "Q093", "text": "Token label schemes for marking entity boundaries", "metadata": {"topic": "Natural Language Processing", "subtopic": "Entity recognition"}}
+{"_id": "Q094", "text": "Which clustering methods update mean centers after assigning vectors?", "metadata": {"topic": "Machine Learning", "subtopic": "Unsupervised grouping"}}
+{"_id": "Q095", "text": "How many blocks may travel before an acknowledgment arrives?", "metadata": {"topic": "Computer Networks", "subtopic": "Reliable transport"}}
+{"_id": "Q096", "text": "Reducing stale or circular routes in distance vector updates", "metadata": {"topic": "Computer Networks", "subtopic": "Network routing"}}
+{"_id": "Q097", "text": "Generating typing errors by removing, adding or swapping letters", "metadata": {"topic": "Information Retrieval", "subtopic": "Spelling variation"}}
+{"_id": "Q098", "text": "Building an inverted index in memory blocks before a final merge", "metadata": {"topic": "Information Retrieval", "subtopic": "Index construction"}}
+{"_id": "Q099", "text": "Calculating cosine scores with normalized document vectors", "metadata": {"topic": "Information Retrieval", "subtopic": "Lexical ranking"}}
+{"_id": "Q100", "text": "Adding workers in response to current utilization or pending jobs", "metadata": {"topic": "Cloud Computing", "subtopic": "Elastic capacity"}}
+{"_id": "Q101", "text": "Tracing a policy change through specifications and affected tests", "metadata": {"topic": "Software Engineering", "subtopic": "Requirements analysis"}}
+{"_id": "Q102", "text": "Moving one tested package from staging into production", "metadata": {"topic": "Software Engineering", "subtopic": "Release engineering"}}
+{"_id": "Q103", "text": "Why does exact word lookup miss an unseen spelling?", "metadata": {"topic": "Information Retrieval", "subtopic": "Spelling variation"}}
+{"_id": "Q104", "text": "Avoiding zero likelihood for words unseen in a class", "metadata": {"topic": "Natural Language Processing", "subtopic": "Text classification"}}
+{"_id": "Q105", "text": "Deriving registration tests from combinations of business rules", "metadata": {"topic": "Software Engineering", "subtopic": "Test design"}}
+{"_id": "Q106", "text": "Reading a price interval through ordered data", "metadata": {"topic": "Database Systems", "subtopic": "Access paths"}}
+{"_id": "Q107", "text": "Finding the best legal tag sequence with transition scores", "metadata": {"topic": "Natural Language Processing", "subtopic": "Entity recognition"}}
+{"_id": "Q108", "text": "Page replacement based on recent reference history", "metadata": {"topic": "Operating Systems", "subtopic": "Virtual memory"}}
+{"_id": "Q109", "text": "Checking digest facts against the original meeting discussion", "metadata": {"topic": "Natural Language Processing", "subtopic": "Summarization"}}
+{"_id": "Q110", "text": "Choosing age test values by input groups and boundaries", "metadata": {"topic": "Software Engineering", "subtopic": "Test design"}}
+{"_id": "Q111", "text": "Ranking metrics that combine graded relevance with position", "metadata": {"topic": "Information Retrieval", "subtopic": "Ranking evaluation"}}
+{"_id": "Q112", "text": "Locating corner candidates for matching photographs", "metadata": {"topic": "Computer Vision", "subtopic": "Image correspondence"}}
+{"_id": "Q113", "text": "Reducing the scoring benefit of repeated keyword occurrences", "metadata": {"topic": "Information Retrieval", "subtopic": "Lexical ranking"}}
+{"_id": "Q114", "text": "What fraction of all urgent messages does the classifier detect?", "metadata": {"topic": "Machine Learning", "subtopic": "Classification thresholds"}}
+{"_id": "Q115", "text": "Separating crop pixels from ground using intensity cutoffs", "metadata": {"topic": "Computer Vision", "subtopic": "Pixel segmentation"}}
+{"_id": "Q116", "text": "How can seeds separate touching parcels in a watershed?", "metadata": {"topic": "Computer Vision", "subtopic": "Pixel segmentation"}}
+{"_id": "Q117", "text": "Following one save request through multiple service calls", "metadata": {"topic": "Cloud Computing", "subtopic": "Service monitoring"}}
+{"_id": "Q118", "text": "Which measures only need the first relevant paper or its absence?", "metadata": {"topic": "Information Retrieval", "subtopic": "Ranking evaluation"}}
+{"_id": "Q119", "text": "Which searches find a shortest route by depth when each move costs the same?", "metadata": {"topic": "Artificial Intelligence", "subtopic": "Route planning"}}
+{"_id": "Q120", "text": "How can device buffers handle differences between sampling and processing rates?", "metadata": {"topic": "Operating Systems", "subtopic": "Device input and output"}}
+{"_id": "Q121", "text": "Limiting transmission according to receiver buffer space", "metadata": {"topic": "Computer Networks", "subtopic": "Reliable transport"}}
+{"_id": "Q122", "text": "Comparing risky choices by weighting each outcome utility by its probability", "metadata": {"topic": "Artificial Intelligence", "subtopic": "Decision making under uncertainty"}}
+{"_id": "Q123", "text": "Extracting representative sentences from a meeting transcript", "metadata": {"topic": "Natural Language Processing", "subtopic": "Summarization"}}
+{"_id": "Q124", "text": "How can smoothing preserve strong image edges?", "metadata": {"topic": "Computer Vision", "subtopic": "Image restoration"}}
+{"_id": "Q125", "text": "Averaging precision at each relevant rank while accounting for missing papers", "metadata": {"topic": "Information Retrieval", "subtopic": "Ranking evaluation"}}
+{"_id": "Q126", "text": "Replaying missing updates while avoiding repeated redo work", "metadata": {"topic": "Database Systems", "subtopic": "Crash recovery"}}
+{"_id": "Q127", "text": "Robust geometric fitting in the presence of incorrect matches", "metadata": {"topic": "Computer Vision", "subtopic": "Image correspondence"}}
+{"_id": "Q128", "text": "Moving samples to memory without processor copies", "metadata": {"topic": "Operating Systems", "subtopic": "Device input and output"}}
+{"_id": "Q129", "text": "Fixing build inputs to keep library and compiler versions consistent", "metadata": {"topic": "Software Engineering", "subtopic": "Release engineering"}}
+{"_id": "Q130", "text": "Following a pointer from each data block to the next", "metadata": {"topic": "Operating Systems", "subtopic": "File allocation"}}
+{"_id": "Q131", "text": "Describing files as runs of consecutive storage blocks", "metadata": {"topic": "Operating Systems", "subtopic": "File allocation"}}
+{"_id": "Q132", "text": "Keeping validation data out of training feature transformations", "metadata": {"topic": "Machine Learning", "subtopic": "Model validation"}}
+{"_id": "Q133", "text": "Packing workloads onto busy nodes to leave machines idle", "metadata": {"topic": "Cloud Computing", "subtopic": "Workload placement"}}
+{"_id": "Q134", "text": "Preventing or detecting deadlock between waiting transactions", "metadata": {"topic": "Database Systems", "subtopic": "Transaction isolation"}}
+{"_id": "Q135", "text": "Spatial smoothing with Gaussian weights independent of intensity", "metadata": {"topic": "Computer Vision", "subtopic": "Image restoration"}}
+{"_id": "Q136", "text": "How can trees evaluate a parcel left out of their training sample?", "metadata": {"topic": "Machine Learning", "subtopic": "Ensemble prediction"}}
+{"_id": "Q137", "text": "Bringing stale storage replicas up to date after missed updates", "metadata": {"topic": "Cloud Computing", "subtopic": "Distributed storage"}}
+{"_id": "Q138", "text": "How do observations update beliefs about hidden road conditions?", "metadata": {"topic": "Artificial Intelligence", "subtopic": "Decision making under uncertainty"}}
+{"_id": "Q139", "text": "Which offline policy replaces the page needed farthest in the future?", "metadata": {"topic": "Operating Systems", "subtopic": "Virtual memory"}}
+{"_id": "Q140", "text": "Reversing changes of unfinished transactions after a crash", "metadata": {"topic": "Database Systems", "subtopic": "Crash recovery"}}
+{"_id": "Q141", "text": "Discovering dense groups while leaving isolated albums unassigned", "metadata": {"topic": "Machine Learning", "subtopic": "Unsupervised grouping"}}
+{"_id": "Q142", "text": "How do shared and exclusive row locks control concurrent access?", "metadata": {"topic": "Database Systems", "subtopic": "Transaction isolation"}}
+{"_id": "Q143", "text": "Choosing between competing translation prefixes during decoding", "metadata": {"topic": "Natural Language Processing", "subtopic": "Translation decoding"}}
+{"_id": "Q144", "text": "Preserving required terms, names and booking codes during translation", "metadata": {"topic": "Natural Language Processing", "subtopic": "Translation decoding"}}
+{"_id": "Q145", "text": "Estimating delivery rate from segment transfer duration", "metadata": {"topic": "Computer Networks", "subtopic": "Media delivery"}}
+{"_id": "Q146", "text": "Limiting simultaneous image operations with a fixed pool of workers or permits", "metadata": {"topic": "Operating Systems", "subtopic": "Thread coordination"}}
+{"_id": "Q147", "text": "Compact storage of small document gaps in sorted lists", "metadata": {"topic": "Information Retrieval", "subtopic": "Index construction"}}
+{"_id": "Q148", "text": "How can related replicas be placed on separate hosts or zones?", "metadata": {"topic": "Cloud Computing", "subtopic": "Workload placement"}}
+{"_id": "Q149", "text": "Reducing client dependence on specific service implementations", "metadata": {"topic": "Software Engineering", "subtopic": "Code maintenance"}}
+{"_id": "Q150", "text": "How can sentence selection avoid repeated information?", "metadata": {"topic": "Natural Language Processing", "subtopic": "Summarization"}}

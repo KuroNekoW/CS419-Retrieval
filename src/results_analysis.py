@@ -1,7 +1,6 @@
-"""Build report tables and figures from the archived SciFact experiment."""
-
 import argparse
 import csv
+import hashlib
 import json
 import math
 from collections import defaultdict
@@ -13,14 +12,14 @@ import matplotlib
 import yaml
 
 from .case_analysis import write_cases
-from .data_loader import DEFAULT_PATH
+from .data_loader import DATASET_PATHS, FILES, resolve_dataset
+from .experiments import DEFAULT_CONFIG, load_protocol
 
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
 
 
-ROOT = Path("data/processed/p14-scifact-20261125")
-DATASET_STATS = Path("data/processed/scifact/dataset_stats.csv")
+PROCESSED_ROOT = Path("data/processed")
 METRICS = ("MAP", "P@5", "P@10", "Recall@10", "nDCG@10", "no_result_rate")
 MODELS = {"M1": "VSM word", "M2": "BM25 word", "M3": "VSM char", "M4": "BM25 char"}
 COLORS = ("#0072B2", "#D55E00", "#009E73", "#8A5897")
@@ -39,7 +38,27 @@ def write_csv(path: Path, rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
-def aggregate_runs(rows: list[dict]) -> list[dict]:
+def aggregate_runs(rows: list[dict], *, config: Path = DEFAULT_CONFIG) -> list[dict]:
+    """Check completeness against the runner's protocol, independently of dataset size."""
+    schedule = {run.run_id: run for run in load_protocol(config).test_runs}
+    found = {row["run_id"] for row in rows}
+    if len(found) != len(rows) or found != schedule.keys():
+        raise ValueError(f"Expected {len(schedule)} unique E1–E4 runs. "
+                         f"Missing {len(schedule.keys() - found)}, unexpected {len(found - schedule.keys())}.")
+    cohorts = {}
+    for row in rows:
+        run = schedule[row["run_id"]]
+        noise = run.noise
+        expected = (run.experiment_id, run.model_id, noise.noise_type if noise else "clean",
+                    str(noise.seed) if noise else "", str(noise.target_rate) if noise and noise.target_rate is not None
+                    else ("" if noise else "0"), str(noise.target_k) if noise and noise.target_k else "")
+        if tuple(row[k] for k in ("experiment_id", "model_id", "noise_type", "seed", "rate", "fixed_k")) != expected:
+            raise ValueError(f"Inconsistent condition for {run.run_id}")
+        n = int(row["n_queries"])
+        if n < 1 or cohorts.setdefault(run.query_set, n) != n:
+            raise ValueError(f"Invalid query count for {run.run_id}")
+        if not 0 <= float(row["baseline_MAP"]) <= 1:
+            raise ValueError(f"Invalid baseline for {run.run_id}")
     groups = defaultdict(list)
     for row in rows:
         key = tuple(row[field] for field in ("experiment_id", "model_id", "noise_type", "rate", "fixed_k"))
@@ -47,9 +66,6 @@ def aggregate_runs(rows: list[dict]) -> list[dict]:
 
     aggregates = []
     for (experiment, model, noise, rate, fixed_k), runs in sorted(groups.items()):
-        seeds = sorted(row["seed"] for row in runs)
-        if seeds != ([""] if experiment == "E1" else ["42", "43", "44", "45", "46"]):
-            raise ValueError(f"incomplete or duplicate seeds in {experiment}/{model}/{noise}/{rate}/{fixed_k}")
         baseline = float(runs[0]["baseline_MAP"])
         n_queries = int(runs[0]["n_queries"])
         if any(float(row["baseline_MAP"]) != baseline or int(row["n_queries"]) != n_queries for row in runs):
@@ -71,8 +87,6 @@ def aggregate_runs(rows: list[dict]) -> list[dict]:
         summary["MAP_drop"] = drop
         summary["MAP_drop_relative_pct"] = 100 * drop / baseline if baseline else None
         aggregates.append(summary)
-    if len(aggregates) != 44 or len(rows) != 204 or len({row["run_id"] for row in rows}) != 204:
-        raise ValueError("expected 204 unique E1–E4 runs and 44 condition/model groups")
     return aggregates
 
 
@@ -164,16 +178,38 @@ def _plot(figures: Path, aggregates: list[dict], baselines: list[dict], indexes:
         save(fig, "query_latency")
 
 
-def analyze_results(run: Path, data: Path, stats: Path, output: Path) -> None:
+def analyze_results(
+    run: Path, data: Path, stats: Path, output: Path, *, rate: float = 0.2,
+    seed: int = 42, case_count: int = 3, config: Path = DEFAULT_CONFIG,
+) -> None:
     if output.exists():
         raise FileExistsError(f"{output} already exists")
     evaluation = run / "E1-E4"
     rows = read_csv(evaluation / "metrics" / "summary.csv")
-    aggregates = aggregate_runs(rows)
+    aggregates = aggregate_runs(rows, config=config)
     baselines = sorted((r for r in rows if r["experiment_id"] == "E1"), key=lambda row: row["model_id"])
     tune_dir = run / "E0"
-    selected = yaml.safe_load((tune_dir / "selected_config.yaml").read_bytes())["models"]
+    selection = (tune_dir / "selected_config.yaml").read_bytes()
+    selected = yaml.safe_load(selection)["models"]
+    hashes = {}
+    for name in FILES:
+        with (data / name).open("rb") as stream:
+            hashes[name] = hashlib.file_digest(stream, "sha256").hexdigest()
+    manifests = evaluation / "manifests"
+    if manifests.is_dir():
+        for row in rows:
+            record = json.loads((manifests / (row["run_id"] + ".json")).read_bytes())
+            if record["data_sha256"] != hashes or record["run_id"] != row["run_id"]:
+                raise ValueError(f"Dataset or run mismatch: {row['run_id']}")
+            if record["selected_config_sha256"] != hashlib.sha256(selection).hexdigest():
+                raise ValueError("The selected E0 configuration does not match this evaluation")
+    stats_rows = read_csv(stats)
+    stats_map = {r["metric"]: r["value"] for r in stats_rows}
     indexes = index_tables(tune_dir, selected)
+    if any(int(r["documents"]) != int(stats_map["documents.count"]) for r in indexes):
+        raise ValueError("Document count mismatch. Check --dataset-stats")
+    if int(stats_map["splits.test.queries"]) != int(baselines[0]["n_queries"]) + int(baselines[0]["excluded_queries"]):
+        raise ValueError("Test query count mismatch. Check --dataset-stats")
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as temporary:
         staged = Path(temporary) / "analysis"
@@ -183,23 +219,119 @@ def analyze_results(run: Path, data: Path, stats: Path, output: Path) -> None:
         write_csv(staged / "baseline.csv", baselines)
         write_csv(staged / "tuning.csv", read_csv(tune_dir / "tuning.csv"))
         write_csv(staged / "index_cost.csv", indexes)
-        write_csv(staged / "dataset_stats.csv", read_csv(stats))
-        write_cases(evaluation, data, tune_dir, selected, staged)
+        write_csv(staged / "dataset_stats.csv", stats_rows)
+        write_cases(evaluation, data, tune_dir, selected, staged, rate=rate, seed=seed, case_count=case_count)
         _plot(figures, aggregates, baselines, indexes)
         staged.rename(output)
 
 
+def resolve_experiment_run(
+    dataset: str,
+    explicit_run: Path | None = None,
+) -> Path:
+    """Resolve an experiment directory without guessing between runs."""
+
+    def is_run(path: Path) -> bool:
+        return (
+            (path / "E0" / "selected_config.yaml").is_file()
+            and (path / "E1-E4" / "metrics" / "summary.csv").is_file()
+            and (path / "E1-E4" / "runs").is_dir()
+        )
+
+    if explicit_run is not None:
+        if not is_run(explicit_run):
+            raise ValueError(
+                f"Invalid experiment directory: {explicit_run}. "
+                "Expected E0/selected_config.yaml, "
+                "E1-E4/metrics/summary.csv and E1-E4/runs/."
+            )
+        return explicit_run
+
+    root = PROCESSED_ROOT / dataset
+
+    if not root.is_dir():
+        raise FileNotFoundError(
+            f"Missing experiment root: {root}. "
+            "Run the experiments or specify --run."
+        )
+
+    candidates = []
+
+    if is_run(root):
+        candidates.append(root)
+
+    candidates.extend(
+        path for path in sorted(root.iterdir())
+        if path.is_dir() and is_run(path)
+    )
+
+    if not candidates:
+        raise FileNotFoundError(
+            f"No experiment run found under {root}. "
+            "Run tuning and experiments first or specify --run."
+        )
+
+    if len(candidates) > 1:
+        paths = ", ".join(str(path) for path in candidates)
+        raise ValueError(
+            f"Multiple experiment runs found: {paths}. "
+            "Specify the desired directory with --run."
+        )
+
+    return candidates[0]
+
+
+def resolve_dataset_stats(
+    dataset: str,
+    run: Path,
+    explicit_stats: Path | None = None,
+) -> Path:
+    """Prefer statistics saved with the selected experiment."""
+
+    if explicit_stats is not None:
+        if not explicit_stats.is_file():
+            raise FileNotFoundError(
+                f"Missing dataset statistics: {explicit_stats}"
+            )
+        return explicit_stats
+
+    candidates = (
+        run / "dataset_stats.csv",
+        PROCESSED_ROOT / dataset / "dataset_stats.csv",
+    )
+
+    for path in candidates:
+        if path.is_file():
+            return path
+
+    raise FileNotFoundError(
+        f"Missing statistics for {dataset}. "
+        f"Run python -m src.dataset_stats --dataset {dataset} "
+        "or specify --dataset-stats."
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run", type=Path, default=ROOT)
-    parser.add_argument("--data", type=Path, default=DEFAULT_PATH)
-    parser.add_argument("--dataset-stats", type=Path, default=DATASET_STATS)
-    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--dataset", choices=DATASET_PATHS, help="Default: scifact")
+    parser.add_argument("--run", type=Path, help="Experiment directory. Auto-detect a unique run when omitted.")
+    parser.add_argument("--data", type=Path, help="Raw dataset directory")
+    parser.add_argument("--dataset-stats", type=Path)
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    parser.add_argument("--output", type=Path, required=True, help="New output directory")
+    parser.add_argument("--seed", type=int, default=42, choices=range(42, 47), help="Case selection only")
+    parser.add_argument("--rate", type=float, default=0.2, choices=(0.1, 0.2, 0.3, 0.5),
+                        help="E2 mixed rate for cases only")
+    parser.add_argument("--case-count", type=int, default=3, help="Maximum cases per group")
     args = parser.parse_args()
     try:
-        analyze_results(args.run, args.data, args.dataset_stats, args.output)
-    except (OSError, ValueError) as error:
-        parser.exit(1, f"{error}\n")
+        name, data = resolve_dataset(args.dataset, args.data)
+        run = resolve_experiment_run(name, args.run)
+        stats = resolve_dataset_stats(name, run, args.dataset_stats)
+        analyze_results(run, data, stats, args.output, seed=args.seed, rate=args.rate,
+                        case_count=args.case_count, config=args.config)
+    except (OSError, ValueError, KeyError, csv.Error, yaml.YAMLError) as error:
+        parser.exit(1, f"Analysis failed: {error}\n")
     print(args.output)
 
 

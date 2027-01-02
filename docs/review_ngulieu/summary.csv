@@ -1,0 +1,161 @@
+﻿metric,value
+status,PASS
+completed,True
+errors,0
+warnings,0
+checksums_verified,True
+documents,500
+body_length.count,500
+body_length.min,101
+body_length.median,114.0
+body_length.mean,114.498
+body_length.max,131
+vocabulary_size,3464
+document_topics.counts.Artificial Intelligence,50
+document_topics.counts.Cloud Computing,50
+document_topics.counts.Computer Networks,50
+document_topics.counts.Computer Vision,50
+document_topics.counts.Database Systems,50
+document_topics.counts.Information Retrieval,50
+document_topics.counts.Machine Learning,50
+document_topics.counts.Natural Language Processing,50
+document_topics.counts.Operating Systems,50
+document_topics.counts.Software Engineering,50
+document_topics.unlabeled,0
+splits.train.queries,100
+splits.train.qrels,203
+splits.train.positive_qrels,203
+splits.train.relevant_per_query.count,100
+splits.train.relevant_per_query.min,1
+splits.train.relevant_per_query.median,2.0
+splits.train.relevant_per_query.mean,2.03
+splits.train.relevant_per_query.max,5
+splits.train.positive_histogram.1,32
+splits.train.positive_histogram.3,32
+splits.train.positive_histogram.2,35
+splits.train.positive_histogram.5,1
+splits.train.query_length.count,100
+splits.train.query_length.min,6
+splits.train.query_length.median,9.0
+splits.train.query_length.mean,8.78
+splits.train.query_length.max,12
+splits.train.eligible_tokens.count,100
+splits.train.eligible_tokens.min,5
+splits.train.eligible_tokens.median,8.0
+splits.train.eligible_tokens.mean,7.71
+splits.train.eligible_tokens.max,11
+splits.train.word_oov_rate,0.06150341685649203
+splits.train.topics.counts.Artificial Intelligence,10
+splits.train.topics.counts.Cloud Computing,10
+splits.train.topics.counts.Computer Networks,10
+splits.train.topics.counts.Computer Vision,10
+splits.train.topics.counts.Database Systems,10
+splits.train.topics.counts.Information Retrieval,10
+splits.train.topics.counts.Machine Learning,10
+splits.train.topics.counts.Natural Language Processing,10
+splits.train.topics.counts.Operating Systems,10
+splits.train.topics.counts.Software Engineering,10
+splits.train.topics.unlabeled,0
+splits.train.positive_pair_coverage.count,203
+splits.train.positive_pair_coverage.min,0.1111111111111111
+splits.train.positive_pair_coverage.median,0.5
+splits.train.positive_pair_coverage.mean,0.4880124254508491
+splits.train.positive_pair_coverage.max,1.0
+splits.test.queries,50
+splits.test.qrels,97
+splits.test.positive_qrels,97
+splits.test.relevant_per_query.count,50
+splits.test.relevant_per_query.min,1
+splits.test.relevant_per_query.median,2.0
+splits.test.relevant_per_query.mean,1.94
+splits.test.relevant_per_query.max,3
+splits.test.positive_histogram.1,17
+splits.test.positive_histogram.2,19
+splits.test.positive_histogram.3,14
+splits.test.query_length.count,50
+splits.test.query_length.min,6
+splits.test.query_length.median,9.0
+splits.test.query_length.mean,8.98
+splits.test.query_length.max,14
+splits.test.eligible_tokens.count,50
+splits.test.eligible_tokens.min,6
+splits.test.eligible_tokens.median,7.0
+splits.test.eligible_tokens.mean,7.78
+splits.test.eligible_tokens.max,12
+splits.test.word_oov_rate,0.05790645879732739
+splits.test.topics.counts.Artificial Intelligence,5
+splits.test.topics.counts.Cloud Computing,5
+splits.test.topics.counts.Computer Networks,5
+splits.test.topics.counts.Computer Vision,5
+splits.test.topics.counts.Database Systems,5
+splits.test.topics.counts.Information Retrieval,5
+splits.test.topics.counts.Machine Learning,5
+splits.test.topics.counts.Natural Language Processing,5
+splits.test.topics.counts.Operating Systems,5
+splits.test.topics.counts.Software Engineering,5
+splits.test.topics.unlabeled,0
+splits.test.positive_pair_coverage.count,97
+splits.test.positive_pair_coverage.min,0.1
+splits.test.positive_pair_coverage.median,0.4444444444444444
+splits.test.positive_pair_coverage.mean,0.47237172907276
+splits.test.positive_pair_coverage.max,0.9
+splits.test.e4_eligible,50
+splits.test.e4_fraction,1.0
+documents_without_positive_qrels,202
+uniqueness.document_body.scope,document_body
+uniqueness.document_body.total,500
+uniqueness.document_body.nonempty,500
+uniqueness.document_body.empty,0
+uniqueness.document_body.distinct,500
+uniqueness.document_body.duplicate_excess,0
+uniqueness.document_body.duplicate_groups,0
+uniqueness.document_body.rows_in_duplicate_groups,0
+uniqueness.document_body.exact_pairs,0
+uniqueness.document_body.uniqueness_pct,100.0
+uniqueness.document_title.scope,document_title
+uniqueness.document_title.total,500
+uniqueness.document_title.nonempty,500
+uniqueness.document_title.empty,0
+uniqueness.document_title.distinct,500
+uniqueness.document_title.duplicate_excess,0
+uniqueness.document_title.duplicate_groups,0
+uniqueness.document_title.rows_in_duplicate_groups,0
+uniqueness.document_title.exact_pairs,0
+uniqueness.document_title.uniqueness_pct,100.0
+uniqueness.query.scope,query
+uniqueness.query.total,150
+uniqueness.query.nonempty,150
+uniqueness.query.empty,0
+uniqueness.query.distinct,150
+uniqueness.query.duplicate_excess,0
+uniqueness.query.duplicate_groups,0
+uniqueness.query.rows_in_duplicate_groups,0
+uniqueness.query.exact_pairs,0
+uniqueness.query.uniqueness_pct,100.0
+uniqueness.train_query.scope,train_query
+uniqueness.train_query.total,100
+uniqueness.train_query.nonempty,100
+uniqueness.train_query.empty,0
+uniqueness.train_query.distinct,100
+uniqueness.train_query.duplicate_excess,0
+uniqueness.train_query.duplicate_groups,0
+uniqueness.train_query.rows_in_duplicate_groups,0
+uniqueness.train_query.exact_pairs,0
+uniqueness.train_query.uniqueness_pct,100.0
+uniqueness.test_query.scope,test_query
+uniqueness.test_query.total,50
+uniqueness.test_query.nonempty,50
+uniqueness.test_query.empty,0
+uniqueness.test_query.distinct,50
+uniqueness.test_query.duplicate_excess,0
+uniqueness.test_query.duplicate_groups,0
+uniqueness.test_query.rows_in_duplicate_groups,0
+uniqueness.test_query.exact_pairs,0
+uniqueness.test_query.uniqueness_pct,100.0
+copied_sentences,0
+cross_split_pairs,0
+near_pairs,0
+exact_cross_split_pairs,0
+near_cross_split_pairs,0
+test_queries_matching_train,0
+test_queries_matching_train_pct,0.0

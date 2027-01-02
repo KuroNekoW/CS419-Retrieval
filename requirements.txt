@@ -1,14 +1,18 @@
-# Download SciFact from Hugging Face.
+# Dataset acquisition
 datasets==5.2.0
 huggingface-hub==2.4.0
 
-# Load experiment configuration.
+# Configuration management
 PyYAML==6.0.4
 
-# Batch scoring for E0-E4.
+# Numerical computation and batch retrieval
 numpy==2.5.5
+
+# Experiment visualization
 matplotlib==3.11.2
 
-# Run the test suite.
-pytest==9.2.0
+# Retrieval evaluation and verification
 ir-measures==0.4.3
+
+# Automated testing
+pytest==9.2.0

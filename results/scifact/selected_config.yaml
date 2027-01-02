@@ -1,0 +1,56 @@
+candidate_count: 20
+dev_data_sha256:
+  corpus.jsonl: 364c4bfcf068ac4ce906ebba884d27469e3aecc33cf9bacc763a228e48ad216d
+  qrels/train.tsv: a53f2114831916c096b6c37d9e54da68cef4efdcdbd5ed46533601af972acf1d
+  queries.jsonl: 99012567ab0f16ffcff45deb799c7cfff4bbc574712fb5d0d3851f4564d99c6f
+index_sha256:
+  char-416ac93d437ba502: 96e213f3778cdb7fc3cdba53f563c3e995624d3f0a05dbddcdaf06323cd125a5
+  char-fd867e72e82fc633: 662cc0efdb0b558906b40755aa6fe79c0b1b9529e7a0eeab379c8ddfb8e0d361
+  word-307c78add750dbbc: c7784cadbe8c0f94f0ccbd244b5b63d39c22c0ef23307ca2143fe32ffdff2e8a
+  word-cfc9266517e64c09: 686e1a133cd3140ec0f6de98280e0051a544fe01d4b61963e82a031895670495
+metric: MAP
+models:
+  M1:
+    analyzer:
+      kind: word
+      max_df_ratio: 1.0
+      min_df: 1
+    b: null
+    candidate_id: M1-df1
+    k1: null
+    model_id: M1
+    scorer: vsm
+  M2:
+    analyzer:
+      kind: word
+      max_df_ratio: 1.0
+      min_df: 1
+    b: 0.75
+    candidate_id: M2-df1-k1-1.5-b-0.75
+    k1: 1.5
+    model_id: M2
+    scorer: bm25
+  M3:
+    analyzer:
+      kind: char
+      max_df_ratio: 1.0
+      min_df: 1
+    b: null
+    candidate_id: M3-df1
+    k1: null
+    model_id: M3
+    scorer: vsm
+  M4:
+    analyzer:
+      kind: char
+      max_df_ratio: 1.0
+      min_df: 1
+    b: 0.5
+    candidate_id: M4-df1-k1-1.2-b-0.5
+    k1: 1.2
+    model_id: M4
+    scorer: bm25
+protocol_sha256: 10f6f2908ecc7cdf802389e0d1dcabbd5f68882deb4c3ab484b86c5b789d5e98
+source_code_sha256: c9d72943236665bc5dac1b3930258f89751309d39d1c78684bc451dae4e0679a
+split: train
+tuning_sha256: 61a4ad89d1a3daeb3bc78a60a26d06c9a9ef2a3de44dc87919a226c3354a8fd7

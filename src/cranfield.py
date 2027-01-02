@@ -1,10 +1,10 @@
-"""Evaluate the frozen SciFact configurations on the Glasgow Cranfield archive."""
-
 import argparse
 import csv
 import hashlib
 import json
 import re
+from tempfile import TemporaryDirectory
+from datetime import datetime
 from collections import Counter
 from pathlib import Path
 from statistics import fmean
@@ -22,8 +22,45 @@ from .retrieval import search
 
 SOURCE = "https://ir.dcs.gla.ac.uk/resources/test_collections/cran/"
 DEFAULT_ARCHIVE = Path("data/raw/cranfield/cran.tar.gz")
-DEFAULT_SELECTION = Path("data/processed/p14-scifact-20261125/E0/selected_config.yaml")
+DEFAULT_SELECTION = Path("results/scifact/selected_config.yaml")
 MEMBERS = ("cran.all.1400", "cran.qry", "cranqrel")
+
+
+# Snapshot of the four SciFact E0 winners in results/cranfield/manifest.json.
+# Used only when the saved SciFact E0 YAML is unavailable and --selection was omitted.
+FROZEN_MODELS = {'M1': {'analyzer': {'kind': 'word', 'max_df_ratio': 1, 'min_df': 1},
+        'b': None,
+        'candidate_id': 'M1-df1',
+        'k1': None,
+        'model_id': 'M1',
+        'scorer': 'vsm'},
+ 'M2': {'analyzer': {'kind': 'word', 'max_df_ratio': 1, 'min_df': 1},
+        'b': 0.75,
+        'candidate_id': 'M2-df1-k1-1.5-b-0.75',
+        'k1': 1.5,
+        'model_id': 'M2',
+        'scorer': 'bm25'},
+ 'M3': {'analyzer': {'kind': 'char', 'max_df_ratio': 1, 'min_df': 1},
+        'b': None,
+        'candidate_id': 'M3-df1',
+        'k1': None,
+        'model_id': 'M3',
+        'scorer': 'vsm'},
+ 'M4': {'analyzer': {'kind': 'char', 'max_df_ratio': 1, 'min_df': 1},
+        'b': 0.5,
+        'candidate_id': 'M4-df1-k1-1.2-b-0.5',
+        'k1': 1.2,
+        'model_id': 'M4',
+        'scorer': 'bm25'}}
+
+
+def _selection(path: Path | None) -> tuple[bytes, str]:
+    if path is None and DEFAULT_SELECTION.is_file():
+        path = DEFAULT_SELECTION
+    if path is not None:
+        return path.read_bytes(), path.name
+    snapshot = {"split": "train", "models": FROZEN_MODELS}
+    return json.dumps(snapshot, sort_keys=True).encode(), "embedded SciFact E0 snapshot"
 
 
 def _read_records(text: str) -> dict[str, dict[str, str]]:
@@ -96,11 +133,11 @@ def _write_csv(path: Path, rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
-def run(archive: Path, selection: Path, output: Path) -> None:
+def run(archive: Path, selection: Path | None, output: Path) -> None:
     if output.exists():
         raise FileExistsError(f"output already exists: {output}")
     dataset, manifest = load_cranfield(archive)
-    selection_bytes = selection.read_bytes()
+    selection_bytes, origin = _selection(selection)
     config = yaml.safe_load(selection_bytes)
     if config["split"] != "train" or set(config["models"]) != set(MODELS):
         raise ValueError("expected the frozen E0 train selection for M1–M4")
@@ -141,36 +178,57 @@ def run(archive: Path, selection: Path, output: Path) -> None:
             "n_queries": result.n_queries, "excluded_queries": result.excluded_query_count, "MAP": result.mean_ap,
             **{metric: fmean(row[metric] for row in rows) for metric in ("P", "R", "F1", "P@10", "R@10", "F1@10")},
         })
-    output.mkdir(parents=True)
-    _write_csv(output / "summary.csv", summaries)
-    _write_csv(output / "per_query.csv", per_query)
     manifest.update({
+        "selection_source": origin,
         "selection_sha256": hashlib.sha256(selection_bytes).hexdigest(),
         "models": config["models"], "relevance": "grade > 0", "aggregation": "macro over included queries",
         "MAP_ranking": "all positive finite hits",
         "P_R_F1_set": "all positive finite hits; P@10, R@10, F1@10 also reported",
     })
-    (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output.parent) as temp:
+        staged = Path(temp) / "results"
+        staged.mkdir()
+        _write_csv(staged / "summary.csv", summaries)
+        _write_csv(staged / "per_query.csv", per_query)
+        (staged / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        if output.exists():
+            raise FileExistsError(f"output already exists: {output}")
+        staged.rename(output)
+
+
+def _download(archive: Path) -> None:
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=archive.parent) as temp:
+        staged = Path(temp) / "cran.tar.gz"
+        with urlopen(SOURCE + "cran.tar.gz", timeout=60) as response:
+            staged.write_bytes(response.read())
+        load_cranfield(staged)
+        if archive.exists():
+            raise FileExistsError(archive)
+        staged.rename(archive)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
-    parser.add_argument("--selection", type=Path, default=DEFAULT_SELECTION)
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--download", action="store_true", help="Download the Glasgow archive if it is missing.")
+    parser.add_argument("--selection", type=Path, help="Explicit E0 YAML. Default: results/scifact/selected_config.yaml or embedded SciFact winners")
+    parser.add_argument("--output", type=Path, help="New directory (default: results/cranfield-<timestamp>)")
+    parser.add_argument("--download", action="store_true", help="Fetch missing Glasgow archive")
+    parser.add_argument("--validate-only", action="store_true", help="Check archive without running retrieval")
     args = parser.parse_args()
     try:
         if args.download and not args.archive.exists():
-            with urlopen(SOURCE + "cran.tar.gz", timeout=20) as response:
-                data = response.read()
-            args.archive.parent.mkdir(parents=True, exist_ok=True)
-            with args.archive.open("xb") as stream:
-                stream.write(data)
-        run(args.archive, args.selection, args.output)
-    except (OSError, ValueError, TarError, KeyError, yaml.YAMLError) as error:
+            _download(args.archive)
+        if args.validate_only:
+            _, metadata = load_cranfield(args.archive)
+            print(json.dumps(metadata, indent=2))
+            return
+        output = args.output or Path("results") / datetime.now().strftime("cranfield-%Y%m%d-%H%M%S-%f")
+        run(args.archive, args.selection, output)
+        print(output / "summary.csv")
+    except (OSError, ValueError, TypeError, TarError, KeyError, yaml.YAMLError) as error:
         parser.exit(1, f"{error}\n")
-    print(args.output / "summary.csv")
 
 
 if __name__ == "__main__":
