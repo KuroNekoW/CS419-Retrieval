@@ -14,7 +14,6 @@ Hệ thống sử dụng hai mô hình VSM và BM25, kết hợp với hai phư�
 | `data/raw/`        | Ngữ liệu SciFact, Cranfield và ngulieu |
 | `docs/`            | Tài liệu kiểm định ngữ liệu riêng |
 | `notebooks/`       | Notebook và ngữ liệu riêng            |
-| `report/`          | Báo cáo đồ án                        |
 | `results/`         | Kết quả thực nghiệm và biểu đồ    |
 | `src/`             | Mã nguồn chương trình                |
 | `tests/`           | Các bài kiểm thử                      |
